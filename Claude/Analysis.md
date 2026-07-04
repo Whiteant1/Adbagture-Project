@@ -39,3 +39,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | eaef2e5 | PlayerAttack + SwordProjectile 추가 (마우스 클릭 방향 검기 발사, 피격 시 Enemy.TakeDamage 호출) |
 | 8eb9fe2 | SwordProjectile의 Adbagture.Enemy 네임스페이스/Enemy 클래스명 충돌(CS0118) 컴파일 오류 수정 |
 | ec4ac12 | PlayerController에 이동 방향 회전(Rigidbody2D.MoveRotation) 기능 추가 |
+| e3dd796 | PlayerController 회전 기준을 이동 방향에서 마우스 커서 방향으로 변경 |
