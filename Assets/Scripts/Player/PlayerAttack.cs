@@ -10,6 +10,9 @@ namespace Adbagture.Player
         [SerializeField] private Transform _firePoint;
         [SerializeField] private float _damage = 5f;
         [SerializeField] private Camera _camera;
+        [SerializeField] private float _attacksPerSecond = 1f;
+
+        private float _nextAttackTime;
 
         private void Awake()
         {
@@ -33,6 +36,13 @@ namespace Adbagture.Player
 
         private void OnAttackPerformed(InputAction.CallbackContext context)
         {
+            if (Time.time < _nextAttackTime)
+            {
+                return;
+            }
+
+            _nextAttackTime = Time.time + 1f / _attacksPerSecond;
+
             Vector2 direction = GetAttackDirection();
             Vector3 spawnPosition = _firePoint != null ? _firePoint.position : transform.position;
 
