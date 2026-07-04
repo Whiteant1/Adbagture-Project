@@ -31,3 +31,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 0e240b1 | EnemyDummy 추가 (체력/피격/사망 처리) |
 | 4865547 | Enemy 베이스 클래스로 리팩터링 (체력/이동속도/공격력/드롭아이템 공통화) |
 | 65cd8aa | World Space 체력바(HealthBarUI) + EnemyManager 추가, Singleton/IHealthProvider 공통화 |
+| 50c4c6e | EnemyManager에 인스펙터 호출용 Spawn Enemy 컨텍스트 메뉴 추가 |
