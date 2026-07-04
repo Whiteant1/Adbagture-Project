@@ -15,6 +15,8 @@ namespace Adbagture.Player
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody2D>();
+            // FixedUpdate(물리 주기)와 렌더링 주기가 달라 생기는 떨림 현상을 보간으로 완화
+            _rigidbody.interpolation = RigidbodyInterpolation2D.Interpolate;
         }
 
         private void OnEnable()
