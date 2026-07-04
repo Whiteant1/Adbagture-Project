@@ -10,6 +10,8 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `Rigidbody2D.interpolation = Interpolate` 설정으로 FixedUpdate/렌더링 주기 불일치로 인한 이동 시 떨림(jitter) 현상 방지.
 - **Camera** (`Assets/Scripts/Camera/CameraFollow.cs`)
   - `Vector3.SmoothDamp`으로 `_target`(Player) 위치를 부드럽게 추적. `_smoothTime`으로 추적 속도 조절, 카메라 Z값은 고정.
+- **Enemy** (`Assets/Scripts/Enemy/EnemyDummy.cs`)
+  - 이동/AI 없이 체력만 가진 더미 타겟. `TakeDamage(float)`로 피해를 받고 0 이하가 되면 `Destroy`. 이후 전투 시스템 테스트용 기반이며, 이동/추적 AI는 추후 추가 예정.
 
 ## Change History
 | Commit | Description |
