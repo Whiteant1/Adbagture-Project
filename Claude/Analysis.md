@@ -47,3 +47,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | e3dd796 | PlayerController 회전 기준을 이동 방향에서 마우스 커서 방향으로 변경 |
 | 763aa49 | PlayerAttack에 초당 공격 가능 횟수(_attacksPerSecond) 기반 공격 속도 제한 추가 |
 | 450ea7d | ItemData(부모)/SwordItemData(자식) ScriptableObject 구조 추가, Sword 아이템 데이터 애셋 생성 |
+| 7e00144 | Enemy 드롭 아이템을 ItemData(SO) 기반으로 변경, 범용 ItemPickup 프리팹 + ItemManager 추가 |
