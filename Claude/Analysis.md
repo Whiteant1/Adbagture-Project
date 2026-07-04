@@ -12,7 +12,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 - **Camera** (`Assets/Scripts/Camera/CameraFollow.cs`)
   - `Vector3.SmoothDamp`으로 `_target`(Player) 위치를 부드럽게 추적. `_smoothTime`으로 추적 속도 조절, 카메라 Z값은 고정.
 - **Enemy** (`Assets/Scripts/Enemy/Enemy.cs`, `EnemyDummy.cs`)
-  - `Enemy`: 모든 적 타입의 추상 베이스 클래스. 체력(`_maxHealth`), 이동속도(`_moveSpeed`), 공격력(`_attackPower`), 드롭 아이템(`_dropItemPrefab`)을 공통으로 가짐. `TakeDamage(float)`로 피해를 받고 0 이하가 되면 `Die()`에서 드롭 아이템 생성 후 `Destroy`.
+  - `Enemy`: 모든 적 타입의 추상 베이스 클래스. 체력(`_maxHealth`), 이동속도(`_moveSpeed`), 공격력(`_attackPower`), 드롭 아이템 데이터(`_dropItemData`, `ItemData` 타입)를 공통으로 가짐. `TakeDamage(float)`로 피해를 받고 0 이하가 되면 `Die()`에서 `ItemManager.Instance.SpawnItemPickup(_dropItemData, transform.position)` 호출 후 `Destroy`.
   - `EnemyDummy`: `Enemy`를 상속만 하는 더미 구현체 (이동/AI 없음). 전투 시스템 테스트용이며, 실제 이동/추적 AI를 가진 적 타입은 `Enemy`를 상속해 추가 예정.
   - `EnemyManager` (`Singleton<EnemyManager>`): 적 스폰과 체력바 생성 매커니즘을 위임받음. `SpawnEnemy(Vector3)`가 `_enemyPrefab`을 생성하고, `HealthBarUI.Create`로 월드 스페이스 캔버스 아래에 체력바를 붙여줌.
 - **Common** (`Assets/Scripts/Common/`)
@@ -25,9 +25,11 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 - **Player 공격** (`Assets/Scripts/Player/PlayerAttack.cs`, `SwordProjectile.cs`)
   - `PlayerAttack`: New Input System의 `Player/Attack` 액션(마우스 좌클릭/터치/게임패드 버튼)이 발생하면, 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 공격 방향을 계산하고 `SwordProjectile`을 생성. `_attacksPerSecond`(초당 공격 가능 횟수, 기본 1)로 공격 속도를 제한하며, `Time.time`이 `_nextAttackTime`을 넘기 전까지는 공격이 무시됨.
   - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출한 뒤 스스로 파괴됨. `_lifetime` 경과 시에도 자동 파괴.
-- **Item** (`Assets/Scripts/Item/ItemData.cs`, `SwordItemData.cs`)
+- **Item** (`Assets/Scripts/Item/`)
   - `ItemData`: 모든 아이템 데이터의 추상 베이스 `ScriptableObject`. 현재는 `_itemIcon`(Sprite) 하나만 보유 (Enemy/EnemyDummy와 동일한 부모-자식 구조).
   - `SwordItemData`: `ItemData`를 상속만 하는 검 아이템 데이터 (`[CreateAssetMenu]`로 애셋 생성 가능). 실제 데이터 애셋은 `Assets/ScriptableObjects/Items/Sword.asset`.
+  - `ItemPickup`: 월드에 놓이는 범용 아이템 픽업. `Awake`에서 `Collider2D`를 트리거로 설정하고 `_itemData.ItemIcon`을 `SpriteRenderer`에 반영. `Init(ItemData)`로 스폰 시점에 데이터를 주입할 수 있어 아이템별 프리팹 없이 하나의 프리팹(`Assets/Prefabs/ItemPickup.prefab`)을 재사용. `OnTriggerEnter2D`에서 `PlayerController`를 감지하면 획득 로그 출력 후 `Destroy` (인벤토리 연동은 추후 결정).
+  - `ItemManager` (`Singleton<ItemManager>`): `_itemPickupPrefab`을 보유하고 `SpawnItemPickup(ItemData, Vector3)`로 픽업을 생성 + `Init` 호출. `Enemy.Die()`가 여기에 위임해 적 처치 시 아이템을 드롭.
 
 ## Change History
 | Commit | Description |

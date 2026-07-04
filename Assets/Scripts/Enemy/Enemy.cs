@@ -1,5 +1,6 @@
 using UnityEngine;
 using Adbagture.Common;
+using Adbagture.Item;
 
 namespace Adbagture.Enemy
 {
@@ -9,7 +10,7 @@ namespace Adbagture.Enemy
         [SerializeField] protected float _maxHealth = 10f;
         [SerializeField] protected float _moveSpeed = 2f;
         [SerializeField] protected float _attackPower = 1f;
-        [SerializeField] protected GameObject _dropItemPrefab;
+        [SerializeField] protected ItemData _dropItemData;
 
         protected float _currentHealth;
 
@@ -38,9 +39,9 @@ namespace Adbagture.Enemy
         {
             Debug.Log($"{name} 처치됨");
 
-            if (_dropItemPrefab != null)
+            if (_dropItemData != null)
             {
-                Instantiate(_dropItemPrefab, transform.position, Quaternion.identity);
+                ItemManager.Instance.SpawnItemPickup(_dropItemData, transform.position);
             }
 
             Destroy(gameObject);
