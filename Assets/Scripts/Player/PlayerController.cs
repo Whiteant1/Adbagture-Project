@@ -8,6 +8,7 @@ namespace Adbagture.Player
     {
         [SerializeField] private InputActionReference _moveAction;
         [SerializeField] private float _moveSpeed = 4f;
+        [SerializeField] private float _spriteForwardOffsetDegrees = 90f;
 
         private Rigidbody2D _rigidbody;
         private Vector2 _moveInput;
@@ -39,6 +40,12 @@ namespace Adbagture.Player
         {
             Vector2 targetPosition = _rigidbody.position + _moveInput * (_moveSpeed * Time.fixedDeltaTime);
             _rigidbody.MovePosition(targetPosition);
+
+            if (_moveInput.sqrMagnitude > 0.0001f)
+            {
+                float angle = Mathf.Atan2(_moveInput.y, _moveInput.x) * Mathf.Rad2Deg;
+                _rigidbody.MoveRotation(angle - _spriteForwardOffsetDegrees);
+            }
         }
     }
 }

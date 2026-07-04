@@ -179,6 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 306e0e0bbf4368747a9b5b64eb169e76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Player.SwordProjectile
-  _moveSpeed: 12
-  _lifetime: 2
+  _moveSpeed: 0.1
+  _lifetime: 0.2
   _damage: 5
