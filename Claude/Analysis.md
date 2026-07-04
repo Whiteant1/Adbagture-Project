@@ -8,7 +8,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - New Input System의 `Player/Move` 액션(Vector2, WASD 포함)을 읽어 `Rigidbody2D.MovePosition`으로 이동.
   - 벽/장애물 충돌은 Player의 Collider2D와 타일맵의 `TilemapCollider2D` 간 물리 충돌로 처리. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md` 참고.
   - `Rigidbody2D.interpolation = Interpolate` 설정으로 FixedUpdate/렌더링 주기 불일치로 인한 이동 시 떨림(jitter) 현상 방지.
-  - `FixedUpdate`에서 `_moveInput` 방향으로 `Rigidbody2D.MoveRotation`을 호출해 이동 방향을 바라보도록 회전. 스프라이트 기본 방향과 실제 회전을 맞추기 위한 보정값은 `_spriteForwardOffsetDegrees`(기본 90, 스프라이트가 기본적으로 위를 보고 있다고 가정)로 조정. Rigidbody2D의 Freeze Rotation Z 제약은 충돌로 인한 원치 않는 회전만 막을 뿐, `MoveRotation`을 통한 명시적 회전은 정상 동작함.
+  - `Update`에서 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 `_aimDirection`(바라볼 방향)을 계산하고, `FixedUpdate`에서 `Rigidbody2D.MoveRotation`으로 그 방향을 향해 회전(마우스 커서를 계속 바라봄, `PlayerAttack`의 공격 방향 계산과 동일한 방식). 스프라이트 기본 방향과 실제 회전을 맞추기 위한 보정값은 `_spriteForwardOffsetDegrees`(기본 90, 스프라이트가 기본적으로 위를 보고 있다고 가정)로 조정. Rigidbody2D의 Freeze Rotation Z 제약은 충돌로 인한 원치 않는 회전만 막을 뿐, `MoveRotation`을 통한 명시적 회전은 정상 동작함.
 - **Camera** (`Assets/Scripts/Camera/CameraFollow.cs`)
   - `Vector3.SmoothDamp`으로 `_target`(Player) 위치를 부드럽게 추적. `_smoothTime`으로 추적 속도 조절, 카메라 Z값은 고정.
 - **Enemy** (`Assets/Scripts/Enemy/Enemy.cs`, `EnemyDummy.cs`)
