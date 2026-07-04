@@ -25,6 +25,9 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 - **Player 공격** (`Assets/Scripts/Player/PlayerAttack.cs`, `SwordProjectile.cs`)
   - `PlayerAttack`: New Input System의 `Player/Attack` 액션(마우스 좌클릭/터치/게임패드 버튼)이 발생하면, 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 공격 방향을 계산하고 `SwordProjectile`을 생성. `_attacksPerSecond`(초당 공격 가능 횟수, 기본 1)로 공격 속도를 제한하며, `Time.time`이 `_nextAttackTime`을 넘기 전까지는 공격이 무시됨.
   - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출한 뒤 스스로 파괴됨. `_lifetime` 경과 시에도 자동 파괴.
+- **Item** (`Assets/Scripts/Item/ItemData.cs`, `SwordItemData.cs`)
+  - `ItemData`: 모든 아이템 데이터의 추상 베이스 `ScriptableObject`. 현재는 `_itemIcon`(Sprite) 하나만 보유 (Enemy/EnemyDummy와 동일한 부모-자식 구조).
+  - `SwordItemData`: `ItemData`를 상속만 하는 검 아이템 데이터 (`[CreateAssetMenu]`로 애셋 생성 가능). 실제 데이터 애셋은 `Assets/ScriptableObjects/Items/Sword.asset`.
 
 ## Change History
 | Commit | Description |
