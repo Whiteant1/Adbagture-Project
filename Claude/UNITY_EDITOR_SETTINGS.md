@@ -5,16 +5,6 @@
 
 ## Player Attack (검기 투사체) 설정
 
-### SwordProjectile 프리팹 생성 (`Assets/Prefabs/`)
-- [ ] 빈 GameObject 생성 후 이름을 `SwordProjectile`로 지정
-- [ ] `Sprite Renderer` 추가: 검기 스프라이트 연결 (기본 방향이 **+X(오른쪽)** 을 향하도록 스프라이트 제작/회전 — 스크립트가 `transform.right`로 방향을 회전시킴)
-- [ ] `Collider2D`(예: `BoxCollider2D` 또는 `CapsuleCollider2D`) 추가 후 `Is Trigger` 체크
-- [ ] `Rigidbody2D` 추가 (Body Type은 스크립트의 `Awake()`에서 자동으로 Kinematic 설정됨, Inspector 값은 무관)
-- [ ] `SwordProjectile.cs` 컴포넌트 추가
-  - `_moveSpeed`: 12 (기본값, 필요시 조정)
-  - `_lifetime`: 2 (초 단위, 화면 밖으로 나가면 자동 파괴)
-  - `_damage`: 5 (기본값, `PlayerAttack`에서 전달하는 값으로 덮어써짐)
-- [ ] 완성된 GameObject를 `Assets/Prefabs/SwordProjectile.prefab`으로 드래그하여 프리팹화 후 씬에서는 삭제
 
 ### Player GameObject에 PlayerAttack 컴포넌트 연결
 - [ ] Player GameObject에 `PlayerAttack.cs` 컴포넌트 추가
