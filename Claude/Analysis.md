@@ -21,3 +21,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | a343679 | CameraFollow 추가 (SmoothDamp 기반 부드러운 추적) |
 | d08a47c | Rigidbody2D 보간 적용으로 이동 시 떨림 현상 수정 |
 | 0e240b1 | EnemyDummy 추가 (체력/피격/사망 처리) |
+| 4865547 | Enemy 베이스 클래스로 리팩터링 (체력/이동속도/공격력/드롭아이템 공통화) |
