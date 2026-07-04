@@ -14,3 +14,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | Commit | Description |
 |---|---|
 | 972b9d0 | PlayerController 추가 (WASD 이동 + Rigidbody2D/Tilemap 충돌) |
+| a343679 | CameraFollow 추가 (SmoothDamp 기반 부드러운 추적) |
