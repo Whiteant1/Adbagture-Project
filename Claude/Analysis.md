@@ -1,1 +1,13 @@
-﻿
+# Architecture Analysis
+
+## Genre
+Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 카페 시뮬레이션 콘셉트에서 장르 전환됨)
+
+## Systems
+- **Player** (`Assets/Scripts/Player/PlayerController.cs`)
+  - New Input System의 `Player/Move` 액션(Vector2, WASD 포함)을 읽어 `Rigidbody2D.MovePosition`으로 이동.
+  - 벽/장애물 충돌은 Player의 Collider2D와 타일맵의 `TilemapCollider2D` 간 물리 충돌로 처리. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md` 참고.
+
+## Change History
+| Commit | Description |
+|---|---|

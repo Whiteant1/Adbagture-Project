@@ -1,7 +1,11 @@
-﻿# LevelUpCafe — Claude Code Instructions
+﻿# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# Adbagture — Claude Code Instructions
 
 ## Project Overview
-Unity 6 cafe simulation game. The player manages a cafe by serving customers, brewing drinks, and placing furniture. Targets Android and PC multi-platform.
+Unity 6 top-down (bird's-eye) roguelike game. Maps are built with Unity Tilemap. Targets Android and PC multi-platform.
 
 - **Engine**: Unity 6000.3.9f1 (URP 17.3.0, 2D Renderer)
 - **Language**: C#
@@ -10,6 +14,16 @@ Unity 6 cafe simulation game. The player manages a cafe by serving customers, br
 - **Reference Resolution**: 1080 × 1920 (Portrait)
 - **UI Canvas**: Screen Space - Camera, Canvas Scaler → Scale With Screen Size, Reference 1080×1920, Match 0.5
 - **Bubble/Popup Canvas (StatusBubbleManager)**: World Space (for in-world overhead display)
+
+## Build / Test
+No CLI build pipeline, linter, or test assembly exists in this repo yet (no `.asmdef`, no `Assets/**/Tests`, no CI workflow). Building and running happens through the Unity Editor (Unity 6000.3.9f1) — open the project and use **File → Build Settings**, or press Play on `Assets/Scenes/GameScene.unity`. `com.unity.test-framework` is present in `Packages/manifest.json` but unused; wire it up if tests are added.
+
+## Package Stack (Packages/manifest.json)
+Packages that shape how code should be written:
+- `com.unity.inputsystem` — New Input System (legacy `Input` class is forbidden, see conventions below)
+- `com.unity.2d.*` (animation, aseprite, psdimporter, spriteshape, tilemap, tilemap.extras) — 2D sprite/tilemap pipeline
+- `com.unity.visualscripting` — available alongside C# scripting
+- `com.unity.timeline` — for cutscenes/sequenced events
 
 ## Project Documentation (Claude/)
 - `Claude/Analysis.md` — full architecture analysis, system design, and key file paths
