@@ -9,13 +9,20 @@ namespace Adbagture.Enemy
         [SerializeField] private Enemy _enemyPrefab;
         [SerializeField] private HealthBarUI _healthBarPrefab;
         [SerializeField] private Transform _worldSpaceCanvas;
-        [SerializeField] private Vector3 _healthBarOffset = new Vector3(0f, 1f, 0f);
+        [SerializeField] private Vector3 _healthBarOffset = new(0f, 1f, 0f);
+        [SerializeField] private Vector3 _testSpawnPosition;
 
         public Enemy SpawnEnemy(Vector3 position)
         {
             Enemy enemy = Instantiate(_enemyPrefab, position, Quaternion.identity);
             HealthBarUI.Create(_healthBarPrefab, _worldSpaceCanvas, enemy.transform, enemy, _healthBarOffset);
             return enemy;
+        }
+
+        [ContextMenu("Spawn Enemy")]
+        private void SpawnEnemyFromInspector()
+        {
+            SpawnEnemy(_testSpawnPosition);
         }
     }
 }
