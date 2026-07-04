@@ -40,3 +40,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 8eb9fe2 | SwordProjectile의 Adbagture.Enemy 네임스페이스/Enemy 클래스명 충돌(CS0118) 컴파일 오류 수정 |
 | ec4ac12 | PlayerController에 이동 방향 회전(Rigidbody2D.MoveRotation) 기능 추가 |
 | e3dd796 | PlayerController 회전 기준을 이동 방향에서 마우스 커서 방향으로 변경 |
+| 763aa49 | PlayerAttack에 초당 공격 가능 횟수(_attacksPerSecond) 기반 공격 속도 제한 추가 |
