@@ -1,5 +1,4 @@
 using UnityEngine;
-using Adbagture.Enemy;
 
 namespace Adbagture.Player
 {
@@ -36,8 +35,7 @@ namespace Adbagture.Player
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            Enemy enemy = other.GetComponent<Enemy>();
-            if (enemy == null)
+            if (!other.TryGetComponent(out Adbagture.Enemy.Enemy enemy))
             {
                 return;
             }
