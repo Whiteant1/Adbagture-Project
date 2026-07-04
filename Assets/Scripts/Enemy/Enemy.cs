@@ -1,0 +1,46 @@
+using UnityEngine;
+
+namespace Adbagture.Enemy
+{
+    [RequireComponent(typeof(Collider2D))]
+    public abstract class Enemy : MonoBehaviour
+    {
+        [SerializeField] protected float _maxHealth = 10f;
+        [SerializeField] protected float _moveSpeed = 2f;
+        [SerializeField] protected float _attackPower = 1f;
+        [SerializeField] protected GameObject _dropItemPrefab;
+
+        protected float _currentHealth;
+
+        public float MoveSpeed => _moveSpeed;
+        public float AttackPower => _attackPower;
+
+        protected virtual void Awake()
+        {
+            _currentHealth = _maxHealth;
+        }
+
+        public virtual void TakeDamage(float amount)
+        {
+            _currentHealth -= amount;
+            Debug.Log($"{name}이(가) {amount} 피해를 받음 (남은 체력: {_currentHealth}/{_maxHealth})");
+
+            if (_currentHealth <= 0f)
+            {
+                Die();
+            }
+        }
+
+        protected virtual void Die()
+        {
+            Debug.Log($"{name} 처치됨");
+
+            if (_dropItemPrefab != null)
+            {
+                Instantiate(_dropItemPrefab, transform.position, Quaternion.identity);
+            }
+
+            Destroy(gameObject);
+        }
+    }
+}
