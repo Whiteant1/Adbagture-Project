@@ -21,6 +21,9 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - World Space Canvas 하위에 생성되는 체력바. `Create(...)` 정적 팩토리로 타겟 Transform과 `IHealthProvider`를 받아 `LateUpdate`에서 위치 추적 + fillAmount 갱신. 타겟이 파괴되면 자신도 함께 파괴됨.
 - **Player 체력** (`Assets/Scripts/Player/PlayerHealth.cs`)
   - `IHealthProvider` 구현. `Start()`에서 자신의 체력바를 생성. `TakeDamage`는 0 이하로 내려가지 않게 클램프만 하고 사망 처리는 아직 없음 (게임오버 흐름은 추후 결정).
+- **Player 공격** (`Assets/Scripts/Player/PlayerAttack.cs`, `SwordProjectile.cs`)
+  - `PlayerAttack`: New Input System의 `Player/Attack` 액션(마우스 좌클릭/터치/게임패드 버튼)이 발생하면, 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 공격 방향을 계산하고 `SwordProjectile`을 생성.
+  - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출한 뒤 스스로 파괴됨. `_lifetime` 경과 시에도 자동 파괴.
 
 ## Change History
 | Commit | Description |

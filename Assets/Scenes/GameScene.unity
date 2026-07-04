@@ -412,7 +412,7 @@ GameObject:
   - component: {fileID: 1040371808}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1468,6 +1468,7 @@ MonoBehaviour:
   _healthBarPrefab: {fileID: 4145312954925737525, guid: f4e2cee80ab2ec14fb01922e62fad034, type: 3}
   _worldSpaceCanvas: {fileID: 1975302589}
   _healthBarOffset: {x: 0, y: 1, z: 0}
+  _testSpawnPosition: {x: 0, y: 0, z: 0}
 --- !u!4 &1454171313
 Transform:
   m_ObjectHideFlags: 0
