@@ -1,9 +1,10 @@
 using UnityEngine;
+using Adbagture.Common;
 
 namespace Adbagture.Enemy
 {
     [RequireComponent(typeof(Collider2D))]
-    public abstract class Enemy : MonoBehaviour
+    public abstract class Enemy : MonoBehaviour, IHealthProvider
     {
         [SerializeField] protected float _maxHealth = 10f;
         [SerializeField] protected float _moveSpeed = 2f;
@@ -14,6 +15,8 @@ namespace Adbagture.Enemy
 
         public float MoveSpeed => _moveSpeed;
         public float AttackPower => _attackPower;
+        public float CurrentHealth => _currentHealth;
+        public float MaxHealth => _maxHealth;
 
         protected virtual void Awake()
         {
