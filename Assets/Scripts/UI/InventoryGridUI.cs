@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using Adbagture.Item;
 
 namespace Adbagture.UI
 {
@@ -22,6 +23,34 @@ namespace Adbagture.UI
             for (int i = 0; i < slotCount; i++)
             {
                 _slots[i] = Instantiate(_slotPrefab, _slotParent);
+            }
+        }
+
+        private void OnEnable()
+        {
+            InventoryManager.Instance.OnInventoryChanged += Refresh;
+            Refresh();
+        }
+
+        private void OnDisable()
+        {
+            InventoryManager.Instance.OnInventoryChanged -= Refresh;
+        }
+
+        private void Refresh()
+        {
+            IReadOnlyList<ItemData> items = InventoryManager.Instance.Items;
+
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                if (i < items.Count)
+                {
+                    _slots[i].SetIcon(items[i].ItemIcon);
+                }
+                else
+                {
+                    _slots[i].Clear();
+                }
             }
         }
     }

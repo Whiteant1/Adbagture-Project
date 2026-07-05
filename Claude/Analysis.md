@@ -30,14 +30,15 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `Awake()` 시점에 인스펙터에 배치된 위치를 '열림' 위치로 기록하고, 패널 높이(`RectTransform.rect.height`)에서 `_closedPeekHeight`(기본 200, 맨 윗줄 슬롯이 살짝 보이는 높이)만큼 뺀 거리만 아래로 내린 좌표를 '닫힘' 위치로 계산해 시작 시 미리 숨겨둠 (완전히 안 보이게 내리지 않고 첫 줄이 화면 아래쪽에 살짝 걸쳐 보임). 토글 시 `Coroutine` + `AnimationCurve`로 두 위치 사이를 보간해 하단→상단 슬라이드 연출. `Time.unscaledDeltaTime` 사용으로 추후 인벤토리 오픈 중 게임 일시정지 연출과도 호환.
   - 슬롯 그리드는 `InventoryGridUI`가 담당 (아래 항목 참고). 인벤토리 데이터(실제 아이템 보유 목록) 연동은 아직 없음, 추후 결정.
 - **UI - Inventory Grid** (`Assets/Scripts/UI/InventoryGridUI.cs`, `InventorySlotUI.cs`)
-  - `InventoryGridUI`: `_columns` × `_rows`개의 `InventorySlotUI`를 `Awake()`에서 `_slotPrefab`으로부터 `_slotParent`에 동적 생성 (코드 기본값은 6×4지만, 실제 씬 인스턴스는 인스펙터에서 8×4=32칸으로 오버라이드됨). 실제 격자 배치는 `_slotParent`에 붙은 Unity `GridLayoutGroup`(에디터 설정)이 담당하고, 코드는 개수만큼 인스턴스화하는 역할만 함. 생성된 슬롯 목록은 `Slots`(읽기 전용)로 노출해 추후 아이템 데이터 바인딩에 사용 예정.
-  - `InventorySlotUI`: 슬롯 하나의 아이콘 표시를 담당. `SetIcon(Sprite)`로 아이콘 스프라이트 지정 + `Image.enabled` 토글, `Clear()`로 비우기. 아직 아이템 데이터(`ItemData`)를 직접 참조하지 않고 `Sprite`만 다룸 (인벤토리 데이터 모델은 추후 결정).
+  - `InventoryGridUI`: `_columns` × `_rows`개의 `InventorySlotUI`를 `Awake()`에서 `_slotPrefab`으로부터 `_slotParent`에 동적 생성 (코드 기본값은 6×4지만, 실제 씬 인스턴스는 인스펙터에서 8×4=32칸으로 오버라이드됨). 실제 격자 배치는 `_slotParent`에 붙은 Unity `GridLayoutGroup`(에디터 설정)이 담당하고, 코드는 개수만큼 인스턴스화하는 역할만 함. `OnEnable`에서 `InventoryManager.Instance.OnInventoryChanged` 이벤트를 구독해 `Refresh()`로 슬롯 아이콘을 갱신(아이템 인덱스 `i` < `Items.Count`면 아이콘 표시, 아니면 `Clear()`). `Slots`(읽기 전용)로 슬롯 목록도 노출.
+  - `InventorySlotUI`: 슬롯 하나의 아이콘 표시를 담당. `SetIcon(Sprite)`로 아이콘 스프라이트 지정 + `Image.enabled` 토글, `Clear()`로 비우기. 아직 아이템 데이터(`ItemData`)를 직접 참조하지 않고 `Sprite`만 다룸.
   - 참고: 기준 해상도가 1080×1920(세로)에서 1920×1080(가로 FHD)으로 변경됨. `Claude/UNITY_EDITOR_SETTINGS.md`의 모든 UI 크기는 가로 기준으로 갱신됨.
 - **Item** (`Assets/Scripts/Item/`)
   - `ItemData`: 모든 아이템 데이터의 추상 베이스 `ScriptableObject`. 현재는 `_itemIcon`(Sprite) 하나만 보유 (Enemy/EnemyDummy와 동일한 부모-자식 구조).
   - `SwordItemData`: `ItemData`를 상속만 하는 검 아이템 데이터 (`[CreateAssetMenu]`로 애셋 생성 가능). 실제 데이터 애셋은 `Assets/ScriptableObjects/Items/Sword.asset`.
-  - `ItemPickup`: 월드에 놓이는 범용 아이템 픽업. `Awake`에서 `Collider2D`를 트리거로 설정하고 `_itemData.ItemIcon`을 `SpriteRenderer`에 반영. `Init(ItemData)`로 스폰 시점에 데이터를 주입할 수 있어 아이템별 프리팹 없이 하나의 프리팹(`Assets/Prefabs/ItemPickup.prefab`)을 재사용. `OnTriggerEnter2D`에서 `PlayerController`를 감지하면 획득 로그 출력 후 `Destroy` (인벤토리 연동은 추후 결정).
+  - `ItemPickup`: 월드에 놓이는 범용 아이템 픽업. `Awake`에서 `Collider2D`를 트리거로 설정하고 `_itemData.ItemIcon`을 `SpriteRenderer`에 반영. `Init(ItemData)`로 스폰 시점에 데이터를 주입할 수 있어 아이템별 프리팹 없이 하나의 프리팹(`Assets/Prefabs/ItemPickup.prefab`)을 재사용. `OnTriggerEnter2D`에서 `PlayerController`를 감지하면 `InventoryManager.Instance.AddItem(_itemData)`를 호출하고, 성공(용량 여유 있음)한 경우에만 획득 로그 출력 후 `Destroy`. 인벤토리가 가득 찬 경우 픽업은 월드에 그대로 남음.
   - `ItemManager` (`Singleton<ItemManager>`): `_itemPickupPrefab`을 보유하고 `SpawnItemPickup(ItemData, Vector3)`로 픽업을 생성 + `Init` 호출. `Enemy.Die()`가 여기에 위임해 적 처치 시 아이템을 드롭.
+  - `InventoryManager` (`Singleton<InventoryManager>`): 보유 아이템 목록(`List<ItemData>`, `_capacity`로 상한 제한)을 들고 있는 순수 데이터 매니저. `AddItem(ItemData)`가 용량 여유가 있으면 목록에 추가하고 `OnInventoryChanged` 이벤트를 발행, 없으면 `false` 반환. UI(`InventoryGridUI`)는 이 이벤트를 구독해 렌더링만 담당하고, `ItemPickup` 등 데이터 변경 주체는 UI를 직접 참조하지 않음 (이벤트 기반 결합도 최소화).
 
 ## Change History
 | Commit | Description |
@@ -59,3 +60,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 13bd5b3 | 인벤토리 패널 하단 슬라이드 업 연출(InventoryUI, Player/Inventory 액션) 추가 |
 | 29e8049 | 기준 해상도 1920×1080(가로 FHD) 전환, 인벤토리 슬롯 그리드(InventoryGridUI/InventorySlotUI, 6×4) 추가 |
 | 8181367 | 인벤토리 슬롯 8×4=32칸 씬 반영, 닫힘 시 맨 윗줄 슬롯이 보이도록 InventoryUI에 _closedPeekHeight 추가 |
+| (다음 커밋) | InventoryManager 추가(아이템 획득 → 인벤토리 데이터 연동, 이벤트 기반), ItemPickup/InventoryGridUI가 이를 구독하도록 연결 |

@@ -13,3 +13,11 @@
 ## 인벤토리 닫힘 시 첫 줄 슬롯 살짝 보이기
 - [ ] `InventoryUI` 컴포넌트에 `Closed Peek Height` 필드 추가됨 (기본값 200 = 맨 윗줄 슬롯 + 상단 여백이 보이는 높이). 현재 그리드 규격(슬롯 120, 상단 여백 약 80) 기준으로 계산된 값이므로, 슬롯 크기/여백을 바꾸면 이 값도 같이 조정
 - [ ] Play 모드에서 인벤토리를 닫았을 때 맨 윗줄 슬롯이 화면 아래쪽에 살짝 걸쳐 보이는지 확인
+
+## 아이템 획득 → 인벤토리 연동 (InventoryManager)
+- [ ] `GameScene`에 빈 GameObject 생성, 이름 `InventoryManager`
+  - [ ] `InventoryManager` 컴포넌트(`Assets/Scripts/Item/InventoryManager.cs`) 추가
+  - [ ] `Capacity` 필드가 `SlotGrid`의 총 슬롯 수(현재 8×4=32)와 일치하는지 확인. 다르면 표시가 안 되는 아이템이 생기니 반드시 맞출 것
+- [ ] `SlotGrid`(`InventoryGridUI` 컴포넌트가 붙은 오브젝트)가 씬에 `InventoryManager`보다 먼저 비활성화되지 않는지 확인 (둘 다 씬 시작 시 활성 상태여야 `OnEnable` 구독이 정상 동작)
+- [ ] Play 모드에서 `EnemyDummy`를 처치해 검 아이템을 드롭시킨 뒤, Player가 주우면 `InventoryPanel`을 열었을 때 첫 번째 슬롯에 검 아이콘이 표시되는지 확인
+- [ ] 인벤토리가 가득 찬 상태(`Capacity`개 아이템 보유)에서 추가로 주우려 하면 픽업이 사라지지 않고 그대로 월드에 남아있는지 확인 (용량 초과 시 획득 실패 처리)
