@@ -27,7 +27,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출한 뒤 스스로 파괴됨. `_lifetime` 경과 시에도 자동 파괴.
 - **UI - Inventory** (`Assets/Scripts/UI/InventoryUI.cs`)
   - `InputSystem_Actions`의 `Player/Inventory` 액션(`<Keyboard>/e`, 단순 Press)이 발생하면 패널을 토글. 기존 `Player/Interact` 액션(`<Keyboard>/e`, Hold)과 같은 키를 공유하므로 짧게 누르면 인벤토리 토글, 길게 누르면 상호작용이라는 구도가 됨.
-  - `Awake()` 시점에 인스펙터에 배치된 위치를 '열림' 위치로 기록하고, 패널 높이(`RectTransform.rect.height`)에서 `_closedPeekHeight`(기본 200, 맨 윗줄 슬롯이 살짝 보이는 높이)만큼 뺀 거리만 아래로 내린 좌표를 '닫힘' 위치로 계산해 시작 시 미리 숨겨둠 (완전히 안 보이게 내리지 않고 첫 줄이 화면 아래쪽에 살짝 걸쳐 보임). 토글 시 `Coroutine` + `AnimationCurve`로 두 위치 사이를 보간해 하단→상단 슬라이드 연출. `Time.unscaledDeltaTime` 사용으로 추후 인벤토리 오픈 중 게임 일시정지 연출과도 호환.
+  - `Awake()` 시점에 인스펙터에 배치된 위치(에디터에서 화면을 가리지 않도록 미리 내려둔 위치, 예: y=-500)를 '닫힘' 위치로 간주하고, 패널 높이(`RectTransform.rect.height`)에서 `_closedPeekHeight`(기본 200, 맨 윗줄 슬롯이 살짝 보이는 높이)를 뺀 만큼 위로 올린 좌표를 '열림' 위치로 계산 (완전히 안 보이게 내리지 않고 첫 줄이 화면 아래쪽에 살짝 걸쳐 보임). 토글 시 `Coroutine` + `AnimationCurve`로 두 위치 사이를 보간해 하단→상단 슬라이드 연출. `Time.unscaledDeltaTime` 사용으로 추후 인벤토리 오픈 중 게임 일시정지 연출과도 호환.
   - 슬롯 그리드는 `InventoryGridUI`가 담당 (아래 항목 참고). 인벤토리 데이터(실제 아이템 보유 목록) 연동은 아직 없음, 추후 결정.
 - **UI - Inventory Grid** (`Assets/Scripts/UI/InventoryGridUI.cs`, `InventorySlotUI.cs`)
   - `InventoryGridUI`: `_columns` × `_rows`개의 `InventorySlotUI`를 `Awake()`에서 `_slotPrefab`으로부터 `_slotParent`에 동적 생성 (코드 기본값은 6×4지만, 실제 씬 인스턴스는 인스펙터에서 8×4=32칸으로 오버라이드됨). 실제 격자 배치는 `_slotParent`에 붙은 Unity `GridLayoutGroup`(에디터 설정)이 담당하고, 코드는 개수만큼 인스턴스화하는 역할만 함. `OnEnable`에서 `InventoryManager.Instance.OnInventoryChanged` 이벤트를 구독해 `Refresh()`로 슬롯 아이콘을 갱신(아이템 인덱스 `i` < `Items.Count`면 아이콘 표시, 아니면 `Clear()`). `Slots`(읽기 전용)로 슬롯 목록도 노출.
@@ -61,3 +61,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 29e8049 | 기준 해상도 1920×1080(가로 FHD) 전환, 인벤토리 슬롯 그리드(InventoryGridUI/InventorySlotUI, 6×4) 추가 |
 | 8181367 | 인벤토리 슬롯 8×4=32칸 씬 반영, 닫힘 시 맨 윗줄 슬롯이 보이도록 InventoryUI에 _closedPeekHeight 추가 |
 | a2ed096 | InventoryManager 추가(아이템 획득 → 인벤토리 데이터 연동, 이벤트 기반), ItemPickup/InventoryGridUI가 이를 구독하도록 연결 |
+| (다음 커밋) | InventoryUI 위치 계산 기준 반전: 인스펙터 위치를 '닫힘' 기준으로 삼고 '열림' 위치를 위로 계산하도록 수정 (에디터에서 화면 안 가리게 패널을 y=-500으로 미리 내려둔 것에 맞춤) |

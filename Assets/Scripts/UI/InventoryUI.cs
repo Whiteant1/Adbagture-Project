@@ -19,12 +19,11 @@ namespace Adbagture.UI
 
         private void Awake()
         {
-            // 인스펙터에서 배치한 위치를 '열렸을 때' 위치로 간주하고, 패널 높이에서 _closedPeekHeight만큼 남긴 위치를 '닫힘' 위치로 계산
-            // (완전히 숨기지 않고 맨 윗줄 슬롯이 살짝 보이도록 하기 위함)
-            _shownAnchoredPosition = _panelRectTransform.anchoredPosition;
+            // 인스펙터에 배치한 위치(에디터에서 화면을 가리지 않도록 미리 내려둔 위치)를 '닫힘' 위치로 간주하고,
+            // 패널 높이에서 _closedPeekHeight만큼 뺀 만큼 위로 올린 위치를 '열림' 위치로 계산
+            _hiddenAnchoredPosition = _panelRectTransform.anchoredPosition;
             float peekHeight = Mathf.Clamp(_closedPeekHeight, 0f, _panelRectTransform.rect.height);
-            _hiddenAnchoredPosition = _shownAnchoredPosition + Vector2.down * (_panelRectTransform.rect.height - peekHeight);
-            _panelRectTransform.anchoredPosition = _hiddenAnchoredPosition;
+            _shownAnchoredPosition = _hiddenAnchoredPosition + Vector2.up * (_panelRectTransform.rect.height - peekHeight);
         }
 
         private void OnEnable()
