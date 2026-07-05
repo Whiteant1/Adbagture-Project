@@ -36,7 +36,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 - **Item** (`Assets/Scripts/Item/`)
   - `ItemData`: 모든 아이템 데이터의 추상 베이스 `ScriptableObject`. 현재는 `_itemIcon`(Sprite) 하나만 보유 (Enemy/EnemyDummy와 동일한 부모-자식 구조).
   - `SwordItemData`: `ItemData`를 상속만 하는 검 아이템 데이터 (`[CreateAssetMenu]`로 애셋 생성 가능). 실제 데이터 애셋은 `Assets/ScriptableObjects/Items/Sword.asset`.
-  - `ItemPickup`: 월드에 놓이는 범용 아이템 픽업. `Awake`에서 `Collider2D`를 트리거로 설정하고 `_itemData.ItemIcon`을 `SpriteRenderer`에 반영. `Init(ItemData)`로 스폰 시점에 데이터를 주입할 수 있어 아이템별 프리팹 없이 하나의 프리팹(`Assets/Prefabs/ItemPickup.prefab`)을 재사용. `OnTriggerEnter2D`에서 `PlayerController`를 감지하면 `InventoryManager.Instance.AddItem(_itemData)`를 호출하고, 성공(용량 여유 있음)한 경우에만 획득 로그 출력 후 `Destroy`. 인벤토리가 가득 찬 경우 픽업은 월드에 그대로 남음.
+  - `ItemPickup`: 월드에 놓이는 범용 아이템 픽업. `Awake`에서 `Collider2D`를 트리거로 설정하고 `_itemData.ItemIcon`을 `SpriteRenderer`에 반영. `Init(ItemData)`로 스폰 시점에 데이터를 주입할 수 있어 아이템별 프리팹 없이 하나의 프리팹(`Assets/Prefabs/ItemPickup.prefab`)을 재사용. `OnTriggerEnter2D`에서 `PlayerController`를 감지하면 `InventoryManager.Instance.AddItem(_itemData)`를 호출하고, 성공(용량 여유 있음)한 경우에만 `Destroy`. 인벤토리가 가득 찬 경우 픽업은 월드에 그대로 남음.
   - `ItemManager` (`Singleton<ItemManager>`): `_itemPickupPrefab`을 보유하고 `SpawnItemPickup(ItemData, Vector3)`로 픽업을 생성 + `Init` 호출. `Enemy.Die()`가 여기에 위임해 적 처치 시 아이템을 드롭.
   - `InventoryManager` (`Singleton<InventoryManager>`): 보유 아이템을 `InventoryStack`(아이템 + 개수) 목록으로 관리하는 순수 데이터 매니저. `_capacity`(슬롯 수 상한, 기본 32)와 `_maxStackCount`(스택당 최대 개수, 기본 99)로 제한. `AddItem(ItemData)`는 같은 아이템의 스택 중 아직 99 미만인 것이 있으면 그 `Count`를 늘리고, 없으면 슬롯 여유가 있을 때만 새 스택(`Count = 1`)을 추가, 아니면 `false` 반환. 성공 시 `OnInventoryChanged` 이벤트 발행. UI(`InventoryGridUI`)는 이 이벤트를 구독해 렌더링만 담당하고, `ItemPickup` 등 데이터 변경 주체는 UI를 직접 참조하지 않음 (이벤트 기반 결합도 최소화).
   - `InventoryStack`: `ItemData Item`(읽기 전용) + `int Count`만 갖는 순수 데이터 클래스. UI/매니저가 공유하는 최소 단위.
@@ -65,3 +65,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 38c37d6 | InventoryUI 위치 계산 기준 반전: 인스펙터 위치를 '닫힘' 기준으로 삼고 '열림' 위치를 위로 계산하도록 수정 (에디터에서 화면 안 가리게 패널을 y=-500으로 미리 내려둔 것에 맞춤) |
 | 918b754 | 인벤토리 아이템 스택(InventoryStack) 도입, 같은 아이템 최대 99개까지 겹치고 슬롯에 개수 표시 |
 | 3e2fa12 | InventorySlotUI 개수 텍스트를 레거시 Text에서 TextMeshProUGUI로 변경 |
+| c0537e0 | ItemPickup 아이템 획득 로그 제거, InventorySlot 프리팹 CountText 연결 등 에디터 설정 반영 |
