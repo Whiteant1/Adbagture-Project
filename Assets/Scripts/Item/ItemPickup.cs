@@ -38,7 +38,6 @@ namespace Adbagture.Item
 
             if (InventoryManager.Instance.AddItem(_itemData))
             {
-                Debug.Log($"{_itemData.name} 아이템 획득");
                 Destroy(gameObject);
             }
         }
