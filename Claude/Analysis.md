@@ -60,4 +60,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 13bd5b3 | 인벤토리 패널 하단 슬라이드 업 연출(InventoryUI, Player/Inventory 액션) 추가 |
 | 29e8049 | 기준 해상도 1920×1080(가로 FHD) 전환, 인벤토리 슬롯 그리드(InventoryGridUI/InventorySlotUI, 6×4) 추가 |
 | 8181367 | 인벤토리 슬롯 8×4=32칸 씬 반영, 닫힘 시 맨 윗줄 슬롯이 보이도록 InventoryUI에 _closedPeekHeight 추가 |
-| (다음 커밋) | InventoryManager 추가(아이템 획득 → 인벤토리 데이터 연동, 이벤트 기반), ItemPickup/InventoryGridUI가 이를 구독하도록 연결 |
+| a2ed096 | InventoryManager 추가(아이템 획득 → 인벤토리 데이터 연동, 이벤트 기반), ItemPickup/InventoryGridUI가 이를 구독하도록 연결 |
