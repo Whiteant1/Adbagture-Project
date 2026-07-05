@@ -39,13 +39,13 @@ namespace Adbagture.UI
 
         private void Refresh()
         {
-            IReadOnlyList<ItemData> items = InventoryManager.Instance.Items;
+            IReadOnlyList<InventoryStack> stacks = InventoryManager.Instance.Stacks;
 
             for (int i = 0; i < _slots.Length; i++)
             {
-                if (i < items.Count)
+                if (i < stacks.Count)
                 {
-                    _slots[i].SetIcon(items[i].ItemIcon);
+                    _slots[i].SetItem(stacks[i].Item.ItemIcon, stacks[i].Count);
                 }
                 else
                 {

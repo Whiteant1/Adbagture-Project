@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 7289178531570252106}
   - component: {fileID: 4145312954925737525}
   m_Layer: 5
-  m_Name: HealthBar
+  m_Name: Prefab_HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

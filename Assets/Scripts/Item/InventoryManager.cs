@@ -8,21 +8,32 @@ namespace Adbagture.Item
     public class InventoryManager : Singleton<InventoryManager>
     {
         [SerializeField] private int _capacity = 32;
+        [SerializeField] private int _maxStackCount = 99;
 
-        private readonly List<ItemData> _items = new List<ItemData>();
+        private readonly List<InventoryStack> _stacks = new List<InventoryStack>();
 
-        public IReadOnlyList<ItemData> Items => _items;
+        public IReadOnlyList<InventoryStack> Stacks => _stacks;
 
         public event Action OnInventoryChanged;
 
         public bool AddItem(ItemData item)
         {
-            if (_items.Count >= _capacity)
+            foreach (InventoryStack stack in _stacks)
+            {
+                if (stack.Item == item && stack.Count < _maxStackCount)
+                {
+                    stack.Count++;
+                    OnInventoryChanged?.Invoke();
+                    return true;
+                }
+            }
+
+            if (_stacks.Count >= _capacity)
             {
                 return false;
             }
 
-            _items.Add(item);
+            _stacks.Add(new InventoryStack(item, 1));
             OnInventoryChanged?.Invoke();
             return true;
         }

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 237344219519947177}
   - component: {fileID: 389560065298149797}
   m_Layer: 0
-  m_Name: SwordProjectile
+  m_Name: Prefab_SwordProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
