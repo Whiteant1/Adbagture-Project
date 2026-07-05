@@ -1,25 +1,30 @@
 ﻿# Unity Editor Manual Setup Checklist
 
 ## 공통 UI 규격 치트시트
-기준 해상도 1080 × 1920 (Portrait). Screen Space 요소는 px 단위, World Space 요소는 world unit 단위.
+기준 해상도 1920 × 1080 (Landscape, Full HD). Screen Space 요소는 px 단위, World Space 요소는 world unit 단위.
 
 | 요소 | 타입 | 크기 (W×H) | 비고 |
 |---|---|---|---|
-| InventoryPanel | Screen Space | 1080 × 1300 | 하단 고정, 화면 아래에서 위로 슬라이드 |
+| Canvas_ScreenSpace | Screen Space | 1920 × 1080 | Reference Resolution, Match 0.5 |
+| UI_Inventory | Screen Space | 1820 × 700 | 하단 고정(가로 중앙, 양옆 50px 여백), 화면 아래→위 슬라이드. `InventoryUI` 연결 완료 |
+| SlotGrid | Screen Space | 820 × 540 | UI_Inventory 중앙, Grid Layout Group |
+| InventorySlot | Screen Space | 120 × 120 | 6×4 = 24칸, Spacing 20×20 |
 
-## 인벤토리 UI (슬라이드 패널) 설정
-- [ ] `InputSystem_Actions` 애셋에서 `Player/Inventory` 액션이 정상 생성되었는지 확인 (코드에서 이미 `<Keyboard>/e` 바인딩 추가함, 별도 작업 불요)
-- [ ] `GameScene`에 Screen Space 메인 UI용 Canvas가 없다면 새로 생성: 이름 `Canvas_screenSpace`
-  - [ ] `Render Mode` → `Screen Space - Camera`, `Render Camera` → `Main Camera`
-  - [ ] `Canvas Scaler` → `UI Scale Mode: Scale With Screen Size`, `Reference Resolution: 1080 x 1920`, `Match: 0.5`
-  - [ ] 씬에 이미 있는 `EventSystem`을 재사용 (새로 만들지 않기)
-- [ ] `Canvas_screenSpace` 하위에 빈 GameObject 생성, 이름 `InventoryPanel`
-  - [ ] `RectTransform`: Anchor Min `(0, 0)`, Anchor Max `(1, 0)`, Pivot `(0.5, 0)`
-  - [ ] `Height: 1300`, `Anchored Position: (0, 0)` (열렸을 때 위치 = 화면 하단에 딱 붙은 상태)
-  - [ ] `Image` 컴포넌트 추가 (패널 배경, Color 아무 값이나 임시 지정 가능)
-- [ ] `InventoryPanel`에 `InventoryUI` 컴포넌트(`Assets/Scripts/UI/InventoryUI.cs`) 추가
-  - [ ] `Panel Rect Transform` 필드에 자기 자신(`InventoryPanel`의 RectTransform) 할당
-  - [ ] `Toggle Action` 필드에 `InputSystem_Actions` 애셋 → `Player` 맵 → `Inventory` 액션 할당
-  - [ ] `Slide Duration` 기본값 0.25초로 충분한지 확인, 원하는 속도로 조정 가능
-- [ ] Play 모드에서 E 키를 짧게 눌렀을 때 `InventoryPanel`이 화면 아래에서 위로 슬라이드해 올라오고, 다시 누르면 아래로 슬라이드해 사라지는지 확인
-  - [ ] 참고: `Interact` 액션(E 길게 누르기)과 `Inventory` 액션(E 짧게 누르기)이 같은 키를 공유하므로, 짧게 눌렀을 때만 인벤토리가 토글되는지 확인
+## 인벤토리 슬롯 그리드 설정 (가로 6칸 × 세로 4칸, 총 24칸)
+현재 `Canvas_ScreenSpace`(1920×1080 기준) 하위에 `UI_Inventory` 패널까지는 만들어져 있고 정상 동작 확인됨. 아래는 그 안에 슬롯 그리드를 추가하는 작업.
+
+- [ ] `Assets/Prefabs/InventorySlot.prefab` 제작
+  - [ ] 빈 GameObject 생성, 이름 `InventorySlot`, `RectTransform Width/Height: 120 x 120`
+  - [ ] 배경용 `Image` 컴포넌트 추가 (슬롯 테두리/배경, Color 임시 지정 가능)
+  - [ ] 자식으로 `Icon` GameObject 생성 후 `Image` 컴포넌트 추가 (아이템 아이콘 표시용)
+  - [ ] `InventorySlot`에 `InventorySlotUI` 컴포넌트(`Assets/Scripts/UI/InventorySlotUI.cs`) 추가, `Icon Image` 필드에 `Icon`의 `Image` 할당
+  - [ ] 완성 후 `Assets/Prefabs/` 폴더로 드래그해 프리팹화하고 씬에 남은 인스턴스는 삭제 (프리팹 애셋만 유지)
+- [ ] `UI_Inventory` 하위에 빈 GameObject 생성, 이름 `SlotGrid`
+  - [ ] `RectTransform`: Anchor/Pivot `(0.5, 0.5)` (패널 중앙 정렬), `Width 820`, `Height 540`, `Anchored Position (0, 0)`
+  - [ ] `Grid Layout Group` 컴포넌트 추가: `Cell Size (120, 120)`, `Spacing (20, 20)`, `Constraint: Fixed Column Count`, `Constraint Count: 6`
+  - [ ] `InventoryGridUI` 컴포넌트(`Assets/Scripts/UI/InventoryGridUI.cs`) 추가
+    - [ ] `Slot Prefab` 필드에 `Assets/Prefabs/InventorySlot.prefab` 할당
+    - [ ] `Slot Parent` 필드에 `SlotGrid`(자기 자신의 Transform) 할당
+    - [ ] `Columns: 6`, `Rows: 4` 기본값 확인
+- [ ] Play 모드에서 인벤토리를 열었을 때 6×4 = 24칸의 빈 슬롯이 격자로 배치되어 보이는지 확인 (아이템 아이콘 연동은 추후 결정)
+- [ ] 참고: `Canvas_ScreenSpace` 바로 아래에 컴포넌트 없는 빈 `UI_Inventory`라는 이름의 오브젝트가 하나 더 있음 (실제 패널과는 별개). 의도한 것이 아니라면 정리 필요.

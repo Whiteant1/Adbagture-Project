@@ -28,7 +28,11 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 - **UI - Inventory** (`Assets/Scripts/UI/InventoryUI.cs`)
   - `InputSystem_Actions`의 `Player/Inventory` 액션(`<Keyboard>/e`, 단순 Press)이 발생하면 패널을 토글. 기존 `Player/Interact` 액션(`<Keyboard>/e`, Hold)과 같은 키를 공유하므로 짧게 누르면 인벤토리 토글, 길게 누르면 상호작용이라는 구도가 됨.
   - `Awake()` 시점에 인스펙터에 배치된 위치를 '열림' 위치로 기록하고, 패널 높이(`RectTransform.rect.height`)만큼 아래로 내린 좌표를 '닫힘' 위치로 계산해 시작 시 미리 숨겨둠. 토글 시 `Coroutine` + `AnimationCurve`로 두 위치 사이를 보간해 하단→상단 슬라이드 연출. `Time.unscaledDeltaTime` 사용으로 추후 인벤토리 오픈 중 게임 일시정지 연출과도 호환.
-  - 실제 아이템 슬롯/그리드 UI는 아직 없음 (패널 슬라이드 연출만 구현, 인벤토리 데이터 연동은 추후 결정).
+  - 슬롯 그리드는 `InventoryGridUI`가 담당 (아래 항목 참고). 인벤토리 데이터(실제 아이템 보유 목록) 연동은 아직 없음, 추후 결정.
+- **UI - Inventory Grid** (`Assets/Scripts/UI/InventoryGridUI.cs`, `InventorySlotUI.cs`)
+  - `InventoryGridUI`: `_columns`(기본 6) × `_rows`(기본 4) = 24개의 `InventorySlotUI`를 `Awake()`에서 `_slotPrefab`으로부터 `_slotParent`에 동적 생성. 실제 격자 배치는 `_slotParent`에 붙은 Unity `GridLayoutGroup`(에디터 설정)이 담당하고, 코드는 개수만큼 인스턴스화하는 역할만 함. 생성된 슬롯 목록은 `Slots`(읽기 전용)로 노출해 추후 아이템 데이터 바인딩에 사용 예정.
+  - `InventorySlotUI`: 슬롯 하나의 아이콘 표시를 담당. `SetIcon(Sprite)`로 아이콘 스프라이트 지정 + `Image.enabled` 토글, `Clear()`로 비우기. 아직 아이템 데이터(`ItemData`)를 직접 참조하지 않고 `Sprite`만 다룸 (인벤토리 데이터 모델은 추후 결정).
+  - 참고: 기준 해상도가 1080×1920(세로)에서 1920×1080(가로 FHD)으로 변경됨. `Claude/UNITY_EDITOR_SETTINGS.md`의 모든 UI 크기는 가로 기준으로 갱신됨.
 - **Item** (`Assets/Scripts/Item/`)
   - `ItemData`: 모든 아이템 데이터의 추상 베이스 `ScriptableObject`. 현재는 `_itemIcon`(Sprite) 하나만 보유 (Enemy/EnemyDummy와 동일한 부모-자식 구조).
   - `SwordItemData`: `ItemData`를 상속만 하는 검 아이템 데이터 (`[CreateAssetMenu]`로 애셋 생성 가능). 실제 데이터 애셋은 `Assets/ScriptableObjects/Items/Sword.asset`.
@@ -53,3 +57,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 450ea7d | ItemData(부모)/SwordItemData(자식) ScriptableObject 구조 추가, Sword 아이템 데이터 애셋 생성 |
 | 7e00144 | Enemy 드롭 아이템을 ItemData(SO) 기반으로 변경, 범용 ItemPickup 프리팹 + ItemManager 추가 |
 | 13bd5b3 | 인벤토리 패널 하단 슬라이드 업 연출(InventoryUI, Player/Inventory 액션) 추가 |
+| (다음 커밋) | 기준 해상도 1920×1080(가로 FHD) 전환, 인벤토리 슬롯 그리드(InventoryGridUI/InventorySlotUI, 6×4) 추가 |

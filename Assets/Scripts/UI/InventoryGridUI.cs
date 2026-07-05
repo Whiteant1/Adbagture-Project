@@ -1,0 +1,28 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+namespace Adbagture.UI
+{
+    public class InventoryGridUI : MonoBehaviour
+    {
+        [SerializeField] private InventorySlotUI _slotPrefab;
+        [SerializeField] private Transform _slotParent;
+        [SerializeField] private int _columns = 6;
+        [SerializeField] private int _rows = 4;
+
+        private InventorySlotUI[] _slots;
+
+        public IReadOnlyList<InventorySlotUI> Slots => _slots;
+
+        private void Awake()
+        {
+            int slotCount = _columns * _rows;
+            _slots = new InventorySlotUI[slotCount];
+
+            for (int i = 0; i < slotCount; i++)
+            {
+                _slots[i] = Instantiate(_slotPrefab, _slotParent);
+            }
+        }
+    }
+}

@@ -11,8 +11,8 @@ Unity 6 top-down (bird's-eye) roguelike game. Maps are built with Unity Tilemap.
 - **Language**: C#
 - **Git remote (코드)**: https://github.com/Whiteant1/Adbagture-Project.git
 - **Branch**: main
-- **Reference Resolution**: 1080 × 1920 (Portrait)
-- **UI Canvas**: Screen Space - Camera, Canvas Scaler → Scale With Screen Size, Reference 1080×1920, Match 0.5
+- **Reference Resolution**: 1920 × 1080 (Landscape, Full HD)
+- **UI Canvas**: Screen Space - Camera, Canvas Scaler → Scale With Screen Size, Reference 1920×1080, Match 0.5
 - **Bubble/Popup Canvas (StatusBubbleManager)**: World Space (for in-world overhead display)
 
 ## Build / Test
@@ -69,7 +69,7 @@ Packages that shape how code should be written:
 **Your Role: Code + Structure + Architecture + Unity Editor Setup Guide**
 - You must provide: C# scripts, folder/file structure design, architecture advice, and step-by-step Unity Editor setup procedures (Inspector values, component links, Project Settings).
 - When Unity Editor setup is required, record the instructions in `Claude/Analysis.md` or a dedicated `Claude/UNITY_EDITOR_SETTINGS.md` file, strictly formatted as a **markdown checklist (`- [ ]`)** so the user can easily track their manual implementation progress.
-- **UNITY_EDITOR_SETTINGS.md Size Guidelines:** Always include explicit pixel dimensions (W × H) for every UI element. Base all sizes on the 1080 × 1920 reference resolution. For Screen Space Canvas elements, use pixel units; for World Space Canvas elements, use world units. Follow the "공통 UI 규격 치트시트" table at the top of `Claude/UNITY_EDITOR_SETTINGS.md` as the standard reference and add any new element sizes there as well.
+- **UNITY_EDITOR_SETTINGS.md Size Guidelines:** Always include explicit pixel dimensions (W × H) for every UI element. Base all sizes on the 1920 × 1080 reference resolution. For Screen Space Canvas elements, use pixel units; for World Space Canvas elements, use world units. Follow the "공통 UI 규격 치트시트" table at the top of `Claude/UNITY_EDITOR_SETTINGS.md` as the standard reference and add any new element sizes there as well.
 
 ## Task Completion Protocol — MUST EXECUTE
 Before concluding your response and ending the current task, you MUST perform this internal check and execute the actions:
