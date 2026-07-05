@@ -63,4 +63,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 8181367 | 인벤토리 슬롯 8×4=32칸 씬 반영, 닫힘 시 맨 윗줄 슬롯이 보이도록 InventoryUI에 _closedPeekHeight 추가 |
 | a2ed096 | InventoryManager 추가(아이템 획득 → 인벤토리 데이터 연동, 이벤트 기반), ItemPickup/InventoryGridUI가 이를 구독하도록 연결 |
 | 38c37d6 | InventoryUI 위치 계산 기준 반전: 인스펙터 위치를 '닫힘' 기준으로 삼고 '열림' 위치를 위로 계산하도록 수정 (에디터에서 화면 안 가리게 패널을 y=-500으로 미리 내려둔 것에 맞춤) |
-| (다음 커밋) | 인벤토리 아이템 스택(InventoryStack) 도입, 같은 아이템 최대 99개까지 겹치고 슬롯에 개수 표시 |
+| 918b754 | 인벤토리 아이템 스택(InventoryStack) 도입, 같은 아이템 최대 99개까지 겹치고 슬롯에 개수 표시 |
