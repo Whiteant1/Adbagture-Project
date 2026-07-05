@@ -119,6 +119,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &267596210
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 267596212}
+  - component: {fileID: 267596211}
+  m_Layer: 0
+  m_Name: ItemManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &267596211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267596210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd27d0b00f6b41b7ac25ffc2b84a5e32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Item.ItemManager
+  _itemPickupPrefab: {fileID: 1100000000000000005, guid: 9e94c0bd5c0c48398765bcfd7abd0b32, type: 3}
+--- !u!4 &267596212
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267596210}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.00008, y: 0.07162, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &428009528
 GameObject:
   m_ObjectHideFlags: 0
@@ -433,6 +478,7 @@ MonoBehaviour:
   _moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _moveSpeed: 4
   _spriteForwardOffsetDegrees: 90
+  _camera: {fileID: 0}
 --- !u!70 &1040371804
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -605,6 +651,7 @@ MonoBehaviour:
   _firePoint: {fileID: 1360180411}
   _damage: 5
   _camera: {fileID: 0}
+  _attacksPerSecond: 1
 --- !u!1 &1085305102
 GameObject:
   m_ObjectHideFlags: 0
@@ -1628,3 +1675,4 @@ SceneRoots:
   - {fileID: 1975302589}
   - {fileID: 901907293}
   - {fileID: 1454171313}
+  - {fileID: 267596212}

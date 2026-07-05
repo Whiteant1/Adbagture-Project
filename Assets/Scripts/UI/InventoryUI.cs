@@ -1,0 +1,69 @@
+﻿using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Adbagture.UI
+{
+    public class InventoryUI : MonoBehaviour
+    {
+        [SerializeField] private InputActionReference _toggleAction;
+        [SerializeField] private RectTransform _panelRectTransform;
+        [SerializeField] private float _slideDuration = 0.25f;
+        [SerializeField] private AnimationCurve _slideCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
+        private Vector2 _shownAnchoredPosition;
+        private Vector2 _hiddenAnchoredPosition;
+        private Coroutine _slideCoroutine;
+        private bool _isOpen;
+
+        private void Awake()
+        {
+            // 인스펙터에서 배치한 위치를 '열렸을 때' 위치로 간주하고, 패널 높이만큼 아래로 내린 위치를 '닫힘' 위치로 계산
+            _shownAnchoredPosition = _panelRectTransform.anchoredPosition;
+            _hiddenAnchoredPosition = _shownAnchoredPosition + Vector2.down * _panelRectTransform.rect.height;
+            _panelRectTransform.anchoredPosition = _hiddenAnchoredPosition;
+        }
+
+        private void OnEnable()
+        {
+            _toggleAction.action.Enable();
+            _toggleAction.action.performed += OnTogglePerformed;
+        }
+
+        private void OnDisable()
+        {
+            _toggleAction.action.performed -= OnTogglePerformed;
+            _toggleAction.action.Disable();
+        }
+
+        private void OnTogglePerformed(InputAction.CallbackContext context)
+        {
+            _isOpen = !_isOpen;
+
+            if (_slideCoroutine != null)
+            {
+                StopCoroutine(_slideCoroutine);
+            }
+
+            Vector2 targetPosition = _isOpen ? _shownAnchoredPosition : _hiddenAnchoredPosition;
+            _slideCoroutine = StartCoroutine(SlideTo(targetPosition));
+        }
+
+        // 인벤토리를 열어둔 채로 게임을 일시정지하는 연출을 대비해 Time.unscaledDeltaTime으로 애니메이션 진행
+        private IEnumerator SlideTo(Vector2 targetPosition)
+        {
+            Vector2 startPosition = _panelRectTransform.anchoredPosition;
+            float elapsed = 0f;
+
+            while (elapsed < _slideDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = _slideCurve.Evaluate(Mathf.Clamp01(elapsed / _slideDuration));
+                _panelRectTransform.anchoredPosition = Vector2.LerpUnclamped(startPosition, targetPosition, t);
+                yield return null;
+            }
+
+            _panelRectTransform.anchoredPosition = targetPosition;
+        }
+    }
+}

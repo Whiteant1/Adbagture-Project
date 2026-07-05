@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5404de5dd7d24607ab6326815efdc524, type: 3}
   m_Name: Sword
-  m_EditorClassIdentifier:
-  _itemIcon: {fileID: 0}
+  m_EditorClassIdentifier: 
+  _itemIcon: {fileID: -3753825769889500098, guid: f5f49a802ae7f6c4cbb1fde412112bfd, type: 3}
