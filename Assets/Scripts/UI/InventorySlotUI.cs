@@ -1,12 +1,13 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace Adbagture.UI
 {
     public class InventorySlotUI : MonoBehaviour
     {
         [SerializeField] private Image _iconImage;
-        [SerializeField] private Text _countText;
+        [SerializeField] private TextMeshProUGUI _countText;
 
         public void SetItem(Sprite icon, int count)
         {

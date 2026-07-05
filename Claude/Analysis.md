@@ -31,7 +31,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - 슬롯 그리드는 `InventoryGridUI`가 담당 (아래 항목 참고). 인벤토리 데이터(실제 아이템 보유 목록) 연동은 아직 없음, 추후 결정.
 - **UI - Inventory Grid** (`Assets/Scripts/UI/InventoryGridUI.cs`, `InventorySlotUI.cs`)
   - `InventoryGridUI`: `_columns` × `_rows`개의 `InventorySlotUI`를 `Awake()`에서 `_slotPrefab`으로부터 `_slotParent`에 동적 생성 (코드 기본값은 6×4지만, 실제 씬 인스턴스는 인스펙터에서 8×4=32칸으로 오버라이드됨). 실제 격자 배치는 `_slotParent`에 붙은 Unity `GridLayoutGroup`(에디터 설정)이 담당하고, 코드는 개수만큼 인스턴스화하는 역할만 함. `OnEnable`에서 `InventoryManager.Instance.OnInventoryChanged` 이벤트를 구독해 `Refresh()`로 슬롯을 갱신(스택 인덱스 `i` < `Stacks.Count`면 `SetItem(icon, count)`, 아니면 `Clear()`). `Slots`(읽기 전용)로 슬롯 목록도 노출.
-  - `InventorySlotUI`: 슬롯 하나의 아이콘 + 개수 표시를 담당. `SetItem(Sprite, int)`로 아이콘과 개수 텍스트(레거시 `Text`)를 함께 갱신 (아이템이 없거나 개수가 0이면 아이콘/텍스트 모두 비활성화), `Clear()`로 비우기.
+  - `InventorySlotUI`: 슬롯 하나의 아이콘 + 개수 표시를 담당. `SetItem(Sprite, int)`로 아이콘과 개수 텍스트(`TextMeshProUGUI`, `com.unity.ugui` 2.0에 TMP가 내장되어 있어 별도 패키지 추가 불필요)를 함께 갱신 (아이템이 없거나 개수가 0이면 아이콘/텍스트 모두 비활성화), `Clear()`로 비우기.
   - 참고: 기준 해상도가 1080×1920(세로)에서 1920×1080(가로 FHD)으로 변경됨. `Claude/UNITY_EDITOR_SETTINGS.md`의 모든 UI 크기는 가로 기준으로 갱신됨.
 - **Item** (`Assets/Scripts/Item/`)
   - `ItemData`: 모든 아이템 데이터의 추상 베이스 `ScriptableObject`. 현재는 `_itemIcon`(Sprite) 하나만 보유 (Enemy/EnemyDummy와 동일한 부모-자식 구조).
@@ -64,3 +64,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | a2ed096 | InventoryManager 추가(아이템 획득 → 인벤토리 데이터 연동, 이벤트 기반), ItemPickup/InventoryGridUI가 이를 구독하도록 연결 |
 | 38c37d6 | InventoryUI 위치 계산 기준 반전: 인스펙터 위치를 '닫힘' 기준으로 삼고 '열림' 위치를 위로 계산하도록 수정 (에디터에서 화면 안 가리게 패널을 y=-500으로 미리 내려둔 것에 맞춤) |
 | 918b754 | 인벤토리 아이템 스택(InventoryStack) 도입, 같은 아이템 최대 99개까지 겹치고 슬롯에 개수 표시 |
+| (다음 커밋) | InventorySlotUI 개수 텍스트를 레거시 Text에서 TextMeshProUGUI로 변경 |
