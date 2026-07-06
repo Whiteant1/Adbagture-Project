@@ -8,8 +8,10 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - New Input System의 `Player/Move` 액션(Vector2, WASD 포함)을 읽어 `Rigidbody2D.MovePosition`으로 이동.
   - 벽/장애물 충돌은 Player의 Collider2D와 타일맵의 `TilemapCollider2D` 간 물리 충돌로 처리. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md` 참고.
   - `Rigidbody2D.interpolation = Interpolate` 설정으로 FixedUpdate/렌더링 주기 불일치로 인한 이동 시 떨림(jitter) 현상 방지.
-  - `Update`에서 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 `_aimDirection`(바라볼 방향)을 계산하고, `FixedUpdate`에서 `Rigidbody2D.MoveRotation`으로 그 방향을 향해 회전(마우스 커서를 계속 바라봄, `PlayerAttack`의 공격 방향 계산과 동일한 방식). 스프라이트 기본 방향과 실제 회전을 맞추기 위한 보정값은 `_spriteForwardOffsetDegrees`(기본 90, 스프라이트가 기본적으로 위를 보고 있다고 가정)로 조정. Rigidbody2D의 Freeze Rotation Z 제약은 충돌로 인한 원치 않는 회전만 막을 뿐, `MoveRotation`을 통한 명시적 회전은 정상 동작함.
   - `Animator`(`Assets/Animations/PlayerAnimation.controller`, Idle/Move 두 상태 + bool 파라미터 `isMoved`)를 `Awake`에서 `GetComponent`로 캐싱하고, `Update`에서 `_moveInput.sqrMagnitude`가 0보다 크면 `isMoved`를 true로 설정해 Idle↔Move 애니메이션을 전환. 파라미터 이름은 `Animator.StringToHash`로 캐싱해 매 프레임 문자열 비교를 피함.
+  - Player 본체는 더 이상 마우스 방향으로 회전하지 않음(스프라이트/애니메이션이 항상 정면 고정). 마우스 조준 회전은 `RotationAxis`(아래 항목)로 분리됨.
+- **Player 조준 회전** (`Assets/Scripts/Player/RotationAxis.cs`)
+  - Player의 자식 오브젝트 `RotationAxis`에 부착. 마우스 스크린 좌표를 자신의 z평면 기준 월드 좌표로 변환해 방향을 구하고 `Update`에서 자신의 `transform.rotation`만 갱신 (Player 본체의 Rigidbody2D는 건드리지 않음). `FirePoint`가 이 오브젝트의 자식으로 재배치되어, 회전축만 돌면서 총구(FirePoint)의 월드 위치/방향이 마우스를 향하게 됨. `PlayerAttack`의 공격 방향 계산 자체는 기존처럼 Player 위치 기준으로 마우스 방향을 독립적으로 계산하므로 변경 없음.
 - **Camera** (`Assets/Scripts/Camera/CameraFollow.cs`)
   - `Vector3.SmoothDamp`으로 `_target`(Player) 위치를 부드럽게 추적. `_smoothTime`으로 추적 속도 조절, 카메라 Z값은 고정.
 - **Enemy** (`Assets/Scripts/Enemy/Enemy.cs`, `EnemyDummy.cs`)
