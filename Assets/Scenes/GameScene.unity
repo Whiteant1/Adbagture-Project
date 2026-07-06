@@ -345,6 +345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Item.InventoryManager
   _capacity: 32
+  _maxStackCount: 99
 --- !u!4 &115090368
 Transform:
   m_ObjectHideFlags: 0
@@ -773,6 +774,7 @@ GameObject:
   - component: {fileID: 1040371803}
   - component: {fileID: 1040371808}
   - component: {fileID: 1040371809}
+  - component: {fileID: 1040371810}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -831,7 +833,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.5, y: 0.5}
   m_Direction: 0
 --- !u!50 &1040371805
 Rigidbody2D:
@@ -909,7 +911,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
+  m_Sprite: {fileID: -6517701880226636606, guid: 91920a6a9a5a0124bb7f7a8dd7a5b371, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -969,6 +971,28 @@ MonoBehaviour:
   _damage: 5
   _camera: {fileID: 0}
   _attacksPerSecond: 1
+--- !u!95 &1040371810
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040371802}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f7caed1fc72276a40b5c2e60a77ff470, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1085305102
 GameObject:
   m_ObjectHideFlags: 0
