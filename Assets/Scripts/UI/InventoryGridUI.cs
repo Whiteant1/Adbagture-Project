@@ -34,7 +34,11 @@ namespace Adbagture.UI
 
         private void OnDisable()
         {
-            InventoryManager.Instance.OnInventoryChanged -= Refresh;
+            // 씬 종료/플레이 모드 정지 시 InventoryManager가 먼저 파괴되어 있을 수 있으므로 null 체크 후 해제
+            if (InventoryManager.Instance != null)
+            {
+                InventoryManager.Instance.OnInventoryChanged -= Refresh;
+            }
         }
 
         private void Refresh()
