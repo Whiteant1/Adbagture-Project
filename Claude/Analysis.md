@@ -27,7 +27,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `IHealthProvider` 구현. `Start()`에서 자신의 체력바를 생성. `TakeDamage`는 0 이하로 내려가지 않게 클램프만 하고 사망 처리는 아직 없음 (게임오버 흐름은 추후 결정).
 - **Player 공격** (`Assets/Scripts/Player/PlayerAttack.cs`, `SwordProjectile.cs`)
   - `PlayerAttack`: New Input System의 `Player/Attack` 액션(마우스 좌클릭/터치/게임패드 버튼)이 발생하면, 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 공격 방향을 계산하고 `SwordProjectile`을 생성. `_attacksPerSecond`(초당 공격 가능 횟수, 기본 1)로 공격 속도를 제한하며, `Time.time`이 `_nextAttackTime`을 넘기 전까지는 공격이 무시됨.
-  - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출한 뒤 스스로 파괴됨. `_lifetime` 경과 시에도 자동 파괴.
+  - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출. 적을 맞춰도 스스로 파괴되지 않고 관통하며 계속 날아감(`_lifetime` 경과 시에만 자동 파괴). 이미 피해를 준 적은 `_hitEnemies`(`HashSet<Enemy>`)에 기록해 같은 적을 중복 히트하지 않고, 다른 적은 계속 관통하며 각각 한 번씩만 맞춤.
 - **UI - Inventory** (`Assets/Scripts/UI/InventoryUI.cs`)
   - `InputSystem_Actions`의 `Player/Inventory` 액션(`<Keyboard>/e`, 단순 Press)이 발생하면 패널을 토글. 기존 `Player/Interact` 액션(`<Keyboard>/e`, Hold)과 같은 키를 공유하므로 짧게 누르면 인벤토리 토글, 길게 누르면 상호작용이라는 구도가 됨.
   - `Awake()` 시점에 인스펙터에 배치된 위치(에디터에서 화면을 가리지 않도록 미리 내려둔 위치, 예: y=-500)를 '닫힘' 위치로 간주하고, 패널 높이(`RectTransform.rect.height`)에서 `_closedPeekHeight`(기본 200, 맨 윗줄 슬롯이 살짝 보이는 높이)를 뺀 만큼 위로 올린 좌표를 '열림' 위치로 계산 (완전히 안 보이게 내리지 않고 첫 줄이 화면 아래쪽에 살짝 걸쳐 보임). 토글 시 `Coroutine` + `AnimationCurve`로 두 위치 사이를 보간해 하단→상단 슬라이드 연출. `Time.unscaledDeltaTime` 사용으로 추후 인벤토리 오픈 중 게임 일시정지 연출과도 호환.

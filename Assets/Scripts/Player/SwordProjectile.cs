@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Adbagture.Player
@@ -11,6 +12,8 @@ namespace Adbagture.Player
         [SerializeField] private float _damage = 5f;
 
         private Vector2 _direction = Vector2.right;
+        // 관통 후에도 같은 적을 다시 맞추지 않도록 이미 피해를 준 적을 기록
+        private readonly HashSet<Adbagture.Enemy.Enemy> _hitEnemies = new HashSet<Adbagture.Enemy.Enemy>();
 
         private void Awake()
         {
@@ -40,8 +43,12 @@ namespace Adbagture.Player
                 return;
             }
 
+            if (!_hitEnemies.Add(enemy))
+            {
+                return;
+            }
+
             enemy.TakeDamage(_damage);
-            Destroy(gameObject);
         }
     }
 }
