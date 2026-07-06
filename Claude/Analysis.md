@@ -68,3 +68,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 3e2fa12 | InventorySlotUI 개수 텍스트를 레거시 Text에서 TextMeshProUGUI로 변경 |
 | c0537e0 | ItemPickup 아이템 획득 로그 제거, InventorySlot 프리팹 CountText 연결 등 에디터 설정 반영 |
 | ef12144 | PlayerController에 Animator 연동 추가, isMoved bool로 Idle/Move 애니메이션 전환 (PlayerAnimation.controller) |
+| 63c63d7 | Singleton.Instance가 Awake 실행 순서에 관계없이 FindFirstObjectByType으로 자가 복구하도록 수정 (InventoryGridUI.OnEnable NullReferenceException 해결) |
