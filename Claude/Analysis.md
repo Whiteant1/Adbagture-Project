@@ -72,3 +72,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | ef12144 | PlayerController에 Animator 연동 추가, isMoved bool로 Idle/Move 애니메이션 전환 (PlayerAnimation.controller) |
 | 63c63d7 | Singleton.Instance가 Awake 실행 순서에 관계없이 FindFirstObjectByType으로 자가 복구하도록 수정 (InventoryGridUI.OnEnable NullReferenceException 해결) |
 | 89b5ce8 | PlayerController에서 마우스 방향 회전 로직 제거, RotationAxis(신규) 자식 오브젝트가 FirePoint만 회전하도록 분리 |
+| 2756018 | SwordProjectile이 적을 맞춰도 파괴되지 않고 관통하도록 변경, HashSet으로 같은 적 중복 히트 방지 |
