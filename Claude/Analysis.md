@@ -17,7 +17,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `EnemyDummy`: `Enemy`를 상속만 하는 더미 구현체 (이동/AI 없음). 전투 시스템 테스트용이며, 실제 이동/추적 AI를 가진 적 타입은 `Enemy`를 상속해 추가 예정.
   - `EnemyManager` (`Singleton<EnemyManager>`): 적 스폰과 체력바 생성 매커니즘을 위임받음. `SpawnEnemy(Vector3)`가 `_enemyPrefab`을 생성하고, `HealthBarUI.Create`로 월드 스페이스 캔버스 아래에 체력바를 붙여줌.
 - **Common** (`Assets/Scripts/Common/`)
-  - `Singleton<T>`: 모든 Manager가 공통으로 사용하는 싱글턴 베이스 (CLAUDE.md의 "Managers에 Singleton 패턴 적용" 컨벤션 구현).
+  - `Singleton<T>`: 모든 Manager가 공통으로 사용하는 싱글턴 베이스 (CLAUDE.md의 "Managers에 Singleton 패턴 적용" 컨벤션 구현). `Instance` getter는 값이 없으면 `FindFirstObjectByType<T>()`로 씬에서 즉시 찾아 캐싱함 — 서로 다른 GameObject 간 `Awake()` 실행 순서가 보장되지 않아, 다른 매니저의 `OnEnable`이 해당 매니저의 `Awake`보다 먼저 실행되며 `Instance`를 참조할 때 `NullReferenceException`이 나는 문제를 방지.
   - `IHealthProvider`: `CurrentHealth`/`MaxHealth`를 노출하는 인터페이스. `Enemy`와 `PlayerHealth`가 구현하며, `HealthBarUI`가 이를 통해 체력 정보를 읽음.
 - **UI** (`Assets/Scripts/UI/HealthBarUI.cs`)
   - World Space Canvas 하위에 생성되는 체력바. `Create(...)` 정적 팩토리로 타겟 Transform과 `IHealthProvider`를 받아 `LateUpdate`에서 위치 추적 + fillAmount 갱신. 타겟이 파괴되면 자신도 함께 파괴됨.
