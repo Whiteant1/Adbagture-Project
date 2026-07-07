@@ -19,3 +19,6 @@
 - [ ] RoomController의 Enemy Spawn Points 배열에 몬스터가 생성될 위치의 빈 Transform들을 자식으로 만들어 연결
 - [ ] 씬에 `EnemyManager`가 배치되어 있고 `Enemy Prefab`이 할당되어 있는지 확인 (RoomController는 `EnemyManager.Instance.SpawnEnemy(...)`를 사용)
 - [ ] Player GameObject의 `CapsuleCollider2D`가 Is Trigger 체크 해제 상태인지 확인 (트리거 감지에는 Rigidbody2D + 둘 중 하나 이상의 트리거 콜라이더만 있으면 되므로 Player 쪽은 그대로 두면 됨)
+- [ ] 방 트리거 GameObject의 **Transform Scale은 (1, 1, 1) 유지**, 범위는 `BoxCollider2D`의 Size/Offset 값을 직접 조정해서 맞출 것 (Scale을 키우면 콜라이더 크기도 같이 곱해져서 의도보다 훨씬 커짐 — 실제로 Player 시작 위치까지 트리거에 포함돼 씬 시작과 동시에 문이 닫히는 버그 발생한 적 있음)
+- [ ] 씬에 빈 GameObject를 만들어 `RoomManager.cs` 컴포넌트 추가 (싱글턴, 필드 없음 — 씬에 하나만 존재하면 됨)
+- [ ] 인접한 두 전투방이 문 하나를 공유하는 경우, Door 프리팹 인스턴스 1개만 배치하고 양쪽 `RoomController`의 `Doors` 배열에 같은 Door를 함께 등록 (RoomManager가 "동시에 한 방만 진행"을 강제하므로 조기 개방 문제 없음)
