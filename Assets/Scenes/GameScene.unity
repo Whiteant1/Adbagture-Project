@@ -422,8 +422,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8496708893252758872, guid: 7cb9abbe46dcfc340b920ecf4ed89ae7, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8496708893252758872, guid: 7cb9abbe46dcfc340b920ecf4ed89ae7, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

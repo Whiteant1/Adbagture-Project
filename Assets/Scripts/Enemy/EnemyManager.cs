@@ -14,7 +14,12 @@ namespace Adbagture.Enemy
 
         public Enemy SpawnEnemy(Vector3 position)
         {
-            Enemy enemy = Instantiate(_enemyPrefab, position, Quaternion.identity);
+            return SpawnEnemy(_enemyPrefab, position);
+        }
+
+        public Enemy SpawnEnemy(Enemy prefab, Vector3 position)
+        {
+            Enemy enemy = Instantiate(prefab, position, Quaternion.identity);
             HealthBarUI.Create(_healthBarPrefab, _worldSpaceCanvas, enemy.transform, enemy, _healthBarOffset);
             return enemy;
         }
