@@ -26,6 +26,11 @@ namespace Adbagture.Room
                 return;
             }
 
+            if (!RoomManager.Instance.TryStartRoom(this))
+            {
+                return;
+            }
+
             StartEncounter();
         }
 
@@ -66,6 +71,8 @@ namespace Adbagture.Room
             {
                 door.Open();
             }
+
+            RoomManager.Instance.NotifyRoomCleared(this);
         }
     }
 }
