@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Adbagture.Common;
 using Adbagture.Item;
@@ -13,6 +14,8 @@ namespace Adbagture.Enemy
         [SerializeField] protected ItemData _dropItemData;
 
         protected float _currentHealth;
+
+        public event Action<Enemy> OnDied;
 
         public float MoveSpeed => _moveSpeed;
         public float AttackPower => _attackPower;
@@ -44,6 +47,7 @@ namespace Adbagture.Enemy
                 ItemManager.Instance.SpawnItemPickup(_dropItemData, transform.position);
             }
 
+            OnDied?.Invoke(this);
             Destroy(gameObject);
         }
     }
