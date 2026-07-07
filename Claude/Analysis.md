@@ -84,3 +84,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | dc6a050 | RoomManager 추가로 전투방이 맵 전체에서 동시에 하나만 진행되도록 게이팅 (TryStartRoom/NotifyRoomCleared) |
 | 1c04a68 | Door가 SpriteRenderer 비활성화 대신 알파값으로 열림/닫힘을 표현하도록 변경, Awake에서 자동으로 Open() 상태로 초기화 |
 | b6acc24 | EnemySpawnPoint 추가로 스폰 지점마다 적 프리팹/스폰 지연 지정 가능, RoomController가 코루틴 기반으로 지연 스폰 처리 |
+| cf41d3d | 8방향 이동 스프라이트/애니메이션 클립 추가, PlayerController가 MoveX/MoveY 파라미터로 Move Blend Tree(2D Freeform Directional)에 이동 방향 전달 |
