@@ -50,6 +50,9 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `Door`: `Collider2D`(비-트리거, 평소 통행을 막는 벽 역할) + 선택적 `SpriteRenderer`를 가진 프리팹. `Open()`은 콜라이더를 비활성화해 통과 가능하게 하고 스프라이트 색상 알파를 `_openAlpha`(기본 0.3)로 낮춰 반투명하게 표시하며, `Close()`는 콜라이더를 다시 켜고 알파를 `Awake()` 시점에 캐싱해둔 원래 값(`_closedAlpha`, 보통 1)으로 복원. `Awake()`에서 자기 자신을 자동으로 `Open()` 상태로 초기화하므로 별도 에디터 설정 없이 항상 "열림"으로 시작함(방 진입 시 `RoomController`가 `Close()` 호출). 인접한 두 방이 통로를 공유하는 경우, `Door` 인스턴스 하나를 양쪽 `RoomController`의 `_doors` 배열에 함께 등록하면 됨(문마다 별도로 만들 필요 없음).
   - `Enemy`에 `event Action<Enemy> OnDied`가 추가되어(`Enemy.cs`), `Die()`에서 `Destroy(gameObject)` 직전에 발행됨. `RoomController`처럼 몬스터 처치를 구독해야 하는 시스템이 `Update`에서 매 프레임 생존 여부를 폴링하지 않고 이벤트로만 알 수 있게 함.
 
+## Pending Tasks (할 일)
+- 몬스터 AI 상태(FSM) 설계 및 구현: `Enemy`를 상속하는 실제 이동/추적 적 타입 필요(현재 `EnemyDummy`는 AI 없는 더미). 논의된 후보안은 `Idle → Chase → Attack`(공격 쿨다운은 Attack 상태 내부 타이머로 처리). **기획 문서 확인 후 착수 예정** (기획 담당자가 아니라 정식 기획안을 보고 상태를 확정하기로 함).
+
 ## Change History
 | Commit | Description |
 |---|---|
