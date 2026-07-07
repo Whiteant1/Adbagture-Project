@@ -13,9 +13,6 @@
 
 ## Player 8방향 이동 애니메이션 (PlayerAnimation.controller)
 `PlayerController.cs`가 `MoveX`/`MoveY` float 파라미터를 매 프레임 갱신하도록 코드 수정 완료(정지 시에는 마지막 방향값 유지). 아래는 `Assets/Animations/PlayerAnimation.controller`를 8방향 Blend Tree로 구성하는 절차.
-
-- [ ] `PlayerAnimation.controller`를 더블클릭해 Animator 창 열기
-- [ ] Parameters 탭에서 Float 파라미터 2개 추가: `MoveX`, `MoveY` (기존 `isMoved` Bool은 그대로 유지)
 - [ ] 기존 `Move` 상태(State)를 우클릭 → **Convert State to Blend Tree** 선택 (기존에 연결된 `Idle ↔ Move` 전환 조건(`isMoved`)이 그대로 유지됨)
 - [ ] 생성된 Blend Tree를 더블클릭해서 들어간 뒤, Inspector에서 `Blend Type`을 **2D Freeform Directional**로 변경, `Parameters`를 `MoveX` / `MoveY`로 지정
 - [ ] `Motion` 리스트에 `Assets/Animations/` 폴더의 8개 클립을 추가하고, 각 클립의 Pos X / Pos Y를 아래 표대로 입력 (방향 단위 벡터)

@@ -12,10 +12,15 @@ namespace Adbagture.Player
 
         [SerializeField] private InputActionReference _moveAction;
         [SerializeField] private float _moveSpeed = 4f;
+        // WASD는 디지털 입력이라 방향키를 바꿔 누를 때 한 프레임 입력이 (0,0)이 될 수 있음.
+        // 이 순간 바로 Idle로 전환되면 재진입 시 Move 상태(Blend Tree)의 재생 시간이 0으로 리셋되어
+        // 방향 전환마다 스프라이트가 1번 프레임부터 다시 재생되는 것처럼 보임 -> 짧은 유예시간으로 방지.
+        [SerializeField] private float _stopGraceDuration = 0.1f;
 
         private Rigidbody2D _rigidbody;
         private Animator _animator;
         private Vector2 _moveInput;
+        private float _lastMovingTime = float.NegativeInfinity;
 
         private void Awake()
         {
@@ -40,14 +45,17 @@ namespace Adbagture.Player
             _moveInput = _moveAction.action.ReadValue<Vector2>();
 
             bool isMoving = _moveInput.sqrMagnitude > 0.0001f;
-            _animator.SetBool(IsMovedHash, isMoving);
-
-            // Blend Tree(8방향)가 방향을 유지한 채 정지하도록, 입력이 없을 때는 마지막 방향값을 덮어쓰지 않음
             if (isMoving)
             {
+                _lastMovingTime = Time.time;
+
+                // Blend Tree(8방향)가 방향을 유지한 채 정지하도록, 입력이 없을 때는 마지막 방향값을 덮어쓰지 않음
                 _animator.SetFloat(MoveXHash, _moveInput.x);
                 _animator.SetFloat(MoveYHash, _moveInput.y);
             }
+
+            bool isConsideredMoving = Time.time - _lastMovingTime < _stopGraceDuration;
+            _animator.SetBool(IsMovedHash, isConsideredMoving);
         }
 
         // 타일맵 콜라이더와의 충돌 처리를 위해 물리 갱신 주기에 맞춰 이동시킴
