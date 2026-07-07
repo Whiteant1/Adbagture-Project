@@ -12,8 +12,8 @@
 | InventorySlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
 
 ## Room 시스템 (RoomController / Door)
-- [ ] Door 프리팹 생성: `Collider2D`(Is Trigger 체크 해제, 벽처럼 막는 용도) + (선택) `SpriteRenderer` + `Door.cs` 컴포넌트. `SpriteRenderer` 필드는 자기 자신의 `SpriteRenderer`를 연결(없으면 콜라이더만 토글됨)
-- [ ] Door 프리팹의 기본 상태를 "열림"으로 둠: 배치 직후 Collider2D 컴포넌트 체크박스와 SpriteRenderer 컴포넌트 체크박스를 모두 꺼서 평소엔 통과 가능하게 설정 (RoomController가 방 진입 시 Close(), 클리어 시 Open() 호출)
+- [ ] Door 프리팹 생성: `Collider2D`(Is Trigger 체크 해제, 벽처럼 막는 용도) + (선택) `SpriteRenderer` + `Door.cs` 컴포넌트. `SpriteRenderer` 필드는 자기 자신의 `SpriteRenderer`를 연결(없으면 콜라이더만 토글되고 색상 변화는 생략됨)
+- [ ] Door 프리팹의 `SpriteRenderer` 색상 알파는 "닫힘"(평소 벽) 상태 기준으로 완전 불투명(255/1.0)으로 두면 됨. `Open Alpha` 필드(기본 0.3)로 열렸을 때 얼마나 반투명해질지 조절. 초기 상태는 `Door.Awake()`가 자동으로 `Open()`을 호출해 처리하므로 Collider2D/SpriteRenderer 컴포넌트를 수동으로 꺼둘 필요 없음
 - [ ] 각 방마다 빈 GameObject 생성, `Collider2D`(예: BoxCollider2D)를 방 전체 범위를 덮도록 크기 조절 + **Is Trigger 체크**, `RoomController.cs` 컴포넌트 추가
 - [ ] RoomController의 `Doors` 배열에 해당 방을 막고 있는 Door 프리팹 인스턴스들을 모두 연결
 - [ ] RoomController의 Enemy Spawn Points 배열에 몬스터가 생성될 위치의 빈 Transform들을 자식으로 만들어 연결
