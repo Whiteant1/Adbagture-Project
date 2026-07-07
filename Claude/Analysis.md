@@ -8,7 +8,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - New Input System의 `Player/Move` 액션(Vector2, WASD 포함)을 읽어 `Rigidbody2D.MovePosition`으로 이동.
   - 벽/장애물 충돌은 Player의 Collider2D와 타일맵의 `TilemapCollider2D` 간 물리 충돌로 처리. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md` 참고.
   - `Rigidbody2D.interpolation = Interpolate` 설정으로 FixedUpdate/렌더링 주기 불일치로 인한 이동 시 떨림(jitter) 현상 방지.
-  - `Animator`(`Assets/Animations/PlayerAnimation.controller`, Idle/Move 두 상태 + bool 파라미터 `isMoved`)를 `Awake`에서 `GetComponent`로 캐싱하고, `Update`에서 `_moveInput.sqrMagnitude`가 0보다 크면 `isMoved`를 true로 설정해 Idle↔Move 애니메이션을 전환. 파라미터 이름은 `Animator.StringToHash`로 캐싱해 매 프레임 문자열 비교를 피함.
+  - `Animator`(`Assets/Animations/PlayerAnimation.controller`, Idle 상태 + `Move` Blend Tree(2D Freeform Directional) 두 상태, bool 파라미터 `isMoved` + float 파라미터 `MoveX`/`MoveY`)를 `Awake`에서 `GetComponent`로 캐싱. `Update`에서 `_moveInput.sqrMagnitude`가 0보다 크면 `isMoved`를 true로 설정해 Idle↔Move를 전환하고, 이동 중일 때만 `MoveX`/`MoveY`에 입력 벡터를 반영(정지 시 덮어쓰지 않아 Blend Tree가 마지막으로 바라보던 방향을 유지). 파라미터 이름은 `Animator.StringToHash`로 캐싱해 매 프레임 문자열 비교를 피함. `Move` Blend Tree는 8방향 이동 클립(`Assets/Animations/Move_North.anim` 등 8개, `rucksack_*` 스프라이트 시트 기반)을 방향 단위 벡터 위치에 배치해 대각선 이동 시에도 자연스럽게 보간됨. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "Player 8방향 이동 애니메이션" 항목 참고.
   - Player 본체는 더 이상 마우스 방향으로 회전하지 않음(스프라이트/애니메이션이 항상 정면 고정). 마우스 조준 회전은 `RotationAxis`(아래 항목)로 분리됨.
 - **Player 조준 회전** (`Assets/Scripts/Player/RotationAxis.cs`)
   - Player의 자식 오브젝트 `RotationAxis`에 부착. 마우스 스크린 좌표를 자신의 z평면 기준 월드 좌표로 변환해 방향을 구하고 `Update`에서 자신의 `transform.rotation`만 갱신 (Player 본체의 Rigidbody2D는 건드리지 않음). `FirePoint`가 이 오브젝트의 자식으로 재배치되어, 회전축만 돌면서 총구(FirePoint)의 월드 위치/방향이 마우스를 향하게 됨. `PlayerAttack`의 공격 방향 계산 자체는 기존처럼 Player 위치 기준으로 마우스 방향을 독립적으로 계산하므로 변경 없음.

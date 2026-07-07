@@ -7,6 +7,8 @@ namespace Adbagture.Player
     public class PlayerController : MonoBehaviour
     {
         private static readonly int IsMovedHash = Animator.StringToHash("isMoved");
+        private static readonly int MoveXHash = Animator.StringToHash("MoveX");
+        private static readonly int MoveYHash = Animator.StringToHash("MoveY");
 
         [SerializeField] private InputActionReference _moveAction;
         [SerializeField] private float _moveSpeed = 4f;
@@ -37,7 +39,15 @@ namespace Adbagture.Player
         {
             _moveInput = _moveAction.action.ReadValue<Vector2>();
 
-            _animator.SetBool(IsMovedHash, _moveInput.sqrMagnitude > 0.0001f);
+            bool isMoving = _moveInput.sqrMagnitude > 0.0001f;
+            _animator.SetBool(IsMovedHash, isMoving);
+
+            // Blend Tree(8방향)가 방향을 유지한 채 정지하도록, 입력이 없을 때는 마지막 방향값을 덮어쓰지 않음
+            if (isMoving)
+            {
+                _animator.SetFloat(MoveXHash, _moveInput.x);
+                _animator.SetFloat(MoveYHash, _moveInput.y);
+            }
         }
 
         // 타일맵 콜라이더와의 충돌 처리를 위해 물리 갱신 주기에 맞춰 이동시킴
