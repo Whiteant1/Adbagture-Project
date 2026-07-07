@@ -43,6 +43,10 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `ItemManager` (`Singleton<ItemManager>`): `_itemPickupPrefab`을 보유하고 `SpawnItemPickup(ItemData, Vector3)`로 픽업을 생성 + `Init` 호출. `Enemy.Die()`가 여기에 위임해 적 처치 시 아이템을 드롭.
   - `InventoryManager` (`Singleton<InventoryManager>`): 보유 아이템을 `InventoryStack`(아이템 + 개수) 목록으로 관리하는 순수 데이터 매니저. `_capacity`(슬롯 수 상한, 기본 32)와 `_maxStackCount`(스택당 최대 개수, 기본 99)로 제한. `AddItem(ItemData)`는 같은 아이템의 스택 중 아직 99 미만인 것이 있으면 그 `Count`를 늘리고, 없으면 슬롯 여유가 있을 때만 새 스택(`Count = 1`)을 추가, 아니면 `false` 반환. 성공 시 `OnInventoryChanged` 이벤트 발행. UI(`InventoryGridUI`)는 이 이벤트를 구독해 렌더링만 담당하고, `ItemPickup` 등 데이터 변경 주체는 UI를 직접 참조하지 않음 (이벤트 기반 결합도 최소화).
   - `InventoryStack`: `ItemData Item`(읽기 전용) + `int Count`만 갖는 순수 데이터 클래스. UI/매니저가 공유하는 최소 단위.
+- **Room** (`Assets/Scripts/Room/RoomController.cs`, `Door.cs`)
+  - `RoomController`: 방 전체를 덮는 `Collider2D`(Is Trigger 체크 필요)를 가진 오브젝트에 부착. `OnTriggerEnter2D`에서 상대의 `PlayerController` 컴포넌트를 확인해 플레이어 진입을 감지하고, 아직 활성화/클리어되지 않은 상태(`_isActive`/`_isCleared` 모두 false)일 때만 `StartEncounter()`를 실행. `StartEncounter()`는 `_doors`(연결된 `Door[]`)를 모두 `Close()`하고, `_enemySpawnPoints`(방 안 스폰 지점 `Transform[]`)마다 `EnemyManager.Instance.SpawnEnemy(...)`로 몬스터를 생성한 뒤 각 `Enemy.OnDied`를 구독. 스폰된 몬스터가 모두 죽어 `_aliveEnemies`가 비면 `ClearRoom()`에서 문을 전부 `Open()`하고 `_isCleared = true`로 영구 고정(재입장해도 다시 스폰되지 않음, 젤다식 던전 방 패턴).
+  - `Door`: `Collider2D`(비-트리거, 평소 통행을 막는 벽 역할) + 선택적 `SpriteRenderer`를 가진 프리팹. `Open()`은 콜라이더/스프라이트를 모두 비활성화해 통과 가능하게 하고, `Close()`는 반대로 되돌림. 별도 애니메이션 없이 즉시 on/off로 처리하는 최소 구현이며, 방 진입 전 기본 상태는 "열림"(콜라이더/스프라이트 비활성화)으로 에디터에서 미리 꺼둬야 함.
+  - `Enemy`에 `event Action<Enemy> OnDied`가 추가되어(`Enemy.cs`), `Die()`에서 `Destroy(gameObject)` 직전에 발행됨. `RoomController`처럼 몬스터 처치를 구독해야 하는 시스템이 `Update`에서 매 프레임 생존 여부를 폴링하지 않고 이벤트로만 알 수 있게 함.
 
 ## Change History
 | Commit | Description |
@@ -74,3 +78,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 89b5ce8 | PlayerController에서 마우스 방향 회전 로직 제거, RotationAxis(신규) 자식 오브젝트가 FirePoint만 회전하도록 분리 |
 | 2756018 | SwordProjectile이 적을 맞춰도 파괴되지 않고 관통하도록 변경, HashSet으로 같은 적 중복 히트 방지 |
 | b263927 | InventoryGridUI.OnDisable에서 InventoryManager null 체크 추가 (씬 종료 시 간헐적 NullReferenceException 해결) |
+| 6c4bab4 | 방 전체 트리거 기반 Door/RoomController 시스템 추가 (입장 시 문 닫힘+몬스터 스폰, 전멸 시 문 영구 개방), Enemy에 OnDied 이벤트 추가 |
