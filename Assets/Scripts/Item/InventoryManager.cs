@@ -18,13 +18,16 @@ namespace Adbagture.Item
 
         public bool AddItem(ItemData item)
         {
-            foreach (InventoryStack stack in _stacks)
+            if (item.IsStackable)
             {
-                if (stack.Item == item && stack.Count < _maxStackCount)
+                foreach (InventoryStack stack in _stacks)
                 {
-                    stack.Count++;
-                    OnInventoryChanged?.Invoke();
-                    return true;
+                    if (stack.Item == item && stack.Count < _maxStackCount)
+                    {
+                        stack.Count++;
+                        OnInventoryChanged?.Invoke();
+                        return true;
+                    }
                 }
             }
 
