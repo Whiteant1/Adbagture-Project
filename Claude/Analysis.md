@@ -89,3 +89,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | b6acc24 | EnemySpawnPoint 추가로 스폰 지점마다 적 프리팹/스폰 지연 지정 가능, RoomController가 코루틴 기반으로 지연 스폰 처리 |
 | cf41d3d | 8방향 이동 스프라이트/애니메이션 클립 추가, PlayerController가 MoveX/MoveY 파라미터로 Move Blend Tree(2D Freeform Directional)에 이동 방향 전달 |
 | 95e9855 | 방향키 전환 시 입력이 잠깐 (0,0)이 되어 Move→Idle→Move로 재진입하며 애니메이션이 처음부터 재생되는 문제를 isMoved 디바운스(_stopGraceDuration)로 수정 |
+| 80f724e | ItemData에 IsStackable(_isStackable) 변수 추가, InventoryManager.AddItem이 스택 불가 아이템은 새 슬롯을 쓰도록 반영 |
