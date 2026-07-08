@@ -10,24 +10,18 @@
 | SlotGrid | Screen Space | 820 × 540 | UI_Inventory 중앙, Grid Layout Group |
 | InventorySlot | Screen Space | 120 × 120 | 8×4 = 32칸, Spacing 20×20 |
 | InventorySlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
+| Room 프리팹 (DungeonGenerator) | World Space | 19 × 19 (world unit) | 그리드 셀 간격 25 unit 기준, N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
 
-## Player 8방향 이동 애니메이션 (PlayerAnimation.controller)
-`PlayerController.cs`가 `MoveX`/`MoveY` float 파라미터를 매 프레임 갱신하도록 코드 수정 완료(정지 시에는 마지막 방향값 유지). 아래는 `Assets/Animations/PlayerAnimation.controller`를 8방향 Blend Tree로 구성하는 절차.
-- [ ] 기존 `Move` 상태(State)를 우클릭 → **Convert State to Blend Tree** 선택 (기존에 연결된 `Idle ↔ Move` 전환 조건(`isMoved`)이 그대로 유지됨)
-- [ ] 생성된 Blend Tree를 더블클릭해서 들어간 뒤, Inspector에서 `Blend Type`을 **2D Freeform Directional**로 변경, `Parameters`를 `MoveX` / `MoveY`로 지정
-- [ ] `Motion` 리스트에 `Assets/Animations/` 폴더의 8개 클립을 추가하고, 각 클립의 Pos X / Pos Y를 아래 표대로 입력 (방향 단위 벡터)
+## Room 프리팹 (DungeonGenerator)
+아이작 스타일 던전 생성기(`Assets/Scripts/Room/DungeonGenerator.cs`)가 사용할 방 프리팹이 아직 없음. 아래 순서로 최소 플레이스홀더부터 만들고, 실제 타일맵 아트는 나중에 교체하면 됨(코드는 프리팹 내용과 무관하게 동작).
 
-| 클립 | Pos X | Pos Y |
-|---|---|---|
-| Move_East | 1 | 0 |
-| Move_NorthEast | 0.71 | 0.71 |
-| Move_North | 0 | 1 |
-| Move_NorthWest | -0.71 | 0.71 |
-| Move_West | -1 | 0 |
-| Move_SouthWest | -0.71 | -0.71 |
-| Move_South | 0 | -1 |
-| Move_SouthEast | 0.71 | -0.71 |
-
-- [ ] Blend Tree 미리보기 하단 슬라이더(또는 씬 좌측 하단 Preview)로 8방향 + 대각선 사이 보간이 자연스럽게 섞이는지 확인
-- [ ] Play 모드에서 WASD 8방향 입력 시 대응하는 스프라이트가 재생되는지, 정지 시 마지막 방향의 첫 프레임(또는 Idle)에서 멈추는지 확인
-- [ ] (정리) `Assets/Animations/rucksack_*_0.controller` 8개는 스프라이트 시트를 씬에 드래그할 때 자동 생성된 미사용 산출물이므로 삭제 권장 (`Move_*.anim` 클립 자체는 Blend Tree가 참조하므로 유지)
+- [ ] 빈 GameObject 생성 (이름 예: `Prefab_Room_Placeholder`) 후 다음 컴포넌트 추가:
+  - [ ] `SpriteRenderer` (기본 정사각형 스프라이트, Transform Scale 19 × 19 × 1로 방 크기 표시)
+  - [ ] `BoxCollider2D` (Is Trigger 체크, Size 1 × 1, Transform Scale 19 × 19로 실제 판정 범위를 19×19 unit로 맞춤 — 기존 수동 배치 방과 동일 규격)
+  - [ ] `RoomController` 컴포넌트 (`_doors`/`_enemySpawnPoints`는 비워둠 — `DungeonGenerator`가 런타임에 `Initialize(Door[])`로 주입)
+  - [ ] 자식 오브젝트 4개 추가 (문 소켓 위치 참고용 마커, 빈 Transform이면 충분): `Socket_North` (0, 9.5, 0), `Socket_East` (9.5, 0, 0), `Socket_South` (0, -9.5, 0), `Socket_West` (-9.5, 0, 0)
+- [ ] 이 오브젝트를 `Assets/Prefabs/Room/`에 프리팹으로 저장
+- [ ] 타입 구분이 눈에 보이도록 4개로 복제 후 `SpriteRenderer` 색상만 다르게 변경: `Prefab_Room_Start`, `Prefab_Room_Normal`(1개 이상, 다양성 위해 여러 개 만들어도 됨), `Prefab_Room_Boss`, `Prefab_Room_Tent`
+- [ ] 씬에 빈 GameObject(`DungeonGenerator`) 생성 후 `DungeonGenerator` 컴포넌트 추가, 인스펙터에 위 프리팹들과 기존 `Prefab_Door`를 각 필드에 연결, `_cellSize`는 기본값 25 유지
+- [ ] Play 모드 진입 → `DungeonGenerator` 인스펙터에서 우클릭 → `Generate Dungeon` 실행 → 5×5 그리드 내 방/문이 정상 배치되는지 확인
+- [ ] 동서(E/W) 연결 문이 부자연스럽게 보이면 `Prefab_Door` 스프라이트 자체를 세로/가로 구분되게 다시 그리거나, `DungeonGenerator`의 90도 회전 로직을 스프라이트에 맞게 조정

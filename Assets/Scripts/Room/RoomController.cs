@@ -18,6 +18,13 @@ namespace Adbagture.Room
         // 아직 스폰되지 않은 적이 있으면 방을 클리어 처리하지 않기 위해 별도로 셈
         private int _pendingCount;
 
+        // 프로시저럴 던전 생성 시(DungeonGenerator) 인스턴스화 직후 door 배열을 주입하기 위한 런타임 초기화.
+        // 인스펙터에서 미리 배치된 방(_doors를 직접 연결한 경우)은 호출할 필요 없음.
+        public void Initialize(Door[] doors)
+        {
+            _doors = doors;
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (_isActive || _isCleared)

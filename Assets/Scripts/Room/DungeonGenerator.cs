@@ -1,0 +1,91 @@
+using System.Collections.Generic;
+using UnityEngine;
+using Adbagture.Common;
+using Adbagture.Room.Generation;
+
+namespace Adbagture.Room
+{
+    // RoomGraphGenerator가 만든 추상 그래프를 실제 씬 프리팹(방/문)으로 배치하는 역할.
+    public class DungeonGenerator : Singleton<DungeonGenerator>
+    {
+        [SerializeField] private RoomGenerationSettings _settings = new RoomGenerationSettings();
+        [SerializeField] private float _cellSize = 25f;
+        [SerializeField] private RoomController _startRoomPrefab;
+        [SerializeField] private RoomController[] _normalRoomPrefabs;
+        [SerializeField] private RoomController _bossRoomPrefab;
+        [SerializeField] private RoomController _tentRoomPrefab;
+        [SerializeField] private Door _doorPrefab;
+
+        [ContextMenu("Generate Dungeon")]
+        public void Generate()
+        {
+            Dictionary<Vector2Int, RoomNode> graph = RoomGraphGenerator.Generate(_settings);
+            Dictionary<Vector2Int, RoomController> rooms = new Dictionary<Vector2Int, RoomController>();
+            Dictionary<Vector2Int, List<Door>> doorsByRoom = new Dictionary<Vector2Int, List<Door>>();
+
+            foreach (KeyValuePair<Vector2Int, RoomNode> entry in graph)
+            {
+                RoomController prefab = GetPrefab(entry.Value.Type);
+                Vector3 worldPosition = new Vector3(entry.Key.x * _cellSize, entry.Key.y * _cellSize, 0f);
+                RoomController room = Instantiate(prefab, worldPosition, Quaternion.identity, transform);
+                rooms[entry.Key] = room;
+                doorsByRoom[entry.Key] = new List<Door>();
+            }
+
+            // 인접한 두 방이 문 하나를 공유하므로, 같은 연결을 두 번 처리하지 않도록 엣지 단위로 중복 제거
+            HashSet<(Vector2Int, Vector2Int)> processedEdges = new HashSet<(Vector2Int, Vector2Int)>();
+
+            foreach (KeyValuePair<Vector2Int, RoomNode> entry in graph)
+            {
+                foreach (Direction direction in entry.Value.Connections)
+                {
+                    Vector2Int neighborPosition = entry.Key + direction.ToVector2Int();
+                    (Vector2Int, Vector2Int) edgeKey = MakeEdgeKey(entry.Key, neighborPosition);
+
+                    if (!processedEdges.Add(edgeKey))
+                    {
+                        continue;
+                    }
+
+                    Vector3 midpoint = Vector3.Lerp(
+                        rooms[entry.Key].transform.position,
+                        rooms[neighborPosition].transform.position,
+                        0.5f);
+
+                    bool isHorizontalConnection = direction == Direction.East || direction == Direction.West;
+                    Quaternion rotation = isHorizontalConnection ? Quaternion.Euler(0f, 0f, 90f) : Quaternion.identity;
+
+                    Door door = Instantiate(_doorPrefab, midpoint, rotation, transform);
+                    doorsByRoom[entry.Key].Add(door);
+                    doorsByRoom[neighborPosition].Add(door);
+                }
+            }
+
+            foreach (KeyValuePair<Vector2Int, RoomController> entry in rooms)
+            {
+                entry.Value.Initialize(doorsByRoom[entry.Key].ToArray());
+            }
+        }
+
+        private RoomController GetPrefab(RoomType type)
+        {
+            switch (type)
+            {
+                case RoomType.Start: return _startRoomPrefab;
+                case RoomType.Boss: return _bossRoomPrefab;
+                case RoomType.Tent: return _tentRoomPrefab;
+                default: return _normalRoomPrefabs[Random.Range(0, _normalRoomPrefabs.Length)];
+            }
+        }
+
+        private static (Vector2Int, Vector2Int) MakeEdgeKey(Vector2Int a, Vector2Int b)
+        {
+            if (a.x < b.x || (a.x == b.x && a.y < b.y))
+            {
+                return (a, b);
+            }
+
+            return (b, a);
+        }
+    }
+}
