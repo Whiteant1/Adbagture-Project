@@ -99,3 +99,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | cf41d3d | 8방향 이동 스프라이트/애니메이션 클립 추가, PlayerController가 MoveX/MoveY 파라미터로 Move Blend Tree(2D Freeform Directional)에 이동 방향 전달 |
 | 95e9855 | 방향키 전환 시 입력이 잠깐 (0,0)이 되어 Move→Idle→Move로 재진입하며 애니메이션이 처음부터 재생되는 문제를 isMoved 디바운스(_stopGraceDuration)로 수정 |
 | 80f724e | ItemData에 IsStackable(_isStackable) 변수 추가, InventoryManager.AddItem이 스택 불가 아이템은 새 슬롯을 쓰도록 반영 |
+| 3a78566 | 아이작 스타일 특수 방(Boss->Tent) 우선 배치 후 일반 방으로 채우는 순수 C# 던전 생성 알고리즘(RoomGraphGenerator) + 실제 프리팹 배치(DungeonGenerator) 추가, RoomController에 런타임 door 주입용 Initialize 추가 |
