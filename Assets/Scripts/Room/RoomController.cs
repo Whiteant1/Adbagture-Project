@@ -10,6 +10,12 @@ namespace Adbagture.Room
     {
         [SerializeField] private Door[] _doors;
         [SerializeField] private EnemySpawnPoint[] _enemySpawnPoints;
+        [SerializeField] private Transform _floorVisual;
+
+        // 문 방향에 맞춰 방 전체(DungeonGenerator가 인스턴스화한 루트)가 회전해도, 방향성 없는
+        // 바닥 타일 아트는 항상 정방향으로 보이도록 DungeonGenerator가 역회전시키는 대상.
+        // 벽 타일맵은 문 뚫린 위치가 실제 연결 방향과 맞아야 하므로 이 대상에서 제외하고 방과 함께 회전시킨다.
+        public Transform FloorVisual => _floorVisual;
 
         private readonly List<Adbagture.Enemy.Enemy> _aliveEnemies = new List<Adbagture.Enemy.Enemy>();
         private bool _isActive;

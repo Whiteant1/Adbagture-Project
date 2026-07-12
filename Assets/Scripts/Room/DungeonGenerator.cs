@@ -35,6 +35,15 @@ namespace Adbagture.Room
                 Vector3 worldPosition = new Vector3(entry.Key.x * _cellSize, entry.Key.y * _cellSize, 0f);
                 Quaternion rotation = Quaternion.Euler(0f, 0f, rotationDegrees);
                 RoomController room = Instantiate(prefab, worldPosition, rotation, transform);
+
+                // 바닥 타일은 방향성이 없어 방이 회전해도 화면상으로는 항상 정방향으로 보여야 하므로,
+                // 방 회전과 반대로 되돌려 월드 회전을 0으로 고정한다. 문 위치가 걸린 벽 타일맵은 대상이 아니라
+                // 방과 함께 그대로 회전해 실제 연결 방향과 일치하는 상태를 유지한다.
+                if (room.FloorVisual != null)
+                {
+                    room.FloorVisual.rotation = Quaternion.identity;
+                }
+
                 rooms[entry.Key] = room;
                 doorsByRoom[entry.Key] = new List<Door>();
             }
