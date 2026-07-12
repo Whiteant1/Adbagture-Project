@@ -102,3 +102,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 95e9855 | 방향키 전환 시 입력이 잠깐 (0,0)이 되어 Move→Idle→Move로 재진입하며 애니메이션이 처음부터 재생되는 문제를 isMoved 디바운스(_stopGraceDuration)로 수정 |
 | 80f724e | ItemData에 IsStackable(_isStackable) 변수 추가, InventoryManager.AddItem이 스택 불가 아이템은 새 슬롯을 쓰도록 반영 |
 | 3a78566 | 아이작 스타일 특수 방(Boss->Tent) 우선 배치 후 일반 방으로 채우는 순수 C# 던전 생성 알고리즘(RoomGraphGenerator) + 실제 프리팹 배치(DungeonGenerator) 추가, RoomController에 런타임 door 주입용 Initialize 추가 |
+| aabc67f | RoomShapeUtility로 방의 연결 방향 집합을 문 개수/배치 패턴(DeadEnd/Straight/Corner/TJunction/Cross)+회전각으로 분류, DungeonGenerator가 이 값으로 프리팹을 자동 회전 배치하도록 변경(Boss/Tent 문 방향도 자동으로 맞춰짐), Start/Normal 프리팹 참조를 RoomShapePrefabSet로 교체 |
