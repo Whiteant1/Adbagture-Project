@@ -111,3 +111,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 342df98 | 방 사이 간격을 3칸에서 4칸으로 늘림(DungeonGenerator._cellSize 25->26), Prefab_Door 크기를 4x1로 확대해 넓어진 통로를 정확히 막도록 함 |
 | dc1ba96 | DungeonGenerator.Start()에서 Generate() 자동 호출, 그래프의 Start 방 좌표로 PlayerController.Teleport() 호출해 플레이어를 시작 방에 자동 배치 |
 | 2b6ba14 | 던전 생성 시작 시 최소 1초 로딩화면(Canvas_ScreenSpace/LoadingScreen)으로 화면을 가리도록 추가, DungeonGenerator.Start()가 GenerateWithLoadingScreen 코루틴으로 최소 노출 시간 보장 |
+| 21eb23c | RoomController에 _stairs 필드 추가(ClearRoom 시 활성화), Staircase 컴포넌트가 플레이어 진입 시 DungeonGenerator.GenerateNextDungeon() 호출하도록 추가, Generate()가 ClearExistingDungeon()으로 이전 던전의 방/문/몬스터/아이템을 정리한 뒤 재생성하도록 변경 |
