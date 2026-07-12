@@ -106,3 +106,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 9e34672 | RoomShapeUtility 회전 방향 계산 버그 수정(Quaternion.Euler 양수 Z회전이 Unity에서 반시계 방향인데 시계 방향으로 잘못 가정), TJunction 기준 문 배치를 North+West+East(South 막힘)로 수정 |
 | eccd1fc | RoomController에 _floorVisual 필드 추가, DungeonGenerator가 방 회전 배치 직후 이 Transform의 월드 회전만 되돌려 바닥 타일 아트가 항상 정방향으로 보이게 함(벽 타일맵은 대상 제외, 방과 함께 회전 유지) |
 | 33264f9 | 스폰 포인트가 0개인 방(Start/Tent 등) 진입 시 문이 영구히 닫힌 채 플레이어가 갇히던 버그 수정, StartEncounter()가 즉시 ClearRoom() 호출하도록 변경 |
+| 342df98 | 방 사이 간격을 3칸에서 4칸으로 늘림(DungeonGenerator._cellSize 25->26), Prefab_Door 크기를 4x1로 확대해 넓어진 통로를 정확히 막도록 함 |
