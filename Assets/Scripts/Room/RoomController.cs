@@ -11,6 +11,7 @@ namespace Adbagture.Room
         [SerializeField] private Door[] _doors;
         [SerializeField] private EnemySpawnPoint[] _enemySpawnPoints;
         [SerializeField] private Transform _floorVisual;
+        [SerializeField] private GameObject _stairs;
 
         // 문 방향에 맞춰 방 전체(DungeonGenerator가 인스턴스화한 루트)가 회전해도, 방향성 없는
         // 바닥 타일 아트는 항상 정방향으로 보이도록 DungeonGenerator가 역회전시키는 대상.
@@ -107,6 +108,12 @@ namespace Adbagture.Room
             foreach (Door door in _doors)
             {
                 door.Open();
+            }
+
+            // 보스 방처럼 클리어 후 다음 층으로 가는 계단이 있는 방에만 연결되어 있음(그 외 방은 비워둠).
+            if (_stairs != null)
+            {
+                _stairs.SetActive(true);
             }
 
             RoomManager.Instance.NotifyRoomCleared(this);

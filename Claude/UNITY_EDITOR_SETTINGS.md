@@ -19,3 +19,14 @@
 
 - [ ] Play 모드 진입 → 최소 1초간 검정 화면이 보였다가 던전이 나타나는지 확인
 - [ ] `LoadingScreen`이 인벤토리 UI 등 다른 UI보다 항상 위에 그려지는지 확인 (Hierarchy상 `Canvas_ScreenSpace`의 맨 마지막 자식이어야 함)
+
+## 보스 방 클리어 → 계단 → 다음 던전 (Staircase) — 신규 프리팹 제작 필요
+`RoomController`에 `_stairs`(GameObject) 필드를 추가해 `ClearRoom()` 시점에 `SetActive(true)`로 활성화하도록 했고, `Staircase`(`Assets/Scripts/Room/Staircase.cs`) 컴포넌트가 플레이어 진입 트리거에서 `DungeonGenerator.Instance.GenerateNextDungeon()`을 호출하도록 만들었습니다. `DungeonGenerator.Generate()`는 이제 시작할 때 이전 던전의 방/문 + (씬 루트에 스폰되는) 몬스터/아이템 드롭까지 전부 정리(`ClearExistingDungeon()`)한 뒤 새로 생성하므로, 계단을 넘어가면 이전 층 잔재 없이 깨끗하게 다음 층이 만들어집니다.
+
+새 스크립트라 GUID가 아직 없어 프리팹은 직접 만들어주셔야 합니다:
+
+- [ ] 빈 GameObject 생성 → `SpriteRenderer`(플레이스홀더 색상, 예: 계단 느낌 나는 갈색/회색) + `Collider2D`(Is Trigger 체크) + `Staircase` 컴포넌트 추가 → `Assets/Prefabs/Room/Prefab_Staircase.prefab`으로 저장
+- [ ] `Prefab_Room_Boss.prefab`을 프리팹 모드로 열어서 `Prefab_Staircase` 인스턴스를 보스 스폰 포인트 "뒤쪽"(문 반대편 등 자연스러운 위치)에 배치하고, 처음엔 **비활성 상태**(`Inactive`)로 시작하도록 체크 해제
+- [ ] 같은 프리팹의 `RoomController` 인스펙터에서 `_stairs` 필드에 방금 배치한 계단 오브젝트 연결
+- [ ] Play 모드 → 보스를 처치해서 방을 클리어 → 계단이 나타나는지 확인 → 계단 진입 → 로딩화면과 함께 새 던전이 생성되고 플레이어가 새 시작 방에 배치되는지 확인
+- [ ] 이전 층에 안 들어간 방이 있었다면(스폰된 몬스터/드롭 아이템이 있는 방), 다음 층 진입 후 그 몬스터/아이템이 화면에 남아있지 않은지 확인

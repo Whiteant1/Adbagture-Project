@@ -27,6 +27,12 @@ namespace Adbagture.Room
             StartCoroutine(GenerateWithLoadingScreen());
         }
 
+        // 계단 등 외부 트리거가 다음 던전으로 넘어갈 때 호출하는 공개 진입점.
+        public void GenerateNextDungeon()
+        {
+            StartCoroutine(GenerateWithLoadingScreen());
+        }
+
         // Generate()가 코루틴 없이 한 프레임 안에 즉시 끝나기 때문에, 로딩화면을 켜고 같은 프레임에
         // 바로 꺼버리면 화면에 한 번도 표시되지 않고 사라짐. 그걸 막기 위해 최소 노출 시간을 보장함.
         private IEnumerator GenerateWithLoadingScreen()
@@ -54,6 +60,8 @@ namespace Adbagture.Room
         [ContextMenu("Generate Dungeon")]
         public void Generate()
         {
+            ClearExistingDungeon();
+
             Dictionary<Vector2Int, RoomNode> graph = RoomGraphGenerator.Generate(_settings);
             Dictionary<Vector2Int, RoomController> rooms = new Dictionary<Vector2Int, RoomController>();
             Dictionary<Vector2Int, List<Door>> doorsByRoom = new Dictionary<Vector2Int, List<Door>>();
@@ -125,6 +133,26 @@ namespace Adbagture.Room
             if (_player != null)
             {
                 _player.Teleport(rooms[startRoomPosition].transform.position);
+            }
+        }
+
+        // 이전 던전의 방/문(자신의 자식)과, 자식으로 묶이지 않고 씬 루트에 스폰되는 몬스터/아이템 드롭까지
+        // 정리해야 다음 층에 이전 층에서 안 들어간 방의 몬스터/아이템이 남아있지 않음.
+        private void ClearExistingDungeon()
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Destroy(transform.GetChild(i).gameObject);
+            }
+
+            foreach (Adbagture.Enemy.Enemy enemy in FindObjectsByType<Adbagture.Enemy.Enemy>(FindObjectsSortMode.None))
+            {
+                Destroy(enemy.gameObject);
+            }
+
+            foreach (Adbagture.Item.ItemPickup itemPickup in FindObjectsByType<Adbagture.Item.ItemPickup>(FindObjectsSortMode.None))
+            {
+                Destroy(itemPickup.gameObject);
             }
         }
 
