@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Adbagture.Common;
@@ -10,8 +11,8 @@ namespace Adbagture.Room
     {
         [SerializeField] private RoomGenerationSettings _settings = new RoomGenerationSettings();
         [SerializeField] private float _cellSize = 25f;
-        [SerializeField] private RoomController _startRoomPrefab;
-        [SerializeField] private RoomController[] _normalRoomPrefabs;
+        [SerializeField] private RoomShapePrefabSet _startRoomPrefabs;
+        [SerializeField] private RoomShapePrefabSet _normalRoomPrefabs;
         [SerializeField] private RoomController _bossRoomPrefab;
         [SerializeField] private RoomController _tentRoomPrefab;
         [SerializeField] private Door _doorPrefab;
@@ -25,9 +26,15 @@ namespace Adbagture.Room
 
             foreach (KeyValuePair<Vector2Int, RoomNode> entry in graph)
             {
-                RoomController prefab = GetPrefab(entry.Value.Type);
+                if (!RoomShapeUtility.TryClassify(entry.Value.Connections, out RoomShape shape, out int rotationDegrees))
+                {
+                    throw new InvalidOperationException($"({entry.Key.x}, {entry.Key.y}) 방의 연결 패턴을 알려진 룸 셰이프로 분류할 수 없습니다.");
+                }
+
+                RoomController prefab = GetPrefab(entry.Value.Type, shape);
                 Vector3 worldPosition = new Vector3(entry.Key.x * _cellSize, entry.Key.y * _cellSize, 0f);
-                RoomController room = Instantiate(prefab, worldPosition, Quaternion.identity, transform);
+                Quaternion rotation = Quaternion.Euler(0f, 0f, rotationDegrees);
+                RoomController room = Instantiate(prefab, worldPosition, rotation, transform);
                 rooms[entry.Key] = room;
                 doorsByRoom[entry.Key] = new List<Door>();
             }
@@ -67,14 +74,14 @@ namespace Adbagture.Room
             }
         }
 
-        private RoomController GetPrefab(RoomType type)
+        private RoomController GetPrefab(RoomType type, RoomShape shape)
         {
             switch (type)
             {
-                case RoomType.Start: return _startRoomPrefab;
+                case RoomType.Start: return _startRoomPrefabs.GetRandomPrefab(shape);
                 case RoomType.Boss: return _bossRoomPrefab;
                 case RoomType.Tent: return _tentRoomPrefab;
-                default: return _normalRoomPrefabs[Random.Range(0, _normalRoomPrefabs.Length)];
+                default: return _normalRoomPrefabs.GetRandomPrefab(shape);
             }
         }
 

@@ -12,16 +12,12 @@
 | InventorySlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
 | Room 프리팹 (DungeonGenerator) | World Space | 19 × 19 (world unit) | 그리드 셀 간격 25 unit 기준, N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
 
-## Room 프리팹 (DungeonGenerator)
-아이작 스타일 던전 생성기(`Assets/Scripts/Room/DungeonGenerator.cs`)가 사용할 방 프리팹이 아직 없음. 아래 순서로 최소 플레이스홀더부터 만들고, 실제 타일맵 아트는 나중에 교체하면 됨(코드는 프리팹 내용과 무관하게 동작).
+## Room 프리팹 셰이프별 등록 (RoomShapePrefabSet) — 재설정 필요
+`DungeonGenerator`가 방마다 문 개수/배치 패턴(`RoomShape`: DeadEnd/Straight/Corner/TJunction/Cross)에 맞춰 프리팹을 회전 배치하도록 변경되면서, 인스펙터 필드 타입이 `_startRoomPrefab`(단일)/`_normalRoomPrefabs`(배열) → `_startRoomPrefabs`/`_normalRoomPrefabs`(둘 다 `RoomShapePrefabSet`)로 바뀌었습니다. 기존 씬 데이터는 자동 마이그레이션해뒀지만(기존 플레이스홀더 프리팹을 5개 셰이프 슬롯 모두에 동일하게 채워둠), 아래 사항은 직접 확인/보완이 필요합니다.
 
-- [ ] 빈 GameObject 생성 (이름 예: `Prefab_Room_Placeholder`) 후 다음 컴포넌트 추가:
-  - [ ] `SpriteRenderer` (기본 정사각형 스프라이트, Transform Scale 19 × 19 × 1로 방 크기 표시)
-  - [ ] `BoxCollider2D` (Is Trigger 체크, Size 1 × 1, Transform Scale 19 × 19로 실제 판정 범위를 19×19 unit로 맞춤 — 기존 수동 배치 방과 동일 규격)
-  - [ ] `RoomController` 컴포넌트 (`_doors`/`_enemySpawnPoints`는 비워둠 — `DungeonGenerator`가 런타임에 `Initialize(Door[])`로 주입)
-  - [ ] 자식 오브젝트 4개 추가 (문 소켓 위치 참고용 마커, 빈 Transform이면 충분): `Socket_North` (0, 9.5, 0), `Socket_East` (9.5, 0, 0), `Socket_South` (0, -9.5, 0), `Socket_West` (-9.5, 0, 0)
-- [ ] 이 오브젝트를 `Assets/Prefabs/Room/`에 프리팹으로 저장
-- [ ] 타입 구분이 눈에 보이도록 4개로 복제 후 `SpriteRenderer` 색상만 다르게 변경: `Prefab_Room_Start`, `Prefab_Room_Normal`(1개 이상, 다양성 위해 여러 개 만들어도 됨), `Prefab_Room_Boss`, `Prefab_Room_Tent`
-- [ ] 씬에 빈 GameObject(`DungeonGenerator`) 생성 후 `DungeonGenerator` 컴포넌트 추가, 인스펙터에 위 프리팹들과 기존 `Prefab_Door`를 각 필드에 연결, `_cellSize`는 기본값 25 유지
-- [ ] Play 모드 진입 → `DungeonGenerator` 인스펙터에서 우클릭 → `Generate Dungeon` 실행 → 5×5 그리드 내 방/문이 정상 배치되는지 확인
-- [ ] 동서(E/W) 연결 문이 부자연스럽게 보이면 `Prefab_Door` 스프라이트 자체를 세로/가로 구분되게 다시 그리거나, `DungeonGenerator`의 90도 회전 로직을 스프라이트에 맞게 조정
+- [ ] `DungeonGenerator` 인스펙터에서 `_startRoomPrefabs`/`_normalRoomPrefabs`의 5개 배열(Dead End/Straight/Corner/T Junction/Cross)에 기존 `Prefab_Room_Start`/`Prefab_Room_Normal`이 잘 들어가 있는지 확인 (씬 마이그레이션으로 자동 연결됨, 비어있으면 수동으로 다시 드래그)
+- [ ] `_bossRoomPrefab`/`_tentRoomPrefab`은 필드 타입 변경 없음 — 기존 연결 그대로 유지됨
+- [ ] Play 모드 → `Generate Dungeon` 실행 → 보스/텐트 방이 매번 다른 방향으로 회전 배치되어도 문 소켓 위치가 맞는지 확인 (지금은 4방향 소켓이 다 있는 대칭 플레이스홀더라 문제없이 보여야 정상)
+- [ ] (선택, 나중에 실제 아트 작업 시) 방 모양별로 다른 아트를 쓰고 싶다면 `Prefab_Room_Start`/`Prefab_Room_Normal`을 셰이프별로 복제해 각 배열 슬롯에 따로 연결 — 이때 각 프리팹은 "기준 방향 North"로 문을 배치해서 만들어야 함(예: Corner 셰이프는 North+East에 문, DungeonGenerator가 실제 연결 방향에 맞춰 자동 회전시켜줌)
+- [ ] 문/방 회전 방향이 반대로 보이면(시계 방향이어야 하는데 반시계로 보이는 등) `RoomShapeUtility.RotateClockwise`의 회전 방향 가정과 룸 아트의 "North 기준" 방향이 실제로 일치하는지 확인
+
