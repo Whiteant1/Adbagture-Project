@@ -30,6 +30,13 @@ namespace Adbagture.Player
             _rigidbody.interpolation = RigidbodyInterpolation2D.Interpolate;
         }
 
+        // 던전 생성 직후 시작 방 위치로 배치하는 등, 이동이 아닌 즉시 순간이동에 사용.
+        // Rigidbody2D.position을 직접 설정해 보간(Interpolate) 잔상 없이 즉시 반영되게 함.
+        public void Teleport(Vector3 position)
+        {
+            _rigidbody.position = position;
+        }
+
         private void OnEnable()
         {
             _moveAction.action.Enable();

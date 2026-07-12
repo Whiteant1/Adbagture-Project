@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Adbagture.Common;
+using Adbagture.Player;
 using Adbagture.Room.Generation;
 
 namespace Adbagture.Room
@@ -16,6 +17,12 @@ namespace Adbagture.Room
         [SerializeField] private RoomController _bossRoomPrefab;
         [SerializeField] private RoomController _tentRoomPrefab;
         [SerializeField] private Door _doorPrefab;
+        [SerializeField] private PlayerController _player;
+
+        private void Start()
+        {
+            Generate();
+        }
 
         [ContextMenu("Generate Dungeon")]
         public void Generate()
@@ -23,9 +30,15 @@ namespace Adbagture.Room
             Dictionary<Vector2Int, RoomNode> graph = RoomGraphGenerator.Generate(_settings);
             Dictionary<Vector2Int, RoomController> rooms = new Dictionary<Vector2Int, RoomController>();
             Dictionary<Vector2Int, List<Door>> doorsByRoom = new Dictionary<Vector2Int, List<Door>>();
+            Vector2Int startRoomPosition = Vector2Int.zero;
 
             foreach (KeyValuePair<Vector2Int, RoomNode> entry in graph)
             {
+                if (entry.Value.Type == RoomType.Start)
+                {
+                    startRoomPosition = entry.Key;
+                }
+
                 if (!RoomShapeUtility.TryClassify(entry.Value.Connections, out RoomShape shape, out int rotationDegrees))
                 {
                     throw new InvalidOperationException($"({entry.Key.x}, {entry.Key.y}) 방의 연결 패턴을 알려진 룸 셰이프로 분류할 수 없습니다.");
@@ -80,6 +93,11 @@ namespace Adbagture.Room
             foreach (KeyValuePair<Vector2Int, RoomController> entry in rooms)
             {
                 entry.Value.Initialize(doorsByRoom[entry.Key].ToArray());
+            }
+
+            if (_player != null)
+            {
+                _player.Teleport(rooms[startRoomPosition].transform.position);
             }
         }
 

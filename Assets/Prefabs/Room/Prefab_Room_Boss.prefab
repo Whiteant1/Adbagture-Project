@@ -111,6 +111,7 @@ Transform:
   m_Children:
   - {fileID: 1902068001110669846}
   - {fileID: 2068573086307332681}
+  - {fileID: 5520296442493792880}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &9138408092256186700
@@ -231,7 +232,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.RoomController
   _doors: []
-  _enemySpawnPoints: []
+  _enemySpawnPoints:
+  - {fileID: 1735318950150687542}
   _floorVisual: {fileID: 6304380168005220769}
 --- !u!1 &6558594346814170524
 GameObject:
@@ -5414,3 +5416,76 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
+--- !u!1001 &8006633636026239786
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8946671167951731087}
+    m_Modifications:
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761280078004905634, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+      propertyPath: m_Name
+      value: EnemySpawnPoint
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+--- !u!114 &1735318950150687542 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8577195353419644956, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+  m_PrefabInstance: {fileID: 8006633636026239786}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18fb6a28980b3145b7f30c07051662b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.EnemySpawnPoint
+--- !u!4 &5520296442493792880 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+  m_PrefabInstance: {fileID: 8006633636026239786}
+  m_PrefabAsset: {fileID: 0}
