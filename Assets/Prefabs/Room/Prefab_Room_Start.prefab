@@ -1273,7 +1273,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4427938634963368200}
   m_Layer: 0
-  m_Name: Socket_Ease
+  m_Name: Socket_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

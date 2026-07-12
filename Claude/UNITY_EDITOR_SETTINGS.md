@@ -18,6 +18,7 @@
 - [ ] `DungeonGenerator` 인스펙터에서 `_startRoomPrefabs`/`_normalRoomPrefabs`의 5개 배열(Dead End/Straight/Corner/T Junction/Cross)에 기존 `Prefab_Room_Start`/`Prefab_Room_Normal`이 잘 들어가 있는지 확인 (씬 마이그레이션으로 자동 연결됨, 비어있으면 수동으로 다시 드래그)
 - [ ] `_bossRoomPrefab`/`_tentRoomPrefab`은 필드 타입 변경 없음 — 기존 연결 그대로 유지됨
 - [ ] Play 모드 → `Generate Dungeon` 실행 → 보스/텐트 방이 매번 다른 방향으로 회전 배치되어도 문 소켓 위치가 맞는지 확인 (지금은 4방향 소켓이 다 있는 대칭 플레이스홀더라 문제없이 보여야 정상)
-- [ ] (선택, 나중에 실제 아트 작업 시) 방 모양별로 다른 아트를 쓰고 싶다면 `Prefab_Room_Start`/`Prefab_Room_Normal`을 셰이프별로 복제해 각 배열 슬롯에 따로 연결 — 이때 각 프리팹은 "기준 방향 North"로 문을 배치해서 만들어야 함(예: Corner 셰이프는 North+East에 문, DungeonGenerator가 실제 연결 방향에 맞춰 자동 회전시켜줌)
-- [ ] 문/방 회전 방향이 반대로 보이면(시계 방향이어야 하는데 반시계로 보이는 등) `RoomShapeUtility.RotateClockwise`의 회전 방향 가정과 룸 아트의 "North 기준" 방향이 실제로 일치하는지 확인
+- [ ] (선택, 나중에 실제 아트 작업 시) 방 모양별로 다른 아트를 쓰고 싶다면 `Prefab_Room_Start`/`Prefab_Room_Normal`을 셰이프별로 복제해 각 배열 슬롯에 따로 연결 — 이때 각 프리팹은 아래 "기준(0도, 무회전) 문 배치"대로 만들어야 함. `DungeonGenerator`가 실제 연결 방향에 맞춰 자동으로 회전시켜줌.
+  - DeadEnd: North / Straight: North+South / Corner: North+East / TJunction: North+West+East(South만 막힘) / Cross: 전방향
+- [x] 회전 방향 버그 수정됨 — `Direction`은 화면 기준 시계 방향(North→East→South→West) 순인데, `Quaternion.Euler(0,0,angle)`의 양수 회전은 Unity에서 반시계 방향이라 처음 구현 시 회전이 반대로 걸리는 버그가 있었음. `RoomShapeUtility`의 회전 계산식을 수정해 해결(2026-07-12).
 

@@ -10,7 +10,7 @@ namespace Adbagture.Room.Generation
         private static readonly Direction[] DeadEndBase = { Direction.North };
         private static readonly Direction[] StraightBase = { Direction.North, Direction.South };
         private static readonly Direction[] CornerBase = { Direction.North, Direction.East };
-        private static readonly Direction[] TJunctionBase = { Direction.North, Direction.East, Direction.South };
+        private static readonly Direction[] TJunctionBase = { Direction.North, Direction.West, Direction.East };
         private static readonly Direction[] CrossBase = { Direction.North, Direction.East, Direction.South, Direction.West };
 
         public static bool TryClassify(IReadOnlyCollection<Direction> connections, out RoomShape shape, out int rotationDegrees)
@@ -63,7 +63,7 @@ namespace Adbagture.Room.Generation
         {
             foreach (Direction direction in baseDirections)
             {
-                if (!connections.Contains(RotateClockwise(direction, steps)))
+                if (!connections.Contains(RotateForPositiveZRotation(direction, steps)))
                 {
                     return false;
                 }
@@ -72,9 +72,13 @@ namespace Adbagture.Room.Generation
             return true;
         }
 
-        private static Direction RotateClockwise(Direction direction, int steps)
+        // Direction은 North->East->South->West 순(화면 기준 시계 방향)으로 정의돼 있지만,
+        // DungeonGenerator가 실제로 적용하는 Quaternion.Euler(0,0,steps*90)는 Unity에서 양수 Z 회전이라
+        // 화면 기준 반시계 방향으로 돈다. 그래서 물리적으로 steps*90도만큼 회전했을 때 어떤 방향이 되는지 구하려면
+        // enum 인덱스를 더하는 게 아니라 빼야 한다(반대로 하면 셰이프 판정 자체는 통과하지만 실제 배치 각도가 어긋남).
+        private static Direction RotateForPositiveZRotation(Direction direction, int steps)
         {
-            return (Direction)(((int)direction + steps) % 4);
+            return (Direction)(((int)direction - steps % 4 + 4) % 4);
         }
 
         private static RoomShape GetShapeForBase(Direction[] baseDirections)
