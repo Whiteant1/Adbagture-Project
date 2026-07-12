@@ -56,6 +56,14 @@ namespace Adbagture.Room
             _isActive = true;
             _pendingCount = _enemySpawnPoints.Length;
 
+            // 스폰 포인트가 없는 방(Start/Tent 등)은 죽일 적이 없어 HandleEnemyDied가 호출될 일이
+            // 없으므로, 여기서 즉시 클리어 처리하지 않으면 문이 영구히 닫힌 채로 남는다.
+            if (_pendingCount == 0)
+            {
+                ClearRoom();
+                return;
+            }
+
             foreach (Door door in _doors)
             {
                 door.Close();
