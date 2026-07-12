@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Adbagture.Common;
@@ -18,10 +19,36 @@ namespace Adbagture.Room
         [SerializeField] private RoomController _tentRoomPrefab;
         [SerializeField] private Door _doorPrefab;
         [SerializeField] private PlayerController _player;
+        [SerializeField] private GameObject _loadingScreen;
+        [SerializeField] private float _minLoadingDuration = 1f;
 
         private void Start()
         {
+            StartCoroutine(GenerateWithLoadingScreen());
+        }
+
+        // Generate()가 코루틴 없이 한 프레임 안에 즉시 끝나기 때문에, 로딩화면을 켜고 같은 프레임에
+        // 바로 꺼버리면 화면에 한 번도 표시되지 않고 사라짐. 그걸 막기 위해 최소 노출 시간을 보장함.
+        private IEnumerator GenerateWithLoadingScreen()
+        {
+            if (_loadingScreen != null)
+            {
+                _loadingScreen.SetActive(true);
+            }
+
+            float startTime = Time.time;
             Generate();
+            float remaining = _minLoadingDuration - (Time.time - startTime);
+
+            if (remaining > 0f)
+            {
+                yield return new WaitForSeconds(remaining);
+            }
+
+            if (_loadingScreen != null)
+            {
+                _loadingScreen.SetActive(false);
+            }
         }
 
         [ContextMenu("Generate Dungeon")]
