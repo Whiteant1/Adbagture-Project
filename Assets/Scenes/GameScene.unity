@@ -838,7 +838,7 @@ MonoBehaviour:
     TargetRoomCount: 10
     MinSpecialRoomDistance: 2
     Seed: 0
-  _cellSize: 25
+  _cellSize: 26
   _startRoomPrefabs:
     _deadEndPrefabs:
     - {fileID: -1652953833212045388, guid: 533e68f8ac71337458fea973e05a0ab8, type: 3}

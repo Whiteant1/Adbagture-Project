@@ -10,7 +10,7 @@ namespace Adbagture.Room
     public class DungeonGenerator : Singleton<DungeonGenerator>
     {
         [SerializeField] private RoomGenerationSettings _settings = new RoomGenerationSettings();
-        [SerializeField] private float _cellSize = 25f;
+        [SerializeField] private float _cellSize = 26f;
         [SerializeField] private RoomShapePrefabSet _startRoomPrefabs;
         [SerializeField] private RoomShapePrefabSet _normalRoomPrefabs;
         [SerializeField] private RoomController _bossRoomPrefab;
