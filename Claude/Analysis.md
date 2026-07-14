@@ -17,7 +17,8 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `Vector3.SmoothDamp`으로 `_target`(Player) 위치를 부드럽게 추적. `_smoothTime`으로 추적 속도 조절, 카메라 Z값은 고정.
 - **Enemy** (`Assets/Scripts/Enemy/Enemy.cs`, `EnemyDummy.cs`)
   - `Enemy`: 모든 적 타입의 추상 베이스 클래스. 체력(`_maxHealth`), 이동속도(`_moveSpeed`), 공격력(`_attackPower`), 드롭 아이템 데이터(`_dropItemData`, `ItemData` 타입)를 공통으로 가짐. `TakeDamage(float)`로 피해를 받고 0 이하가 되면 `Die()`에서 `ItemManager.Instance.SpawnItemPickup(_dropItemData, transform.position)` 호출 후 `Destroy`.
-  - `EnemyDummy`: `Enemy`를 상속만 하는 더미 구현체 (이동/AI 없음). 전투 시스템 테스트용이며, 실제 이동/추적 AI를 가진 적 타입은 `Enemy`를 상속해 추가 예정.
+  - `EnemyDummy`: `Enemy`를 상속만 하는 더미 구현체 (이동/AI 없음). 전투 시스템 테스트용.
+  - `EnemyChaser`(`Assets/Scripts/Enemy/EnemyChaser.cs`): `Enemy`를 상속하는 실제 이동/추적 적. `Idle → Chase → Attack` 3상태 FSM을 `enum State` + `switch`로 구현(별도 상태 클래스 없이 한 컴포넌트 안에서 처리 — 상태별 로직이 짧고 적 타입이 아직 하나뿐이라 상태 패턴으로 분리할 근거가 없음). `FixedUpdate`에서 매 틱 플레이어와의 거리 하나로 상태를 판정: `Idle`은 `_detectionRange` 이내로 들어오면 `Chase`로, `Chase`는 `_attackRange` 이내면 `Attack`으로, `_detectionRange` 밖으로 나가면 다시 `Idle`로(탐지/이탈 기준이 같은 값이라 경계선에서 왕복 떨림이 생기지 않음). `Chase` 상태에서만 `Rigidbody2D.MovePosition`으로 플레이어 방향 이동(`PlayerController`와 동일한 물리 이동 방식). `Attack` 상태는 이동을 멈추고 `_attackInterval` 간격으로 `PlayerHealth.TakeDamage(_attackPower)` 호출(공격 쿨다운을 Attack 상태 내부 타이머(`_nextAttackTime`)로만 처리, 기획 논의안 그대로). 플레이어 참조는 `PlayerController`가 Singleton이 아니므로 `Singleton<T>.Instance`와 동일한 지연 캐싱 방식(`FindFirstObjectByType<PlayerController>()`를 처음 필요할 때 한 번만 찾아 캐싱)으로 직접 구현. `Rigidbody2D`가 `[RequireComponent]`로 추가 요구됨(`EnemyDummy`와 달리 물리 이동이 필요). 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "Prefab_EnemyChaser" 항목 참고.
   - `EnemyManager` (`Singleton<EnemyManager>`): 적 스폰과 체력바 생성 매커니즘을 위임받음. `SpawnEnemy(Vector3)`가 `_enemyPrefab`을 생성하고, `HealthBarUI.Create`로 월드 스페이스 캔버스 아래에 체력바를 붙여줌.
 - **Common** (`Assets/Scripts/Common/`)
   - `Singleton<T>`: 모든 Manager가 공통으로 사용하는 싱글턴 베이스 (CLAUDE.md의 "Managers에 Singleton 패턴 적용" 컨벤션 구현). `Instance` getter는 값이 없으면 `FindFirstObjectByType<T>()`로 씬에서 즉시 찾아 캐싱함 — 서로 다른 GameObject 간 `Awake()` 실행 순서가 보장되지 않아, 다른 매니저의 `OnEnable`이 해당 매니저의 `Awake`보다 먼저 실행되며 `Instance`를 참조할 때 `NullReferenceException`이 나는 문제를 방지.
@@ -64,7 +65,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - 실제 방 타일맵 아트/프리팹(Start/Normal/Boss/Tent 타입별 `RoomController` 프리팹, N/E/S/W 문 소켓 위치)은 아직 없음 — Unity 에디터에서 수동 제작 필요, 체크리스트는 `Claude/UNITY_EDITOR_SETTINGS.md`의 "Room 프리팹 (DungeonGenerator)" 항목 참고.
 
 ## Pending Tasks (할 일)
-- 몬스터 AI 상태(FSM) 설계 및 구현: `Enemy`를 상속하는 실제 이동/추적 적 타입 필요(현재 `EnemyDummy`는 AI 없는 더미). 논의된 후보안은 `Idle → Chase → Attack`(공격 쿨다운은 Attack 상태 내부 타이머로 처리). **기획 문서 확인 후 착수 예정** (기획 담당자가 아니라 정식 기획안을 보고 상태를 확정하기로 함).
+- (완료) 몬스터 AI 상태(FSM): 기획 문서 확인 완료 후 `EnemyChaser`(`Idle → Chase → Attack`)로 구현됨. 위 Enemy 항목 참고. 프리팹 제작은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "Prefab_EnemyChaser" 체크리스트로 별도 진행 필요.
 
 ## Change History
 | Commit | Description |
@@ -113,3 +114,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 2b6ba14 | 던전 생성 시작 시 최소 1초 로딩화면(Canvas_ScreenSpace/LoadingScreen)으로 화면을 가리도록 추가, DungeonGenerator.Start()가 GenerateWithLoadingScreen 코루틴으로 최소 노출 시간 보장 |
 | 21eb23c | RoomController에 _stairs 필드 추가(ClearRoom 시 활성화), Staircase 컴포넌트가 플레이어 진입 시 DungeonGenerator.GenerateNextDungeon() 호출하도록 추가, Generate()가 ClearExistingDungeon()으로 이전 던전의 방/문/몬스터/아이템을 정리한 뒤 재생성하도록 변경 |
 | 6d03638 | Prefab_Staircase 생성 및 Prefab_Room_Boss에 배치/RoomController._stairs 연결(에디터 수동 설정 반영), 누락됐던 Staircase.cs.meta 커밋, UNITY_EDITOR_SETTINGS.md 완료 체크리스트 정리 중 남은 문장 조각 제거 |
+| (예정) | EnemyChaser 추가: Enemy를 상속하는 Idle→Chase→Attack FSM 기반 이동/추적 적 구현 |
