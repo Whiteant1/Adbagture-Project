@@ -147,3 +147,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 5ba16d0 | Prefab_ItemPickupEffect lengthInSec 값 조정(5 -> 2, 에디터 반영) |
 | 3d110e8 | rucksack_swallowing 복귀 전환의 Exit Time을 클립 전체 길이 기준(1)으로 수정 — 홀드 프레임 6개 추가 후 예전 비율값(0.6666666)이 그 한가운데서 잘려나가던 버그 |
 | 09a3a84 | PlayerBagBounce에 _bagOpenEffectOffset(기본 (0, 0.5, 0)) 추가, 픽업 이펙트가 플레이어보다 살짝 위쪽에서 생성되도록 함 |
+| 8ce7511 | DespawnBagOpenEffect가 즉시 Destroy하지 않고 StopEmitting으로 새 파티클만 멈춘 뒤 기존 파티클이 수명을 다 채우고 사라지면 파괴되도록 변경 |
