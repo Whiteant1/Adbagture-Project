@@ -1116,6 +1116,7 @@ GameObject:
   - component: {fileID: 1040371810}
   - component: {fileID: 1040371811}
   - component: {fileID: 1040371812}
+  - component: {fileID: 1040371813}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1308,9 +1309,7 @@ MonoBehaviour:
   _attackAction: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _swordProjectilePrefab: {fileID: 389560065298149797, guid: e8f39ff967c6c4345aaa5d9ea91038bb, type: 3}
   _firePoint: {fileID: 1360180411}
-  _damage: 5
   _camera: {fileID: 0}
-  _attacksPerSecond: 1
 --- !u!95 &1040371810
 Animator:
   serializedVersion: 7
@@ -1365,6 +1364,22 @@ MonoBehaviour:
   - {fileID: 6219615589358692062, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   - {fileID: 749425134429820528, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   - {fileID: 3188465829145592364, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &1040371813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040371802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f48294c36cd34bc39d3b2c185dbd5fe5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Player.PlayerCombatStats
+  _baseAttackPower: 5
+  _baseAttacksPerSecond: 1
+  _baseCritChance: 0
+  _critDamageMultiplier: 2
 --- !u!1 &1217461481
 GameObject:
   m_ObjectHideFlags: 0

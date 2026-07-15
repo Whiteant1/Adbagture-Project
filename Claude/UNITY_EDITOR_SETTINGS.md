@@ -27,3 +27,17 @@
 - [ ] 빈 슬롯으로 드래그했을 때도(아이템이 없어도) 정상적으로 드롭되는지 확인
 - [ ] 아이템이 없는 슬롯에서 드래그를 시작해도 아무 일도 안 일어나는지(다른 슬롯의 아이템이 지워지지 않는지) 확인
 - [ ] 드래그 중간에 인벤토리 바깥이나 화면 밖으로 놓쳐도(드롭 실패) 원래 아이템이 그대로 남아있는지 확인
+
+## 소비 아이템 5종 (체력 회복 / 다음 방 한정 버프)
+`ItemData` 하위에 효과별 재사용 가능한 클래스 4개(`HealItemData`, `AttackPowerBuffItemData`, `AttackSpeedBuffItemData`, `CritChanceBuffItemData`)를 추가하고, `Assets/ScriptableObjects/Items/`에 아이템 5개 에셋(`RedWaterBottle`, `Dumbbell`, `Book`, `Laptop`, `Scissors`)을 코드로 직접 생성했습니다. 아이콘 스프라이트는 준비되어 있지 않아 비워뒀고(`_itemIcon: {fileID: 0}`), Player에는 `PlayerCombatStats`(공격력/공속/치명타 관리) 컴포넌트를 새로 부착했습니다.
+
+- [ ] Unity 에디터에서 씬을 열어 `PlayerCombatStats`/`HealItemData`/`AttackPowerBuffItemData`/`AttackSpeedBuffItemData`/`CritChanceBuffItemData` 스크립트가 오류 없이 컴파일되는지 확인
+- [ ] `Assets/ScriptableObjects/Items/RedWaterBottle.asset`에 빨간 물통 아이콘 스프라이트 연결, `_healAmount` 값 확인(기본 5)
+- [ ] `Dumbbell.asset`에 아령 아이콘 연결, `_attackPowerBonus` 값 확인(기본 3)
+- [ ] `Book.asset`에 책 아이콘 연결, `_attackSpeedBonus` 값 확인(기본 0.5)
+- [ ] `Laptop.asset`에 노트북 아이콘 연결, `_attackSpeedBonus` 값 확인(기본 2, "대폭 증가" 컨셉이라 Book보다 4배 크게 설정함 — 밸런스 조정 필요시 인스펙터에서 직접 수정)
+- [ ] `Scissors.asset`에 가위 아이콘 연결, `_critChanceBonus` 값 확인(기본 0.3 = 30%p)
+- [ ] Player 오브젝트의 `PlayerCombatStats` 컴포넌트가 기존 `PlayerAttack`의 `_damage`(5)/`_attacksPerSecond`(1) 값을 그대로 이어받았는지 확인(밸런스 변경 없음)
+- [ ] 5개 아이템을 실제로 필드에 배치하고 싶다면 `ItemPickup` 프리팹을 만들어 `_item` 필드에 각 에셋을 연결(기존 `Sword`/드롭 아이템 프리팹 참고)
+- [ ] Play 모드 → 아이템을 FrontPocket에 넣고 숫자키(1~5)로 사용했을 때 콘솔에 회복/버프 로그가 정상 출력되는지 확인
+- [ ] 공격력/공속/치명타 버프 아이템 사용 후 방을 하나 클리어하면(`RoomManager.OnRoomCleared`) 버프가 초기화되는지 확인

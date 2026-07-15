@@ -31,5 +31,11 @@ namespace Adbagture.Player
             _currentHealth = Mathf.Max(0f, _currentHealth - amount);
             Debug.Log($"Player가 {amount} 피해를 받음 (남은 체력: {_currentHealth}/{_maxHealth})");
         }
+
+        public void Heal(float amount)
+        {
+            _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
+            Debug.Log($"Player가 {amount} 체력을 회복함 (현재 체력: {_currentHealth}/{_maxHealth})");
+        }
     }
 }

@@ -3,19 +3,21 @@ using UnityEngine.InputSystem;
 
 namespace Adbagture.Player
 {
+    [RequireComponent(typeof(PlayerCombatStats))]
     public class PlayerAttack : MonoBehaviour
     {
         [SerializeField] private InputActionReference _attackAction;
         [SerializeField] private SwordProjectile _swordProjectilePrefab;
         [SerializeField] private Transform _firePoint;
-        [SerializeField] private float _damage = 5f;
         [SerializeField] private Camera _camera;
-        [SerializeField] private float _attacksPerSecond = 1f;
 
+        private PlayerCombatStats _combatStats;
         private float _nextAttackTime;
 
         private void Awake()
         {
+            _combatStats = GetComponent<PlayerCombatStats>();
+
             if (_camera == null)
             {
                 _camera = Camera.main;
@@ -41,13 +43,13 @@ namespace Adbagture.Player
                 return;
             }
 
-            _nextAttackTime = Time.time + 1f / _attacksPerSecond;
+            _nextAttackTime = Time.time + 1f / _combatStats.AttacksPerSecond;
 
             Vector2 direction = GetAttackDirection();
             Vector3 spawnPosition = _firePoint != null ? _firePoint.position : transform.position;
 
             SwordProjectile projectile = Instantiate(_swordProjectilePrefab, spawnPosition, Quaternion.identity);
-            projectile.Init(direction, _damage);
+            projectile.Init(direction, _combatStats.RollDamage());
         }
 
         // 마우스 스크린 좌표를 플레이어가 위치한 z평면 기준 월드 좌표로 변환해 공격 방향을 계산

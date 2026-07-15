@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   _itemIcon: {fileID: -3753825769889500098, guid: f5f49a802ae7f6c4cbb1fde412112bfd, type: 3}
-  _isStackable: 0
+  _isStackable: 1
