@@ -23,6 +23,7 @@ namespace Adbagture.UI
             for (int i = 0; i < slotCount; i++)
             {
                 _slots[i] = Instantiate(_slotPrefab, _slotParent);
+                _slots[i].Init(CompartmentManager.Instance, i);
             }
         }
 
@@ -47,9 +48,11 @@ namespace Adbagture.UI
 
             for (int i = 0; i < _slots.Length; i++)
             {
-                if (i < stacks.Count)
+                ItemStack stack = stacks[i];
+
+                if (stack != null)
                 {
-                    _slots[i].SetItem(stacks[i].Item.ItemIcon, stacks[i].Count);
+                    _slots[i].SetItem(stack.Item.ItemIcon, stack.Count);
                 }
                 else
                 {
