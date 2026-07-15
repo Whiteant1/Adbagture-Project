@@ -9,7 +9,7 @@ namespace Adbagture.Item
     public class ItemPickup : MonoBehaviour
     {
         [SerializeField] private ItemData _itemData;
-        [SerializeField] private float _suckInDuration = 0.25f;
+        [SerializeField] private float _suckInDuration = 0.5f;
 
         private Collider2D _collider;
         private bool _isPickedUp;

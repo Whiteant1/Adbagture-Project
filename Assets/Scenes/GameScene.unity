@@ -1266,7 +1266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8c0e7fe2f237ba4fb2f4acf827e2481, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Player.PlayerBagBounce
-  _bounceDuration: 0.3
+  _bounceDuration: 0.6
   _bounceScale: 1.2
   _bounceCurve:
     serializedVersion: 2

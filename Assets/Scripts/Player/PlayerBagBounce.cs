@@ -6,7 +6,7 @@ namespace Adbagture.Player
 {
     public class PlayerBagBounce : MonoBehaviour
     {
-        [SerializeField] private float _bounceDuration = 0.3f;
+        [SerializeField] private float _bounceDuration = 0.6f;
         [SerializeField] private float _bounceScale = 1.2f;
         [SerializeField] private AnimationCurve _bounceCurve = new AnimationCurve(
             new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
