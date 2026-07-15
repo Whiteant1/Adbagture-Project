@@ -115,3 +115,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 21eb23c | RoomController에 _stairs 필드 추가(ClearRoom 시 활성화), Staircase 컴포넌트가 플레이어 진입 시 DungeonGenerator.GenerateNextDungeon() 호출하도록 추가, Generate()가 ClearExistingDungeon()으로 이전 던전의 방/문/몬스터/아이템을 정리한 뒤 재생성하도록 변경 |
 | 6d03638 | Prefab_Staircase 생성 및 Prefab_Room_Boss에 배치/RoomController._stairs 연결(에디터 수동 설정 반영), 누락됐던 Staircase.cs.meta 커밋, UNITY_EDITOR_SETTINGS.md 완료 체크리스트 정리 중 남은 문장 조각 제거 |
 | f688090 | EnemyChaser 추가: Enemy를 상속하는 Idle→Chase→Attack FSM 기반 이동/추적 적 구현 |
+| a2a2576 | EnemyChaser를 EnemyWaterBottle로 이름 변경(스크립트+프리팹), 공격 판정을 사거리 타이머에서 물리 접촉(OnCollisionEnter2D/Stay2D) 기반으로 변경 |
