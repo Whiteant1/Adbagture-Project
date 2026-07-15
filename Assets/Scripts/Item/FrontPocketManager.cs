@@ -14,14 +14,20 @@ namespace Adbagture.Item
         // 고정 크기 배열 + null(빈 슬롯)로 관리 — CompartmentManager 참고
         private ItemStack[] _stacks;
 
-        public IReadOnlyList<ItemStack> Stacks => _stacks;
+        public IReadOnlyList<ItemStack> Stacks => GetStacks();
 
         public event Action OnFrontPocketChanged;
 
-        protected override void Awake()
+        // Awake 실행 순서가 보장되지 않아(Singleton.Instance와 동일한 문제) 다른 오브젝트가 Awake보다
+        // 먼저 Instance를 통해 이 컴포넌트를 참조할 수 있음 — Awake에서 초기화하지 않고 처음 필요할 때 생성
+        private ItemStack[] GetStacks()
         {
-            base.Awake();
-            _stacks = new ItemStack[_capacity];
+            if (_stacks == null)
+            {
+                _stacks = new ItemStack[_capacity];
+            }
+
+            return _stacks;
         }
 
         // 스택 가능한 아이템을 앞주머니에 우선 채워 넣을지 판단할 때 씀(ItemPickup 참고)
@@ -32,7 +38,7 @@ namespace Adbagture.Item
                 return false;
             }
 
-            foreach (ItemStack stack in _stacks)
+            foreach (ItemStack stack in GetStacks())
             {
                 if (stack != null && stack.Item == item && stack.Count < _maxStackCount)
                 {
@@ -45,24 +51,26 @@ namespace Adbagture.Item
 
         public bool AddItem(ItemData item)
         {
+            ItemStack[] stacks = GetStacks();
+
             if (item.IsStackable)
             {
-                for (int i = 0; i < _stacks.Length; i++)
+                for (int i = 0; i < stacks.Length; i++)
                 {
-                    if (_stacks[i] != null && _stacks[i].Item == item && _stacks[i].Count < _maxStackCount)
+                    if (stacks[i] != null && stacks[i].Item == item && stacks[i].Count < _maxStackCount)
                     {
-                        _stacks[i].Count++;
+                        stacks[i].Count++;
                         OnFrontPocketChanged?.Invoke();
                         return true;
                     }
                 }
             }
 
-            for (int i = 0; i < _stacks.Length; i++)
+            for (int i = 0; i < stacks.Length; i++)
             {
-                if (_stacks[i] == null)
+                if (stacks[i] == null)
                 {
-                    _stacks[i] = new ItemStack(item, 1);
+                    stacks[i] = new ItemStack(item, 1);
                     OnFrontPocketChanged?.Invoke();
                     return true;
                 }
@@ -73,19 +81,21 @@ namespace Adbagture.Item
 
         public void SetSlot(int index, ItemStack stack)
         {
-            _stacks[index] = stack;
+            GetStacks()[index] = stack;
             OnFrontPocketChanged?.Invoke();
         }
 
         // 숫자키(1~5)에 매핑된 슬롯을 사용. 소비/장착 등 구체적인 동작은 ItemData.Use(player)가 담당(현재는 훅만 있고 미구현)
         public void UseSlot(int index, PlayerController player)
         {
-            if (index < 0 || index >= _stacks.Length || _stacks[index] == null)
+            ItemStack[] stacks = GetStacks();
+
+            if (index < 0 || index >= stacks.Length || stacks[index] == null)
             {
                 return;
             }
 
-            _stacks[index].Item.Use(player);
+            stacks[index].Item.Use(player);
         }
     }
 }
