@@ -29,6 +29,12 @@
 
 
 ## Player - 가방 열림 애니메이션 (Animator)
-`PlayerBagBounce`가 코드(`Coroutine`)로 직접 `transform.localScale`을 애니메이션하던 방식에서, 실제 `Animator` 상태/클립 + Animation Event 기반으로 교체 완료. `PickupBag` 파라미터는 처음 Trigger로 추가했지만, Start(`rucksack_swallowing_Start`)/Sustain(`rucksack_swallowing`) 두 상태로 나뉘면서 Bool로 교체(에디터에서 Any State→Start→Sustain→Idle 전환 그래프까지 직접 구성 완료). `PlayerBagBounce.cs`는 `InventoryManager.OnInventoryChanged` 발행 시 `SetBool("PickupBag", true)` + `_pickupHoldDuration`(기본 0.5초) 뒤 자동으로 `false`로 되돌리는 역할만 함 — 값이 애니메이션 길이와 안 맞으면(너무 빨리 꺼지거나 루프가 오래 남는 느낌) `PlayerBagBounce` 인스펙터에서 `_pickupHoldDuration`을 조정.
+`PlayerBagBounce`가 코드(`Coroutine`)로 직접 `transform.localScale`을 애니메이션하던 방식에서, 실제 `Animator` 상태/클립 + Animation Event 기반으로 교체 완료. `PickupBag`은 Trigger 파라미터(한때 Bool로 바꿨다가 `Any State` 재발동 문제로 다시 Trigger로 복귀), `rucksack_swallowing` 상태 하나(Start/Sustain 두 상태였던 걸 클립 하나로 병합)로 구성: `Any State → rucksack_swallowing`(PickupBag 트리거) → `rucksack_swallowing → Idle`(조건 없이 `HasExitTime`만으로 자동 복귀).
+
+`PlayerBagBounce.cs`는 `InventoryManager.OnInventoryChanged` 발행 시 `SetTrigger("PickupBag")`만 호출하고, 이펙트 생성/제거는 클립에 등록하는 Animation Event 두 개로 제어합니다:
+- [ ] 클립 중간(가방이 열리는 지점)에 Animation Event 추가 → Function: `SpawnBagOpenEffect`
+- [ ] 클립이 끝나는 지점에 Animation Event 추가 → Function: `DespawnBagOpenEffect`
+- [ ] `PlayerBagBounce` 인스펙터의 `_bagOpenEffectPrefab`에 `Prefab_ItemPickupEffect` 연결 확인
+- [ ] Play 모드 → 아이템을 주울 때 이펙트가 생성되어 플레이어를 따라다니다가, 클립이 끝나는 시점에 정확히 사라지는지 확인(너무 일찍/늦게 사라지면 `DespawnBagOpenEffect` 이벤트 위치를 클립 타임라인에서 조정)
 
 - [ ] Play 모드에서 아이템을 연속으로 여러 개 주웠을 때 `_pickupHoldDuration` 타이머가 매번 갱신되어 애니메이션이 끊기지 않고 자연스럽게 이어지는지 확인
