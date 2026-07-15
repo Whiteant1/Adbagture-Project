@@ -123,3 +123,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | f688090 | EnemyChaser 추가: Enemy를 상속하는 Idle→Chase→Attack FSM 기반 이동/추적 적 구현 |
 | a2a2576 | EnemyChaser를 EnemyWaterBottle로 이름 변경(스크립트+프리팹), 공격 판정을 사거리 타이머에서 물리 접촉(OnCollisionEnter2D/Stay2D) 기반으로 변경 |
 | 2c00141 | Enemy 하위에 MeleeEnemy/RangedEnemy 추상 클래스 분리 추가(Enemy.TryGetPlayer 공용화), EnemyWaterBottle을 MeleeEnemy 상속 빈 구현체로 축소, RangedEnemy용 EnemyProjectile 투사체 추가 |
+| 8e48dd8 | 첫 원거리 몬스터 EnemyRangedDummy(RangedEnemy 상속 빈 구현체) 추가, Prefab_Enemy_RangedDummy/Prefab_Enemy_Projectile 프리팹 제작 및 상호 연결 |
