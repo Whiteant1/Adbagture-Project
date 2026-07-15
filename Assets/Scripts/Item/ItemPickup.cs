@@ -12,6 +12,7 @@ namespace Adbagture.Item
         [SerializeField] private float _suckInDuration = 0.25f;
 
         private Collider2D _collider;
+        private bool _isPickedUp;
 
         private void Awake()
         {
@@ -36,7 +37,16 @@ namespace Adbagture.Item
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.TryGetComponent(out PlayerController player))
+            if (other.TryGetComponent(out PlayerController player))
+            {
+                TryPickup(player);
+            }
+        }
+
+        // ItemPickupRadius(더 넓은 획득 반경을 담당하는 자식 오브젝트)에서도 동일한 획득 로직을 타도록 공개
+        public void TryPickup(PlayerController player)
+        {
+            if (_isPickedUp)
             {
                 return;
             }
@@ -47,6 +57,7 @@ namespace Adbagture.Item
             }
 
             // 인벤토리 반영은 즉시 처리하고, 이 픽업은 재중복 트리거만 막은 채 연출이 끝나면 사라짐
+            _isPickedUp = true;
             _collider.enabled = false;
             StartCoroutine(SuckIntoBag(player.transform));
         }
