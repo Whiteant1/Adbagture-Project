@@ -145,3 +145,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 2dbec90 | SpawnBagOpenEffect가 이펙트를 플레이어 자식으로 생성(따라다니도록)하고 재생 시간 후 자동 Destroy하도록 수정(기존엔 부모 없이 생성만 하고 파괴하지 않아 안 따라다니고 안 사라지던 버그) |
 | dad4ddf | 이펙트 제거를 시간 계산 기반 자동 Destroy에서 DespawnBagOpenEffect Animation Event 기반으로 변경, SpawnBagOpenEffect에 중복 생성 방지 로직 추가 |
 | 5ba16d0 | Prefab_ItemPickupEffect lengthInSec 값 조정(5 -> 2, 에디터 반영) |
+| 3d110e8 | rucksack_swallowing 복귀 전환의 Exit Time을 클립 전체 길이 기준(1)으로 수정 — 홀드 프레임 6개 추가 후 예전 비율값(0.6666666)이 그 한가운데서 잘려나가던 버그 |
