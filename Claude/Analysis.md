@@ -127,3 +127,5 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 8e48dd8 | 첫 원거리 몬스터 EnemyRangedDummy(RangedEnemy 상속 빈 구현체) 추가, Prefab_Enemy_RangedDummy/Prefab_Enemy_Projectile 프리팹 제작 및 상호 연결 |
 | c4098a5 | EnemyRangedDummy를 EnemyProteinScoop(프로틴 스쿱)로 이름 변경(스크립트+프리팹, GUID 유지) |
 | aa7e195 | Prefab_Room_Boss에 Prefab_Enemy_Dummy를 임시 참조하는 EnemySpawnPoint (1) 추가(에디터 반영) |
+| 7228779 | PlayerBagBounce 추가(아이템 획득 시 펀치 스케일 연출), EnemyProjectile이 벽(TilemapCollider2D)에 맞으면 파괴되도록 수정 |
+| 1fb3544 | Prefab_Enemy_ProteinScoop _attackRange 값 조정(5 -> 10, 에디터 반영) |
