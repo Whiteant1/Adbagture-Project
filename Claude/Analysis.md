@@ -149,3 +149,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 09a3a84 | PlayerBagBounce에 _bagOpenEffectOffset(기본 (0, 0.5, 0)) 추가, 픽업 이펙트가 플레이어보다 살짝 위쪽에서 생성되도록 함 |
 | 8ce7511 | DespawnBagOpenEffect가 즉시 Destroy하지 않고 StopEmitting으로 새 파티클만 멈춘 뒤 기존 파티클이 수명을 다 채우고 사라지면 파괴되도록 변경 |
 | 3e5d512 | UNITY_EDITOR_SETTINGS.md에서 완료된 가방 열림 애니메이션/이펙트 체크리스트 정리(끊긴 문장 정리) |
+| 6fce165 | UNITY_EDITOR_SETTINGS.md에서 완료된 몬스터 AI FSM 설명 섹션 제거(Analysis.md와 중복), 공통 UI 규격 치트시트만 남김 |
