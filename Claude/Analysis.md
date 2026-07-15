@@ -157,3 +157,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | b4734aa | FrontPocketGridUI 추가 및 UI_Inventory 패널 상단에 배치(패널 700->880, 기존 peek 자리를 앞주머니로 교체, Compartment 그리드는 하단으로 이동), Inventory->Compartment 리네임 시 .meta 누락으로 GameScene/Prefab_ItemSlot이 존재하지 않는 옛 GUID를 참조하던 버그 수정 |
 | d3583a0 | 인벤토리 슬롯 드래그 앤 드롭 추가 - CompartmentManager/FrontPocketManager 저장을 List에서 고정 슬롯 배열(ItemStack[])로 변경, IItemContainer 인터페이스 추가, ItemSlotUI에 드래그 핸들러 구현(Compartment/FrontPocket 간 이동 포함) |
 | 852d2de | CompartmentManager/FrontPocketManager의 ItemStack[] 초기화를 Awake에서 지연 초기화(GetStacks())로 변경 - Awake 실행 순서 문제로 CompartmentGridUI.Refresh()에서 나던 NullReferenceException 수정 |
+| 792c0df | ItemData.Use 기본 구현에 Debug.Log 추가 - 앞주머니 단축키 입력 파이프라인이 제대로 연결됐는지 확인용 |
