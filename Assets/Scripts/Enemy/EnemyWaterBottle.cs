@@ -4,22 +4,19 @@ using Adbagture.Player;
 namespace Adbagture.Enemy
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class EnemyChaser : Enemy
+    public class EnemyWaterBottle : Enemy
     {
         private enum State
         {
             Idle,
-            Chase,
-            Attack
+            Chase
         }
 
         [SerializeField] private float _detectionRange = 6f;
-        [SerializeField] private float _attackRange = 1.2f;
         [SerializeField] private float _attackInterval = 1f;
 
         private Rigidbody2D _rigidbody;
         private PlayerController _player;
-        private PlayerHealth _playerHealth;
         private State _state = State.Idle;
         private float _nextAttackTime;
 
@@ -48,13 +45,6 @@ namespace Adbagture.Enemy
                     break;
 
                 case State.Chase:
-                    // 공격 사거리 안이면 즉시 Attack으로, 탐지 범위 밖으로 벗어나면 Idle로 복귀 (같은 값이라 왕복 떨림 없음)
-                    if (distance <= _attackRange)
-                    {
-                        _state = State.Attack;
-                        break;
-                    }
-
                     if (distance > _detectionRange)
                     {
                         _state = State.Idle;
@@ -62,16 +52,6 @@ namespace Adbagture.Enemy
                     }
 
                     MoveTowards(playerTransform.position);
-                    break;
-
-                case State.Attack:
-                    if (distance > _attackRange)
-                    {
-                        _state = State.Chase;
-                        break;
-                    }
-
-                    TryAttack();
                     break;
             }
         }
@@ -82,16 +62,32 @@ namespace Adbagture.Enemy
             _rigidbody.MovePosition(_rigidbody.position + direction * (_moveSpeed * Time.fixedDeltaTime));
         }
 
-        private void TryAttack()
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            TryDealContactDamage(collision.collider);
+        }
+
+        private void OnCollisionStay2D(Collision2D collision)
+        {
+            TryDealContactDamage(collision.collider);
+        }
+
+        private void TryDealContactDamage(Collider2D other)
         {
             if (Time.time < _nextAttackTime)
             {
                 return;
             }
 
+            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+            if (playerHealth == null)
+            {
+                return;
+            }
+
             _nextAttackTime = Time.time + _attackInterval;
-            _playerHealth.TakeDamage(_attackPower);
-            Debug.Log($"{name}이(가) Player를 공격함 ({_attackPower} 피해)");
+            playerHealth.TakeDamage(_attackPower);
+            Debug.Log($"{name}이(가) Player와 접촉해 공격함 ({_attackPower} 피해)");
         }
 
         private bool TryGetPlayer(out Transform playerTransform)
@@ -106,11 +102,6 @@ namespace Adbagture.Enemy
             {
                 playerTransform = null;
                 return false;
-            }
-
-            if (_playerHealth == null)
-            {
-                _playerHealth = _player.GetComponent<PlayerHealth>();
             }
 
             playerTransform = _player.transform;
