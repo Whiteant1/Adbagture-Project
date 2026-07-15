@@ -130,3 +130,6 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | aa7e195 | Prefab_Room_Boss에 Prefab_Enemy_Dummy를 임시 참조하는 EnemySpawnPoint (1) 추가(에디터 반영) |
 | 7228779 | PlayerBagBounce 추가(아이템 획득 시 펀치 스케일 연출), EnemyProjectile이 벽(TilemapCollider2D)에 맞으면 파괴되도록 수정 |
 | 1fb3544 | Prefab_Enemy_ProteinScoop _attackRange 값 조정(5 -> 10, 에디터 반영) |
+| b18d430 | ItemPickup이 획득 즉시 사라지지 않고 SuckIntoBag 코루틴으로 플레이어 쪽으로 빨려들어가며 사라지는 흡입 연출 추가 |
+| 8d604a4 | ItemPickup 획득 로직을 TryPickup으로 분리, ItemPickupRadius(자식 오브젝트, CircleCollider2D 반경 2)로 근처에서도 자동 흡입되도록 획득 반경 추가 |
+| 6c80952 | Prefab_Enemy_WaterBottle/ProteinScoop 드롭 아이템 연결, GameScene Player에 PlayerBagBounce 부착(에디터 반영) |
