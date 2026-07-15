@@ -154,3 +154,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 3e5d512 | UNITY_EDITOR_SETTINGS.md에서 완료된 가방 열림 애니메이션/이펙트 체크리스트 정리(끊긴 문장 정리) |
 | 6fce165 | UNITY_EDITOR_SETTINGS.md에서 완료된 몬스터 AI FSM 설명 섹션 제거(Analysis.md와 중복), 공통 UI 규격 치트시트만 남김 |
 | d7d7335 | 가방 시스템을 CompartmentManager(메인)/FrontPocketManager(앞주머니, 신규) 분리, InventoryStack->ItemStack/InventorySlotUI->ItemSlotUI 공용화, ItemPickup.AddToStorage 라우팅 로직, ItemData.Use 훅, PlayerHotbar(숫자키 1~5) 추가 |
+| b4734aa | FrontPocketGridUI 추가 및 UI_Inventory 패널 상단에 배치(패널 700->880, 기존 peek 자리를 앞주머니로 교체, Compartment 그리드는 하단으로 이동), Inventory->Compartment 리네임 시 .meta 누락으로 GameScene/Prefab_ItemSlot이 존재하지 않는 옛 GUID를 참조하던 버그 수정 |
