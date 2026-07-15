@@ -17,27 +17,20 @@
 | Prefab_Enemy_WaterBottle | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `EnemyDummy`와 달리 물리 이동을 위해 `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). `MeleeEnemy` 상속 |
 | Prefab_Enemy_ProteinScoop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 첫 원거리 몬스터 자리표시자. `RangedEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_Enemy_Projectile | World Space | 0.5×0.5 unit (자리표시자, 아트 확정 시 조정) | `RangedEnemy`가 발사하는 투사체. `Collider2D`는 Is Trigger 체크, `Rigidbody2D`는 `EnemyProjectile.Awake()`가 런타임에 Kinematic으로 강제 전환 |
+| Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
+| Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 
-## 인벤토리 슬롯 드래그 앤 드롭
-`ItemSlotUI`에 `IBeginDragHandler`/`IDragHandler`/`IEndDragHandler`/`IDropHandler`를 구현해 슬롯 간 아이템 이동(스왑)을 코드로 추가했습니다. 별도 프리팹 수정 없이(슬롯 루트에 이미 있던 배경 `Image`를 드롭 히트테스트에 재사용) 스크립트만으로 동작하지만, 저장 구조가 `List`에서 고정 배열로 바뀌었으니 확인이 필요합니다:
-
-- [ ] Unity 에디터에서 씬을 열어 `CompartmentManager`/`FrontPocketManager`/`ItemSlotUI`/`CompartmentGridUI`/`FrontPocketGridUI` 스크립트가 오류 없이 다시 컴파일되는지 확인
-- [ ] Play 모드 → Compartment 슬롯끼리 아이템을 드래그해서 자리를 바꿀 수 있는지 확인
-- [ ] Compartment ↔ FrontPocket 사이로 아이템을 드래그했을 때도 정상적으로 이동/스왑되는지 확인(둘 다 열려 있어야 함, `E`로 인벤토리를 연 상태에서 테스트)
-- [ ] 빈 슬롯으로 드래그했을 때도(아이템이 없어도) 정상적으로 드롭되는지 확인
-- [ ] 아이템이 없는 슬롯에서 드래그를 시작해도 아무 일도 안 일어나는지(다른 슬롯의 아이템이 지워지지 않는지) 확인
-- [ ] 드래그 중간에 인벤토리 바깥이나 화면 밖으로 놓쳐도(드롭 실패) 원래 아이템이 그대로 남아있는지 확인
 
 ## 소비 아이템 5종 (체력 회복 / 다음 방 한정 버프)
 `ItemData` 하위에 효과별 재사용 가능한 클래스 4개(`HealItemData`, `AttackPowerBuffItemData`, `AttackSpeedBuffItemData`, `CritChanceBuffItemData`)를 추가하고, `Assets/ScriptableObjects/Items/`에 아이템 5개 에셋(`RedWaterBottle`, `Dumbbell`, `Book`, `Laptop`, `Scissors`)을 코드로 직접 생성했습니다. 아이콘 스프라이트는 준비되어 있지 않아 비워뒀고(`_itemIcon: {fileID: 0}`), Player에는 `PlayerCombatStats`(공격력/공속/치명타 관리) 컴포넌트를 새로 부착했습니다.
 
-- [ ] Unity 에디터에서 씬을 열어 `PlayerCombatStats`/`HealItemData`/`AttackPowerBuffItemData`/`AttackSpeedBuffItemData`/`CritChanceBuffItemData` 스크립트가 오류 없이 컴파일되는지 확인
-- [ ] `Assets/ScriptableObjects/Items/RedWaterBottle.asset`에 빨간 물통 아이콘 스프라이트 연결, `_healAmount` 값 확인(기본 5)
-- [ ] `Dumbbell.asset`에 아령 아이콘 연결, `_attackPowerBonus` 값 확인(기본 3)
-- [ ] `Book.asset`에 책 아이콘 연결, `_attackSpeedBonus` 값 확인(기본 0.5)
-- [ ] `Laptop.asset`에 노트북 아이콘 연결, `_attackSpeedBonus` 값 확인(기본 2, "대폭 증가" 컨셉이라 Book보다 4배 크게 설정함 — 밸런스 조정 필요시 인스펙터에서 직접 수정)
-- [ ] `Scissors.asset`에 가위 아이콘 연결, `_critChanceBonus` 값 확인(기본 0.3 = 30%p)
-- [ ] Player 오브젝트의 `PlayerCombatStats` 컴포넌트가 기존 `PlayerAttack`의 `_damage`(5)/`_attacksPerSecond`(1) 값을 그대로 이어받았는지 확인(밸런스 변경 없음)
-- [ ] 5개 아이템을 실제로 필드에 배치하고 싶다면 `ItemPickup` 프리팹을 만들어 `_item` 필드에 각 에셋을 연결(기존 `Sword`/드롭 아이템 프리팹 참고)
-- [ ] Play 모드 → 아이템을 FrontPocket에 넣고 숫자키(1~5)로 사용했을 때 콘솔에 회복/버프 로그가 정상 출력되는지 확인
-- [ ] 공격력/공속/치명타 버프 아이템 사용 후 방을 하나 클리어하면(`RoomManager.OnRoomCleared`) 버프가 초기화되는지 확인
+## 몬스터 4종 (아령/책/가위 근접, 노트북 원거리)
+`EnemyWaterBottle`/`EnemyProteinScoop` 패턴을 그대로 따라 `EnemyDumbbell`/`EnemyBook`/`EnemyScissors`(`MeleeEnemy` 상속)와 `EnemyLaptop`(`RangedEnemy` 상속) 빈 구현체를 추가하고, `Prefab_Enemy_Dumbbell`/`Prefab_Enemy_Book`/`Prefab_Enemy_Scissors`/`Prefab_Enemy_Laptop` 프리팹을 코드로 직접 생성했습니다. 각 프리팹의 `_dropItemData`는 같은 이름의 소비 아이템 에셋(`Dumbbell`/`Book`/`Scissors`/`Laptop.asset`)으로 이미 연결해뒀습니다 — 처치 시 해당 아이템을 드롭합니다. 스프라이트는 `Prefab_Enemy_Dummy`와 동일한 자리표시자(원형)에 색만 다르게 입혀뒀습니다.
+
+- [ ] Unity 에디터에서 씬을 열어 `EnemyDumbbell`/`EnemyBook`/`EnemyScissors`/`EnemyLaptop` 스크립트와 4개 프리팹이 오류 없이 임포트되는지 확인
+- [ ] 4개 프리팹에 실제 아이콘/스프라이트(아령, 책, 가위, 노트북 아트) 연결 — 현재는 `Prefab_Enemy_Dummy`와 같은 원형 자리표시자에 색만 다름
+- [ ] `Prefab_Enemy_Laptop`의 `_projectilePrefab`이 기존 `Prefab_Enemy_Projectile`을 그대로 참조 중 — 노트북 전용 투사체 아트/이펙트가 필요하면 별도 프리팹으로 교체
+- [ ] 던전 방(`EnemySpawnPoint`)에 4개 프리팹을 배치해 실제로 스폰/전투/드롭이 정상 동작하는지 확인(현재는 스크립트+프리팹만 생성됐고 어떤 방에도 아직 배치되지 않음)
+- [ ] Play 모드 → 근접 3종(아령/책/가위)이 `MeleeEnemy` FSM대로 감지 범위 진입 시 추적/접촉 데미지를 주는지, 원거리(노트북)가 `RangedEnemy` FSM대로 사거리 유지하며 투사체를 발사하는지 확인
+- [ ] 처치 시 콘솔에 드롭 로그가 뜨고 매칭되는 아이템이 실제로 드롭되는지 확인(아령→아령 아이템, 책→책 아이템, 가위→가위 아이템, 노트북→노트북 아이템)
+

@@ -159,3 +159,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 852d2de | CompartmentManager/FrontPocketManager의 ItemStack[] 초기화를 Awake에서 지연 초기화(GetStacks())로 변경 - Awake 실행 순서 문제로 CompartmentGridUI.Refresh()에서 나던 NullReferenceException 수정 |
 | 792c0df | ItemData.Use 기본 구현에 Debug.Log 추가 - 앞주머니 단축키 입력 파이프라인이 제대로 연결됐는지 확인용 |
 | 15dacd7 | 소비 아이템 5종(RedWaterBottle/Dumbbell/Book/Laptop/Scissors) 추가, PlayerCombatStats 컴포넌트로 공격력/공속/치명타 스탯 관리, RoomManager.OnRoomCleared 이벤트로 "다음 방 한정" 버프 자동 초기화, PlayerAttack이 자체 _damage/_attacksPerSecond 대신 PlayerCombatStats 참조하도록 변경(GameScene Player에 컴포넌트 추가, 에디터 반영) |
+| (pending) | 몬스터 4종 추가: EnemyDumbbell/EnemyBook/EnemyScissors(MeleeEnemy 상속)와 EnemyLaptop(RangedEnemy 상속) 빈 구현체 + 대응 프리팹 4개 제작, 각 프리팹 _dropItemData를 동명의 소비 아이템 에셋과 연결(처치 시 드롭) |
