@@ -48,21 +48,28 @@
 - [ ] 투사체가 벽(Tilemap)에 맞으면 뚫고 지나가지 않고 그 자리에서 사라지는지 확인(과거엔 벽을 그냥 통과해 `_lifetime`까지 계속 날아가는 버그가 있었음, `EnemyProjectile.OnTriggerEnter2D`에 `TilemapCollider2D` 체크 추가로 수정)
 - [x] 자리표시자 이름을 확정 이름 `EnemyProteinScoop`(프로틴 스쿱)/`Prefab_Enemy_ProteinScoop`로 리네임(스크립트 파일명 + 프리팹 파일명, GUID 유지로 참조는 안 깨짐)
 
-## Player - 아이템 획득 연출 (PlayerBagBounce + ItemPickup 흡입 + 획득 반경)
-"가방이 열리고 아이템이 빨려들어가는" 연출을 세 스크립트의 조합으로 구현했습니다(모두 같은 `InventoryManager.OnInventoryChanged` 타이밍에 얽혀 있어 함께 확인이 필요합니다):
+## Player - 아이템 획득 연출 (ItemPickup 흡입 + 획득 반경)
+"아이템이 빨려들어가는" 연출은 두 스크립트의 조합으로 구현했습니다:
 
-- `PlayerBagBounce`(`Assets/Scripts/Player/PlayerBagBounce.cs`): 아이템 획득 순간 Player의 `transform.localScale`을 짧게 부풀렸다가 되돌리는 펀치 스케일 — "가방이 반응(열림)"을 대신하는 연출.
 - `ItemPickup`(`Assets/Scripts/Item/ItemPickup.cs`, `Assets/Prefabs/Prefab_ItemPickup.prefab`): 획득 성공 시 즉시 `Destroy`되지 않고, `_isPickedUp` 플래그로 재중복 처리만 막은 채 `_suckInDuration`(기본 0.5초) 동안 플레이어 위치로 가속하며 축소된 뒤 사라짐 — "아이템이 가방 속으로 빨려들어감" 연출.
 - `ItemPickupRadius`(`Assets/Scripts/Item/ItemPickupRadius.cs`): `Prefab_ItemPickup`의 자식 `PickupRadius` 오브젝트(`CircleCollider2D`, 반경 2)에 부착. 플레이어가 아이템에 직접 닿지 않아도 이 반경 안에만 들어오면 `ItemPickup.TryPickup`을 호출해 흡입이 시작되는 자석형 획득.
 
-Player가 씬(`GameScene.unity`)에 직접 배치된 오브젝트라 프리팹이 아니므로, `PlayerBagBounce` 부착만 에디터에서 직접 해주세요(이미 반영된 것으로 보입니다):
-
-- [x] `GameScene.unity`의 `Player` 오브젝트(루트, `PlayerController`가 붙어있는 오브젝트)에 `PlayerBagBounce` 컴포넌트 추가
-- [ ] 인스펙터에서 `_bounceDuration`(기본 0.6초)/`_bounceScale`(기본 1.2배)/`_bounceCurve`(기본 0→1→0 삼각형 곡선) 값을 원하는 느낌으로 조정
+- [x] `GameScene.unity`의 `Player` 오브젝트에 `PlayerBagBounce` 컴포넌트 부착 (이미 반영됨, 아래 섹션에서 역할이 바뀜)
 - [ ] Unity 에디터를 열어 `Prefab_ItemPickup`(자식 `PickupRadius` 포함)과 `ItemPickupRadius.cs`가 오류 없이 임포트되는지 확인(둘 다 에디터 밖에서 파일로 직접 작성됨)
-- [ ] `ItemPickup.prefab` 인스펙터에서 `_suckInDuration`(기본 0.5초, `PlayerBagBounce`의 `_bounceDuration`과 비슷하거나 살짝 짧게 맞추면 "열림 → 흡입"이 자연스럽게 이어짐)을, `PickupRadius` 자식 오브젝트의 `CircleCollider2D`에서 `Radius`(기본 2 unit, 획득 반경)를 원하는 느낌으로 조정
+- [ ] `ItemPickup.prefab` 인스펙터에서 `_suckInDuration`(기본 0.5초)을, `PickupRadius` 자식 오브젝트의 `CircleCollider2D`에서 `Radius`(기본 2 unit, 획득 반경)를 원하는 느낌으로 조정
 - [ ] Play 모드 → 아이템에 직접 닿지 않아도 반경 안에 들어서기만 하면 흡입이 시작되는지, 반경 밖에서는 시작되지 않는지 확인
-- [ ] 아이템을 주우면 캐릭터가 짧게 통통 튀면서 동시에 픽업 스프라이트가 플레이어 쪽으로 빨려들어가듯 축소하며 사라지는지 확인
 - [ ] 픽업이 날아가는 도중 플레이어가 움직여도 궤적이 플레이어를 따라 휘어지는지 확인(매 프레임 목표 위치를 다시 읽어오는 홈밍 방식)
 - [ ] 인벤토리가 가득 차서 `AddItem`이 실패하는 경우, 흡입 연출 없이 픽업이 그대로 월드에 남아있고 반경에 다시 들어오면 재시도되는지 확인
-- [ ] 참고: 현재 플레이어에 가방만 따로 그리는 스프라이트/자식 오브젝트가 없어(`rucksack_*` 스프라이트가 몸 전체를 포함한 한 장짜리 프레임) `PlayerBagBounce`는 몸 전체가 통통 튀는 것으로 구현됨. 나중에 가방만 별도 레이어로 분리된 아트가 생기면 `PlayerBagBounce`를 그 자식 오브젝트에 옮겨 붙이면 가방만 애니메이션되도록 바뀜(코드 변경 없이 컴포넌트 재배치만으로 가능)
+
+## Player - 가방 열림 애니메이션 (Animator, 신규 제작 필요)
+기존엔 `PlayerBagBounce`가 코드(`Coroutine`)로 직접 `transform.localScale`을 애니메이션했지만, 요청에 따라 실제 `Animator` 상태/클립 + Animation Event로 교체했습니다. `PlayerBagBounce.cs`는 이제 `InventoryManager.OnInventoryChanged` 발행 시 `Animator.SetTrigger("PickupBag")`만 호출하는 얇은 트리거 역할이고, 실제 모션(스케일 키프레임 등)과 이펙트 생성 타이밍은 Animator 쪽에서 만들어야 합니다. `PlayerAnimation.controller`에 `PickupBag`(Trigger) 파라미터는 코드와 함께 미리 추가해뒀지만, 상태/클립/전환/이벤트/파티클 프리팹은 키프레임과 비주얼 튜닝이 필요해 코드로 대신 만들지 않았습니다 — 아래 순서대로 진행해주세요:
+
+- [x] `PlayerAnimation.controller`에 `PickupBag`(Trigger) 파라미터 추가됨 (Animator 창에서 확인만 하면 됨)
+- [ ] `Player` 오브젝트를 선택한 채 Animation 창(Window > Animation > Animation)에서 `PlayerAnimation.controller`에 새 클립 생성: 이름 `PickupBag`, 저장 위치 `Assets/Animations/PickupBag.anim`
+- [ ] Animation 창에서 레코드 모드로 `Transform > Scale` 키프레임 3개 추가: `0:00`(1, 1, 1) → `0:15`(1.2, 1.2, 1, 중간 지점) → `0:30`(1, 1, 1)(30프레임 기준 0.5초 길이, 샘플레이트에 따라 시간 조정) — 기존 코드 바운스와 동일한 "부풀었다 돌아오는" 느낌
+- [ ] 같은 클립의 중간(스케일이 최대인 지점, 약 0:15) 타임라인을 우클릭 → `Add Animation Event` → `Function`에 `SpawnBagOpenEffect` 입력(파라미터 없음) — 이 지점에서 `PlayerBagBounce.SpawnBagOpenEffect()`가 호출되어 이펙트가 생성됨
+- [ ] Animator 창(Window > Animation > Animator)에서 `PickupBag` 상태를 우클릭 → `Make Transition` → 빈 곳에 드롭해 나오는 목록에서 대신, `Any State`에서 `PickupBag`으로 전환 추가: `Any State` 우클릭 → `Make Transition` → `PickupBag` 상태로 연결 → 해당 Transition 선택 → `Has Exit Time` 체크 해제, `Conditions`에 `PickupBag`(Trigger) 추가
+- [ ] `PickupBag` 상태에서 `Idle` 상태로 돌아가는 Transition 추가: `PickupBag` 우클릭 → `Make Transition` → `Idle`로 연결 → `Has Exit Time` 체크(클립이 끝나면 자동 복귀), `Exit Time` 1, `Conditions` 없음(플레이어가 계속 이동 중이면 `Idle`에 도착한 프레임에 기존 `isMoved` 조건이 바로 `Move`로 다시 전환시킴)
+- [ ] 이펙트 프리팹 제작: `Assets/Prefabs/`에 새 GameObject를 만들고 `Particle System` 컴포넌트 추가(Duration 짧게, Start Lifetime 0.3~0.5초, Burst로 한 번에 소량 방출 등 원하는 느낌으로 튜닝) → `Prefab_ItemPickupEffect` 등의 이름으로 프리팹화
+- [ ] `Player` 오브젝트의 `PlayerBagBounce` 컴포넌트 인스펙터에서 `_bagOpenEffectPrefab`에 위에서 만든 파티클 프리팹 연결
+- [ ] Play 모드 → 아이템을 주울 때 캐릭터가 짧게 반응(스케일 키프레임)하면서 그 타이밍에 파티클 이펙트가 생성되는지 확인, 이동 중에 주웠을 때도 애니메이션이 끝나면 정상적으로 걷기 애니메이션으로 복귀하는지 확인

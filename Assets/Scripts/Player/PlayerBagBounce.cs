@@ -1,22 +1,20 @@
-using System.Collections;
 using UnityEngine;
 using Adbagture.Item;
 
 namespace Adbagture.Player
 {
+    [RequireComponent(typeof(Animator))]
     public class PlayerBagBounce : MonoBehaviour
     {
-        [SerializeField] private float _bounceDuration = 0.6f;
-        [SerializeField] private float _bounceScale = 1.2f;
-        [SerializeField] private AnimationCurve _bounceCurve = new AnimationCurve(
-            new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
+        private static readonly int PickupBagTrigger = Animator.StringToHash("PickupBag");
 
-        private Vector3 _baseScale;
-        private Coroutine _bounceCoroutine;
+        [SerializeField] private ParticleSystem _bagOpenEffectPrefab;
+
+        private Animator _animator;
 
         private void Awake()
         {
-            _baseScale = transform.localScale;
+            _animator = GetComponent<Animator>();
         }
 
         private void OnEnable()
@@ -32,30 +30,20 @@ namespace Adbagture.Player
             }
         }
 
+        // 아이템 획득마다 Animator의 PickupBag 트리거를 발동, 실제 가방 열림 연출은 PlayerAnimation.controller의
+        // PickupBag 상태(클립)가 담당
         private void HandleInventoryChanged()
         {
-            if (_bounceCoroutine != null)
-            {
-                StopCoroutine(_bounceCoroutine);
-            }
-
-            _bounceCoroutine = StartCoroutine(PlayBounce());
+            _animator.SetTrigger(PickupBagTrigger);
         }
 
-        private IEnumerator PlayBounce()
+        // PickupBag 애니메이션 클립에 등록하는 Animation Event가 이 이름으로 호출함(에디터 설정 필요)
+        public void SpawnBagOpenEffect()
         {
-            float elapsed = 0f;
-
-            while (elapsed < _bounceDuration)
+            if (_bagOpenEffectPrefab != null)
             {
-                elapsed += Time.deltaTime;
-                float bounceAmount = _bounceCurve.Evaluate(Mathf.Clamp01(elapsed / _bounceDuration));
-                transform.localScale = _baseScale * (1f + (_bounceScale - 1f) * bounceAmount);
-                yield return null;
+                Instantiate(_bagOpenEffectPrefab, transform.position, Quaternion.identity);
             }
-
-            transform.localScale = _baseScale;
-            _bounceCoroutine = null;
         }
     }
 }
