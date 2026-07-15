@@ -51,15 +51,26 @@ namespace Adbagture.Item
                 return;
             }
 
-            if (!InventoryManager.Instance.AddItem(_itemData))
+            if (!AddToStorage(_itemData))
             {
                 return;
             }
 
-            // 인벤토리 반영은 즉시 처리하고, 이 픽업은 재중복 트리거만 막은 채 연출이 끝나면 사라짐
+            // 반영은 즉시 처리하고, 이 픽업은 재중복 트리거만 막은 채 연출이 끝나면 사라짐
             _isPickedUp = true;
             _collider.enabled = false;
             StartCoroutine(SuckIntoBag(player.transform));
+        }
+
+        // 기본은 Compartment로 이동하지만, 스택 가능한 아이템이 앞주머니에 이미 있으면(자리 있는 스택) 앞주머니로 먼저 채움
+        private bool AddToStorage(ItemData item)
+        {
+            if (item.IsStackable && FrontPocketManager.Instance.HasAvailableStack(item))
+            {
+                return FrontPocketManager.Instance.AddItem(item);
+            }
+
+            return CompartmentManager.Instance.AddItem(item);
         }
 
         // 아이템이 플레이어(가방) 쪽으로 빨려들어가듯 가속하며 축소되는 연출(ease-in)

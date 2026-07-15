@@ -1,31 +1,31 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Adbagture.Common;
 
 namespace Adbagture.Item
 {
-    public class InventoryManager : Singleton<InventoryManager>
+    public class CompartmentManager : Singleton<CompartmentManager>
     {
         [SerializeField] private int _capacity = 32;
         [SerializeField] private int _maxStackCount = 99;
 
-        private readonly List<InventoryStack> _stacks = new List<InventoryStack>();
+        private readonly List<ItemStack> _stacks = new List<ItemStack>();
 
-        public IReadOnlyList<InventoryStack> Stacks => _stacks;
+        public IReadOnlyList<ItemStack> Stacks => _stacks;
 
-        public event Action OnInventoryChanged;
+        public event Action OnCompartmentChanged;
 
         public bool AddItem(ItemData item)
         {
             if (item.IsStackable)
             {
-                foreach (InventoryStack stack in _stacks)
+                foreach (ItemStack stack in _stacks)
                 {
                     if (stack.Item == item && stack.Count < _maxStackCount)
                     {
                         stack.Count++;
-                        OnInventoryChanged?.Invoke();
+                        OnCompartmentChanged?.Invoke();
                         return true;
                     }
                 }
@@ -36,8 +36,8 @@ namespace Adbagture.Item
                 return false;
             }
 
-            _stacks.Add(new InventoryStack(item, 1));
-            OnInventoryChanged?.Invoke();
+            _stacks.Add(new ItemStack(item, 1));
+            OnCompartmentChanged?.Invoke();
             return true;
         }
     }

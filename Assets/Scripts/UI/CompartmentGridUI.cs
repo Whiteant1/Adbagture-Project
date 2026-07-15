@@ -1,24 +1,24 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using Adbagture.Item;
 
 namespace Adbagture.UI
 {
-    public class InventoryGridUI : MonoBehaviour
+    public class CompartmentGridUI : MonoBehaviour
     {
-        [SerializeField] private InventorySlotUI _slotPrefab;
+        [SerializeField] private ItemSlotUI _slotPrefab;
         [SerializeField] private Transform _slotParent;
         [SerializeField] private int _columns = 6;
         [SerializeField] private int _rows = 4;
 
-        private InventorySlotUI[] _slots;
+        private ItemSlotUI[] _slots;
 
-        public IReadOnlyList<InventorySlotUI> Slots => _slots;
+        public IReadOnlyList<ItemSlotUI> Slots => _slots;
 
         private void Awake()
         {
             int slotCount = _columns * _rows;
-            _slots = new InventorySlotUI[slotCount];
+            _slots = new ItemSlotUI[slotCount];
 
             for (int i = 0; i < slotCount; i++)
             {
@@ -28,22 +28,22 @@ namespace Adbagture.UI
 
         private void OnEnable()
         {
-            InventoryManager.Instance.OnInventoryChanged += Refresh;
+            CompartmentManager.Instance.OnCompartmentChanged += Refresh;
             Refresh();
         }
 
         private void OnDisable()
         {
-            // 씬 종료/플레이 모드 정지 시 InventoryManager가 먼저 파괴되어 있을 수 있으므로 null 체크 후 해제
-            if (InventoryManager.Instance != null)
+            // 씬 종료/플레이 모드 정지 시 CompartmentManager가 먼저 파괴되어 있을 수 있으므로 null 체크 후 해제
+            if (CompartmentManager.Instance != null)
             {
-                InventoryManager.Instance.OnInventoryChanged -= Refresh;
+                CompartmentManager.Instance.OnCompartmentChanged -= Refresh;
             }
         }
 
         private void Refresh()
         {
-            IReadOnlyList<InventoryStack> stacks = InventoryManager.Instance.Stacks;
+            IReadOnlyList<ItemStack> stacks = CompartmentManager.Instance.Stacks;
 
             for (int i = 0; i < _slots.Length; i++)
             {

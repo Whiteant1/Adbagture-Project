@@ -4,7 +4,7 @@ using TMPro;
 
 namespace Adbagture.UI
 {
-    public class InventorySlotUI : MonoBehaviour
+    public class ItemSlotUI : MonoBehaviour
     {
         [SerializeField] private Image _iconImage;
         [SerializeField] private TextMeshProUGUI _countText;

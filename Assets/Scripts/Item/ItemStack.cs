@@ -1,11 +1,11 @@
-﻿namespace Adbagture.Item
+namespace Adbagture.Item
 {
-    public class InventoryStack
+    public class ItemStack
     {
         public ItemData Item { get; }
         public int Count { get; set; }
 
-        public InventoryStack(ItemData item, int count)
+        public ItemStack(ItemData item, int count)
         {
             Item = item;
             Count = count;

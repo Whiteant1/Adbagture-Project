@@ -21,20 +21,26 @@ namespace Adbagture.Player
 
         private void OnEnable()
         {
-            InventoryManager.Instance.OnInventoryChanged += HandleInventoryChanged;
+            CompartmentManager.Instance.OnCompartmentChanged += HandlePocketChanged;
+            FrontPocketManager.Instance.OnFrontPocketChanged += HandlePocketChanged;
         }
 
         private void OnDisable()
         {
-            if (InventoryManager.Instance != null)
+            if (CompartmentManager.Instance != null)
             {
-                InventoryManager.Instance.OnInventoryChanged -= HandleInventoryChanged;
+                CompartmentManager.Instance.OnCompartmentChanged -= HandlePocketChanged;
+            }
+
+            if (FrontPocketManager.Instance != null)
+            {
+                FrontPocketManager.Instance.OnFrontPocketChanged -= HandlePocketChanged;
             }
         }
 
-        // 아이템 획득마다 Animator의 PickupBag 트리거를 발동, 실제 가방 열림 연출은 PlayerAnimation.controller의
-        // PickupBag 상태(클립)가 담당
-        private void HandleInventoryChanged()
+        // Compartment/FrontPocket 어느 쪽에 담기든(ItemPickup의 라우팅 결과와 무관하게) 동일하게 반응,
+        // 실제 가방 열림 연출은 PlayerAnimation.controller의 PickupBag 상태(클립)가 담당
+        private void HandlePocketChanged()
         {
             _animator.SetTrigger(PickupBagTrigger);
         }

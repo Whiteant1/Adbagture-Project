@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace Adbagture.UI
 {
-    public class InventoryUI : MonoBehaviour
+    public class CompartmentUI : MonoBehaviour
     {
         [SerializeField] private InputActionReference _toggleAction;
         [SerializeField] private RectTransform _panelRectTransform;
