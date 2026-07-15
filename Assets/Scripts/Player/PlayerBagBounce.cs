@@ -9,6 +9,7 @@ namespace Adbagture.Player
         private static readonly int PickupBagTrigger = Animator.StringToHash("PickupBag");
 
         [SerializeField] private ParticleSystem _bagOpenEffectPrefab;
+        [SerializeField] private Vector3 _bagOpenEffectOffset = new Vector3(0f, 0.5f, 0f);
 
         private Animator _animator;
         private ParticleSystem _activeEffect;
@@ -52,7 +53,7 @@ namespace Adbagture.Player
             }
 
             // 플레이어의 자식으로 붙여서 계속 따라다니게 함. 사라지는 시점은 DespawnBagOpenEffect가 담당
-            _activeEffect = Instantiate(_bagOpenEffectPrefab, transform.position, Quaternion.identity, transform);
+            _activeEffect = Instantiate(_bagOpenEffectPrefab, transform.position + _bagOpenEffectOffset, Quaternion.identity, transform);
         }
 
         // PickupBag 애니메이션 클립이 끝나는 지점의 Animation Event가 이 이름으로 호출함(에디터 설정 필요)

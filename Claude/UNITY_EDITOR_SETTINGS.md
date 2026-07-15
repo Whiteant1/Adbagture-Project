@@ -26,15 +26,3 @@
 `Prefab_Enemy_WaterBottle.prefab`은 이미 제작 완료된 상태이며, `Prefab_Room_Boss`의 스폰 포인트에도 연결되어 있습니다:
 
 첫 원거리 몬스터로 `EnemyProteinScoop`(프로틴 스쿱, 빈 서브클래스)와 `Prefab_Enemy_ProteinScoop`/`Prefab_Enemy_Projectile`을 코드로 미리 만들어뒀습니다(Unity 에디터가 아니라 파일로 직접 작성됨 — 아래 항목으로 실제 동작을 검증해주세요):
-
-
-## Player - 가방 열림 애니메이션 (Animator)
-`PlayerBagBounce`가 코드(`Coroutine`)로 직접 `transform.localScale`을 애니메이션하던 방식에서, 실제 `Animator` 상태/클립 + Animation Event 기반으로 교체 완료. `PickupBag`은 Trigger 파라미터(한때 Bool로 바꿨다가 `Any State` 재발동 문제로 다시 Trigger로 복귀), `rucksack_swallowing` 상태 하나(Start/Sustain 두 상태였던 걸 클립 하나로 병합)로 구성: `Any State → rucksack_swallowing`(PickupBag 트리거) → `rucksack_swallowing → Idle`(조건 없이 `HasExitTime`만으로 자동 복귀).
-
-`PlayerBagBounce.cs`는 `InventoryManager.OnInventoryChanged` 발행 시 `SetTrigger("PickupBag")`만 호출하고, 이펙트 생성/제거는 클립에 등록하는 Animation Event 두 개로 제어합니다:
-- [ ] 클립 중간(가방이 열리는 지점)에 Animation Event 추가 → Function: `SpawnBagOpenEffect`
-- [ ] 클립이 끝나는 지점에 Animation Event 추가 → Function: `DespawnBagOpenEffect`
-- [ ] `PlayerBagBounce` 인스펙터의 `_bagOpenEffectPrefab`에 `Prefab_ItemPickupEffect` 연결 확인
-- [ ] Play 모드 → 아이템을 주울 때 이펙트가 생성되어 플레이어를 따라다니다가, 클립이 끝나는 시점에 정확히 사라지는지 확인(너무 일찍/늦게 사라지면 `DespawnBagOpenEffect` 이벤트 위치를 클립 타임라인에서 조정)
-
-- [ ] Play 모드에서 아이템을 연속으로 여러 개 주웠을 때 `_pickupHoldDuration` 타이머가 매번 갱신되어 애니메이션이 끊기지 않고 자연스럽게 이어지는지 확인
