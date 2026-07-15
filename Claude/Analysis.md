@@ -121,3 +121,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 6d03638 | Prefab_Staircase 생성 및 Prefab_Room_Boss에 배치/RoomController._stairs 연결(에디터 수동 설정 반영), 누락됐던 Staircase.cs.meta 커밋, UNITY_EDITOR_SETTINGS.md 완료 체크리스트 정리 중 남은 문장 조각 제거 |
 | f688090 | EnemyChaser 추가: Enemy를 상속하는 Idle→Chase→Attack FSM 기반 이동/추적 적 구현 |
 | a2a2576 | EnemyChaser를 EnemyWaterBottle로 이름 변경(스크립트+프리팹), 공격 판정을 사거리 타이머에서 물리 접촉(OnCollisionEnter2D/Stay2D) 기반으로 변경 |
+| 2c00141 | Enemy 하위에 MeleeEnemy/RangedEnemy 추상 클래스 분리 추가(Enemy.TryGetPlayer 공용화), EnemyWaterBottle을 MeleeEnemy 상속 빈 구현체로 축소, RangedEnemy용 EnemyProjectile 투사체 추가 |
