@@ -140,3 +140,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | e4b9b29 | 가방 열림 Animator 상태(rucksack_swallowing)/Effect_Pickup 파티클 제작 반영(에디터), 커브 팝업 렌더링 문제로 VelocityModule.radial 흡입 커브를 .unity 파일에서 직접 수정 |
 | 04afb92 | Effect_Pickup ShapeModule.m_Scale Y축을 0.5로 압축해 원 -> 타원 형태로 조정(기울어진 탑뷰 시점에 맞춤) |
 | 7cf99d5 | PickupBag Animator 파라미터를 Trigger에서 Bool로 교체(Start/Sustain 상태 분리에 맞춤, 전환 그래프는 에디터 구성), PlayerBagBounce가 SetBool+Invoke로 자동 복귀하도록 변경, Effect_Pickup을 Prefab_ItemPickupEffect로 프리팹화(에디터 반영) |
+| 3a35136 | Bool+Any State 조합이 계속 재발동되는 문제로 PickupBag을 다시 Trigger로 되돌림(파라미터 타입 + PlayerBagBounce.SetTrigger), Start/Sustain 애니메이션 두 상태를 하나로 합치는 작업 진행 중(rucksack_swallowing_Start.anim 삭제, 에디터 작업) |
