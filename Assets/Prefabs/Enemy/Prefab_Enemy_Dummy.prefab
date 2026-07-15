@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8627102828387662194}
   - component: {fileID: 5968700864355890080}
   m_Layer: 0
-  m_Name: Prefab_EnemyDummy
+  m_Name: Prefab_Enemy_Dummy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

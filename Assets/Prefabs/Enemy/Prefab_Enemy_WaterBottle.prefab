@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2529619710982458914}
   - component: {fileID: 7637241996620833353}
   m_Layer: 0
-  m_Name: Prefab_EnemyWaterBottle
+  m_Name: Prefab_Enemy_WaterBottle
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
