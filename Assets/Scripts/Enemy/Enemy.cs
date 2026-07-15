@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using Adbagture.Common;
 using Adbagture.Item;
+using Adbagture.Player;
 
 namespace Adbagture.Enemy
 {
@@ -15,6 +16,8 @@ namespace Adbagture.Enemy
 
         protected float _currentHealth;
 
+        private PlayerController _player;
+
         public event Action<Enemy> OnDied;
 
         public float MoveSpeed => _moveSpeed;
@@ -25,6 +28,25 @@ namespace Adbagture.Enemy
         protected virtual void Awake()
         {
             _currentHealth = _maxHealth;
+        }
+
+        // 플레이어를 추적/조준해야 하는 하위 클래스(MeleeEnemy, RangedEnemy 등)가 공통으로 쓰는 지연 캐싱 조회.
+        // Singleton<T>.Instance와 동일한 방식: PlayerController가 Singleton이 아니므로 처음 필요할 때 씬에서 한 번만 찾아 캐싱.
+        protected bool TryGetPlayer(out Transform playerTransform)
+        {
+            if (_player == null)
+            {
+                _player = FindFirstObjectByType<PlayerController>();
+            }
+
+            if (_player == null)
+            {
+                playerTransform = null;
+                return false;
+            }
+
+            playerTransform = _player.transform;
+            return true;
         }
 
         public virtual void TakeDamage(float amount)
