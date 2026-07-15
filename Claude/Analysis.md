@@ -133,3 +133,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | b18d430 | ItemPickup이 획득 즉시 사라지지 않고 SuckIntoBag 코루틴으로 플레이어 쪽으로 빨려들어가며 사라지는 흡입 연출 추가 |
 | 8d604a4 | ItemPickup 획득 로직을 TryPickup으로 분리, ItemPickupRadius(자식 오브젝트, CircleCollider2D 반경 2)로 근처에서도 자동 흡입되도록 획득 반경 추가 |
 | 6c80952 | Prefab_Enemy_WaterBottle/ProteinScoop 드롭 아이템 연결, GameScene Player에 PlayerBagBounce 부착(에디터 반영) |
+| 504f4d3 | 애니메이션이 너무 빨라 거의 안 보인다는 피드백으로 ItemPickup._suckInDuration(0.25->0.5초), PlayerBagBounce._bounceDuration(0.3->0.6초) 조정 |
