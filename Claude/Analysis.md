@@ -143,3 +143,5 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 3a35136 | Bool+Any State 조합이 계속 재발동되는 문제로 PickupBag을 다시 Trigger로 되돌림(파라미터 타입 + PlayerBagBounce.SetTrigger), Start/Sustain 애니메이션 두 상태를 하나로 합치는 작업 진행 중(rucksack_swallowing_Start.anim 삭제, 에디터 작업) |
 | 541bb68 | rucksack_swallowing -> Idle 복귀 전환에 남아있던 PickupBag 조건 제거(트리거가 진입 시 이미 소모돼 복귀 조건이 다시 만족되지 않아 애니메이션이 끝나도 갇히던 버그 수정) |
 | 2dbec90 | SpawnBagOpenEffect가 이펙트를 플레이어 자식으로 생성(따라다니도록)하고 재생 시간 후 자동 Destroy하도록 수정(기존엔 부모 없이 생성만 하고 파괴하지 않아 안 따라다니고 안 사라지던 버그) |
+| dad4ddf | 이펙트 제거를 시간 계산 기반 자동 Destroy에서 DespawnBagOpenEffect Animation Event 기반으로 변경, SpawnBagOpenEffect에 중복 생성 방지 로직 추가 |
+| 5ba16d0 | Prefab_ItemPickupEffect lengthInSec 값 조정(5 -> 2, 에디터 반영) |
