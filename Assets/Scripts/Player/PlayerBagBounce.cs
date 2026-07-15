@@ -57,6 +57,7 @@ namespace Adbagture.Player
         }
 
         // PickupBag 애니메이션 클립이 끝나는 지점의 Animation Event가 이 이름으로 호출함(에디터 설정 필요)
+        // 새 파티클 방출만 멈추고, 이미 나온 파티클은 각자 수명을 다 채운 뒤 사라지면 오브젝트를 파괴함
         public void DespawnBagOpenEffect()
         {
             if (_activeEffect == null)
@@ -64,7 +65,8 @@ namespace Adbagture.Player
                 return;
             }
 
-            Destroy(_activeEffect.gameObject);
+            _activeEffect.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            Destroy(_activeEffect.gameObject, _activeEffect.main.startLifetime.constantMax);
             _activeEffect = null;
         }
     }
