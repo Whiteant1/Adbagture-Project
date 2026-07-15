@@ -40,10 +40,15 @@ namespace Adbagture.Player
         // PickupBag 애니메이션 클립에 등록하는 Animation Event가 이 이름으로 호출함(에디터 설정 필요)
         public void SpawnBagOpenEffect()
         {
-            if (_bagOpenEffectPrefab != null)
+            if (_bagOpenEffectPrefab == null)
             {
-                Instantiate(_bagOpenEffectPrefab, transform.position, Quaternion.identity);
+                return;
             }
+
+            // 플레이어의 자식으로 붙여서 계속 따라다니게 하고, 재생 시간이 끝나면 자동으로 파괴
+            ParticleSystem effect = Instantiate(_bagOpenEffectPrefab, transform.position, Quaternion.identity, transform);
+            ParticleSystem.MainModule main = effect.main;
+            Destroy(effect.gameObject, main.duration + main.startLifetime.constantMax);
         }
     }
 }
