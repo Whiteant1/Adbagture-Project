@@ -42,7 +42,7 @@
 - [x] `EnemyProteinScoop` C# 클래스 추가(`RangedEnemy` 상속 빈 클래스) → `Prefab_Enemy_Dummy` 구조를 바탕으로 `Prefab_Enemy_ProteinScoop` 프리팹 제작, `_projectilePrefab`에 `Prefab_Enemy_Projectile` 연결 완료
 - [ ] Unity 에디터를 열어 두 프리팹이 오류 없이 임포트되는지 확인(스크립트 3개— `EnemyProteinScoop.cs`, 두 프리팹 — 모두 에디터 밖에서 만들어졌으므로 처음 여는 시점에 정상 인식되는지 확인 필요)
 - [ ] `Prefab_Enemy_ProteinScoop` 인스펙터에서 `_maxHealth`/`_moveSpeed`/`_attackPower`/`_dropItemData`(`Enemy` 공통) + `_detectionRange`(기본 8)/`_attackRange`(기본 5)/`_attackInterval`(기본 1.5) 값을 원하는 난이도로 조정
-- [ ] `EnemySpawnPoint`(또는 `EnemyManager`) 인스펙터의 적 프리팹 슬롯에 `Prefab_Enemy_ProteinScoop`를 연결해 실제로 배치(아직 어느 방에도 연결 안 됨)
+- [x] `EnemySpawnPoint`(또는 `EnemyManager`) 인스펙터의 적 프리팹 슬롯에 `Prefab_Enemy_ProteinScoop`를 연결해 배치 (`Prefab_Room_Boss`의 `EnemySpawnPoint (1)`에 반영됨)
 - [ ] Play 모드 → 사거리 밖이면 접근(Chase), 사거리 안 + 쿨타임 종료 시 투사체를 발사(Attack)하고 멈추는지, 발사 직후 쿨타임 동안은 플레이어 반대 방향으로 후퇴(Retreat)하는지 확인
 - [ ] 투사체가 플레이어에 맞으면 `PlayerHealth.TakeDamage`가 호출되고 투사체가 사라지는지, `_lifetime` 동안 아무것도 못 맞히면 자동으로 사라지는지 확인
 - [x] 자리표시자 이름을 확정 이름 `EnemyProteinScoop`(프로틴 스쿱)/`Prefab_Enemy_ProteinScoop`로 리네임(스크립트 파일명 + 프리팹 파일명, GUID 유지로 참조는 안 깨짐)
