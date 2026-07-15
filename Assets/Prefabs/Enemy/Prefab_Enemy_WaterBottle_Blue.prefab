@@ -175,4 +175,7 @@ MonoBehaviour:
   _attackPower: 1
   _dropItemData: {fileID: 11400000, guid: a067eb7e04864c498fc426865b1eee8a, type: 2}
   _detectionRange: 6
-  _attackInterval: 1
+  _attackRange: 1.5
+  _telegraphDuration: 0.5
+  _attackInterval: 1.5
+  _telegraphPrefab: {fileID: 253584768286269472, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}

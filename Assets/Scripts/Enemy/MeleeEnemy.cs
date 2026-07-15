@@ -9,15 +9,22 @@ namespace Adbagture.Enemy
         private enum State
         {
             Idle,
-            Chase
+            Chase,
+            Telegraph
         }
 
         [SerializeField] private float _detectionRange = 6f;
-        [SerializeField] private float _attackInterval = 1f;
+        [SerializeField] private float _attackRange = 1.5f;
+        [SerializeField] private float _telegraphDuration = 0.5f;
+        [SerializeField] private float _attackInterval = 1.5f;
+        [SerializeField, Tooltip("공격 전 정지 시 표시할 빨간 장판. 비워두면 시각 표시 없이 타이밍만 동작")]
+        private SpriteRenderer _telegraphPrefab;
 
         private Rigidbody2D _rigidbody;
         private State _state = State.Idle;
         private float _nextAttackTime;
+        private float _telegraphEndTime;
+        private SpriteRenderer _activeTelegraph;
 
         protected override void Awake()
         {
@@ -44,9 +51,26 @@ namespace Adbagture.Enemy
                     break;
 
                 case State.Chase:
-                    // 탐지 범위를 벗어나도 Idle로 복귀하지 않고 계속 추적함(한 번 발견하면 놓치지 않음).
-                    // 추후 은신 기믹 등 외부 트리거가 추적을 끊고 싶을 때만 State.Idle로 되돌리는 방식으로 확장 예정.
-                    MoveTowards(playerTransform.position);
+                    // 원거리처럼 사거리 밖이면 접근만 함. 원거리와 달리 사거리 안에 들어와도 물러나지 않고
+                    // 멈춰서 공격 타이밍을 기다림(멀어지지 않음).
+                    if (distance > _attackRange)
+                    {
+                        MoveTowards(playerTransform.position);
+                        return;
+                    }
+
+                    if (Time.time >= _nextAttackTime)
+                    {
+                        StartTelegraph();
+                    }
+                    break;
+
+                case State.Telegraph:
+                    // 빨간 장판으로 공격 범위를 예고하는 동안은 제자리에 멈춰 있음
+                    if (Time.time >= _telegraphEndTime)
+                    {
+                        ExecuteAttack();
+                    }
                     break;
             }
         }
@@ -57,32 +81,52 @@ namespace Adbagture.Enemy
             _rigidbody.MovePosition(_rigidbody.position + direction * (_moveSpeed * Time.fixedDeltaTime));
         }
 
-        private void OnCollisionEnter2D(Collision2D collision)
+        private void StartTelegraph()
         {
-            TryDealContactDamage(collision.collider);
+            _state = State.Telegraph;
+            _telegraphEndTime = Time.time + _telegraphDuration;
+
+            if (_telegraphPrefab != null)
+            {
+                _activeTelegraph = Instantiate(_telegraphPrefab, transform.position, Quaternion.identity, transform);
+                _activeTelegraph.transform.localScale = new Vector3(_attackRange * 2f, _attackRange * 2f, 1f);
+            }
         }
 
-        private void OnCollisionStay2D(Collision2D collision)
+        private void ExecuteAttack()
         {
-            TryDealContactDamage(collision.collider);
-        }
-
-        private void TryDealContactDamage(Collider2D other)
-        {
-            if (Time.time < _nextAttackTime)
+            if (_activeTelegraph != null)
             {
-                return;
+                Destroy(_activeTelegraph.gameObject);
+                _activeTelegraph = null;
             }
 
-            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-            if (playerHealth == null)
-            {
-                return;
-            }
-
+            PerformAttack();
             _nextAttackTime = Time.time + _attackInterval;
-            playerHealth.TakeDamage(_attackPower);
-            Debug.Log($"{name}이(가) Player와 접촉해 공격함 ({_attackPower} 피해)");
+            _state = State.Chase;
+        }
+
+        // 공격 판정 본체. 돌진/범위 공격 등 기믹이 있는 몬스터는 이 메서드를 오버라이드해서 구현
+        protected virtual void PerformAttack()
+        {
+            if (!TryGetPlayer(out Transform playerTransform))
+            {
+                return;
+            }
+
+            float distance = Vector2.Distance(_rigidbody.position, playerTransform.position);
+            if (distance > _attackRange)
+            {
+                Debug.Log($"{name}의 공격이 빗나감 (Player가 장판 범위를 벗어남)");
+                return;
+            }
+
+            PlayerHealth playerHealth = playerTransform.GetComponent<PlayerHealth>();
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(_attackPower);
+                Debug.Log($"{name}이(가) Player를 공격함 ({_attackPower} 피해)");
+            }
         }
     }
 }
