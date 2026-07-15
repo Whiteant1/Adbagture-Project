@@ -28,5 +28,7 @@
 첫 원거리 몬스터로 `EnemyProteinScoop`(프로틴 스쿱, 빈 서브클래스)와 `Prefab_Enemy_ProteinScoop`/`Prefab_Enemy_Projectile`을 코드로 미리 만들어뒀습니다(Unity 에디터가 아니라 파일로 직접 작성됨 — 아래 항목으로 실제 동작을 검증해주세요):
 
 
-## Player - 가방 열림 애니메이션 (Animator, 신규 제작 필요)
-기존엔 `PlayerBagBounce`가 코드(`Coroutine`)로 직접 `transform.localScale`을 애니메이션했지만, 요청에 따라 실제 `Animator` 상태/클립 + Animation Event로 교체했습니다. `PlayerBagBounce.cs`는 이제 `InventoryManager.OnInventoryChanged` 발행 시 `Animator.SetTrigger("PickupBag")`만 호출하는 얇은 트리거 역할이고, 실제 모션(스케일 키프레임 등)과 이펙트 생성 타이밍은 Animator 쪽에서 만들어야 합니다. `PlayerAnimation.controller`에 `PickupBag`(Trigger) 파라미터는 코드와 함께 미리 추가해뒀지만, 상태/클립/전환/이벤트/파티클 프리팹은 키프레임과 비주얼 튜닝이 필요해 코드로 대신 만들지 않았습니다 — 아래 순서대로 진행해주세요:
+## Player - 가방 열림 애니메이션 (Animator)
+`PlayerBagBounce`가 코드(`Coroutine`)로 직접 `transform.localScale`을 애니메이션하던 방식에서, 실제 `Animator` 상태/클립 + Animation Event 기반으로 교체 완료. `PickupBag` 파라미터는 처음 Trigger로 추가했지만, Start(`rucksack_swallowing_Start`)/Sustain(`rucksack_swallowing`) 두 상태로 나뉘면서 Bool로 교체(에디터에서 Any State→Start→Sustain→Idle 전환 그래프까지 직접 구성 완료). `PlayerBagBounce.cs`는 `InventoryManager.OnInventoryChanged` 발행 시 `SetBool("PickupBag", true)` + `_pickupHoldDuration`(기본 0.5초) 뒤 자동으로 `false`로 되돌리는 역할만 함 — 값이 애니메이션 길이와 안 맞으면(너무 빨리 꺼지거나 루프가 오래 남는 느낌) `PlayerBagBounce` 인스펙터에서 `_pickupHoldDuration`을 조정.
+
+- [ ] Play 모드에서 아이템을 연속으로 여러 개 주웠을 때 `_pickupHoldDuration` 타이머가 매번 갱신되어 애니메이션이 끊기지 않고 자연스럽게 이어지는지 확인
