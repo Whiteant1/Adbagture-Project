@@ -173,7 +173,7 @@ MonoBehaviour:
   _maxHealth: 10
   _moveSpeed: 2
   _attackPower: 1
-  _dropItemData: {fileID: 0}
+  _dropItemData: {fileID: 11400000, guid: a067eb7e04864c498fc426865b1eee8a, type: 2}
   _detectionRange: 8
   _attackRange: 10
   _attackInterval: 1.5
