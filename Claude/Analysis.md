@@ -134,3 +134,5 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 8d604a4 | ItemPickup 획득 로직을 TryPickup으로 분리, ItemPickupRadius(자식 오브젝트, CircleCollider2D 반경 2)로 근처에서도 자동 흡입되도록 획득 반경 추가 |
 | 6c80952 | Prefab_Enemy_WaterBottle/ProteinScoop 드롭 아이템 연결, GameScene Player에 PlayerBagBounce 부착(에디터 반영) |
 | 504f4d3 | 애니메이션이 너무 빨라 거의 안 보인다는 피드백으로 ItemPickup._suckInDuration(0.25->0.5초), PlayerBagBounce._bounceDuration(0.3->0.6초) 조정 |
+| 062016e | PlayerBagBounce를 코드 바운스에서 Animator(PickupBag Trigger) 기반으로 교체, SpawnBagOpenEffect Animation Event 훅 + _bagOpenEffectPrefab 추가(실제 상태/클립/파티클은 에디터 제작 필요) |
+| 85c4fba | Prefab_SwordProjectile 스케일 값 조정(1x1.5 -> 6x9, 에디터 반영) |
