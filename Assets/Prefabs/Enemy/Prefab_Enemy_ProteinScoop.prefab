@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2529619710982458701}
   - component: {fileID: 7637241996620833701}
   m_Layer: 0
-  m_Name: Prefab_Enemy_RangedDummy
+  m_Name: Prefab_Enemy_ProteinScoop
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -169,7 +169,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3d8674461d39806858bf64cc0d8dedd, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyRangedDummy
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyProteinScoop
   _maxHealth: 10
   _moveSpeed: 2
   _attackPower: 1

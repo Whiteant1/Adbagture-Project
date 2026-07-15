@@ -14,14 +14,14 @@
 | Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤 |
 | LoadingScreen | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 단색 `Image`. 씬 시작 시 기본 활성 상태 |
 | Prefab_Enemy_WaterBottle | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `EnemyDummy`와 달리 물리 이동을 위해 `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). `MeleeEnemy` 상속 |
-| Prefab_Enemy_RangedDummy | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 첫 원거리 몬스터 자리표시자. `RangedEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
+| Prefab_Enemy_ProteinScoop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 첫 원거리 몬스터 자리표시자. `RangedEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_Enemy_Projectile | World Space | 0.5×0.5 unit (자리표시자, 아트 확정 시 조정) | `RangedEnemy`가 발사하는 투사체. `Collider2D`는 Is Trigger 체크, `Rigidbody2D`는 `EnemyProjectile.Awake()`가 런타임에 Kinematic으로 강제 전환 |
 
 ## 몬스터 AI FSM (Enemy → MeleeEnemy / RangedEnemy)
 `Enemy`(공통 베이스, 체력/이동속도/공격력/드롭 아이템 + `TryGetPlayer` 공용 헬퍼) 하위에 근접/원거리 두 갈래의 추상 클래스를 둡니다. 둘 다 `Idle`에서 `_detectionRange` 이내로 들어오면 교전 상태로 전환되고, 이후에는 거리와 무관하게 다시 `Idle`로 돌아가지 않습니다(은신 등 별도 기믹이 생기면 그때 명시적으로 `Idle`로 되돌리는 로직을 추가할 예정, 현재는 미구현).
 
 - `MeleeEnemy`(`Assets/Scripts/Enemy/MeleeEnemy.cs`): `Idle → Chase` 2상태. 공격은 사거리 판정 없이 실제 물리 접촉(`OnCollisionEnter2D`/`OnCollisionStay2D`)으로 처리 — 부딪힌 상대의 `PlayerHealth`를 찾아 `_attackInterval` 간격으로 `TakeDamage` 호출. `EnemyWaterBottle`이 현재 유일한 구현체(빈 서브클래스, 로직은 전부 `MeleeEnemy`에 있음).
-- `RangedEnemy`(`Assets/Scripts/Enemy/RangedEnemy.cs`): `Idle → Chase/Attack/Retreat`. 사거리(`_attackRange`) 밖이면 `Chase`(접근), 사거리 안이고 쿨타임(`_attackInterval`)이 끝났으면 `Attack`(`EnemyProjectile`을 플레이어 방향으로 발사), 사거리 안인데 쿨타임 중이면 `Retreat`(플레이어 반대 방향으로 후퇴) — 결과적으로 사거리 가장자리에서 치고 빠지는 카이팅 움직임이 됩니다. `EnemyRangedDummy`가 현재 유일한 구현체(자리표시자 이름, `EnemyWaterBottle`과 동일하게 빈 서브클래스).
+- `RangedEnemy`(`Assets/Scripts/Enemy/RangedEnemy.cs`): `Idle → Chase/Attack/Retreat`. 사거리(`_attackRange`) 밖이면 `Chase`(접근), 사거리 안이고 쿨타임(`_attackInterval`)이 끝났으면 `Attack`(`EnemyProjectile`을 플레이어 방향으로 발사), 사거리 안인데 쿨타임 중이면 `Retreat`(플레이어 반대 방향으로 후퇴) — 결과적으로 사거리 가장자리에서 치고 빠지는 카이팅 움직임이 됩니다. `EnemyProteinScoop`(프로틴 스쿱)가 현재 유일한 구현체(`EnemyWaterBottle`과 동일하게 빈 서브클래스).
 
 `Prefab_Enemy_WaterBottle.prefab`은 이미 제작 완료된 상태이며, `Prefab_Room_Boss`의 스폰 포인트에도 연결되어 있습니다:
 
@@ -36,13 +36,13 @@
 - [ ] 플레이어와 계속 붙어있는 상태에서 `_attackInterval` 간격으로만 피해가 들어가고(매 프레임 중복 피해 없음), 떨어졌다 다시 부딪히면 다시 피해가 들어가는지 확인
 - [ ] 한 번 `Chase`로 전환된 뒤 플레이어가 `_detectionRange` 밖으로 완전히 멀어져도 `Idle`로 돌아가지 않고 계속 쫓아오는지 확인(의도된 동작 — 은신 기믹 도입 전까지는 추적이 풀리지 않음)
 
-첫 원거리 몬스터로 `EnemyRangedDummy`(빈 서브클래스, 실제 이름/아트는 미정이라 자리표시자)와 `Prefab_Enemy_RangedDummy`/`Prefab_Enemy_Projectile`을 코드로 미리 만들어뒀습니다(Unity 에디터가 아니라 파일로 직접 작성됨 — 아래 항목으로 실제 동작을 검증해주세요):
+첫 원거리 몬스터로 `EnemyProteinScoop`(프로틴 스쿱, 빈 서브클래스)와 `Prefab_Enemy_ProteinScoop`/`Prefab_Enemy_Projectile`을 코드로 미리 만들어뒀습니다(Unity 에디터가 아니라 파일로 직접 작성됨 — 아래 항목으로 실제 동작을 검증해주세요):
 
 - [x] `Prefab_Enemy_Projectile.prefab` 제작: `Prefab_SwordProjectile`과 동일 구조(`SpriteRenderer` + `BoxCollider2D`(Is Trigger) + `Rigidbody2D`) + `EnemyProjectile` 컴포넌트로 `Assets/Prefabs/Enemy/`에 위치
-- [x] `EnemyRangedDummy` C# 클래스 추가(`RangedEnemy` 상속 빈 클래스) → `Prefab_Enemy_Dummy` 구조를 바탕으로 `Prefab_Enemy_RangedDummy` 프리팹 제작, `_projectilePrefab`에 `Prefab_Enemy_Projectile` 연결 완료
-- [ ] Unity 에디터를 열어 두 프리팹이 오류 없이 임포트되는지 확인(스크립트 3개— `EnemyRangedDummy.cs`, 두 프리팹 — 모두 에디터 밖에서 만들어졌으므로 처음 여는 시점에 정상 인식되는지 확인 필요)
-- [ ] `Prefab_Enemy_RangedDummy` 인스펙터에서 `_maxHealth`/`_moveSpeed`/`_attackPower`/`_dropItemData`(`Enemy` 공통) + `_detectionRange`(기본 8)/`_attackRange`(기본 5)/`_attackInterval`(기본 1.5) 값을 원하는 난이도로 조정
-- [ ] `EnemySpawnPoint`(또는 `EnemyManager`) 인스펙터의 적 프리팹 슬롯에 `Prefab_Enemy_RangedDummy`를 연결해 실제로 배치(아직 어느 방에도 연결 안 됨)
+- [x] `EnemyProteinScoop` C# 클래스 추가(`RangedEnemy` 상속 빈 클래스) → `Prefab_Enemy_Dummy` 구조를 바탕으로 `Prefab_Enemy_ProteinScoop` 프리팹 제작, `_projectilePrefab`에 `Prefab_Enemy_Projectile` 연결 완료
+- [ ] Unity 에디터를 열어 두 프리팹이 오류 없이 임포트되는지 확인(스크립트 3개— `EnemyProteinScoop.cs`, 두 프리팹 — 모두 에디터 밖에서 만들어졌으므로 처음 여는 시점에 정상 인식되는지 확인 필요)
+- [ ] `Prefab_Enemy_ProteinScoop` 인스펙터에서 `_maxHealth`/`_moveSpeed`/`_attackPower`/`_dropItemData`(`Enemy` 공통) + `_detectionRange`(기본 8)/`_attackRange`(기본 5)/`_attackInterval`(기본 1.5) 값을 원하는 난이도로 조정
+- [ ] `EnemySpawnPoint`(또는 `EnemyManager`) 인스펙터의 적 프리팹 슬롯에 `Prefab_Enemy_ProteinScoop`를 연결해 실제로 배치(아직 어느 방에도 연결 안 됨)
 - [ ] Play 모드 → 사거리 밖이면 접근(Chase), 사거리 안 + 쿨타임 종료 시 투사체를 발사(Attack)하고 멈추는지, 발사 직후 쿨타임 동안은 플레이어 반대 방향으로 후퇴(Retreat)하는지 확인
 - [ ] 투사체가 플레이어에 맞으면 `PlayerHealth.TakeDamage`가 호출되고 투사체가 사라지는지, `_lifetime` 동안 아무것도 못 맞히면 자동으로 사라지는지 확인
-- [ ] 실제 이름/아트가 정해지면 `EnemyRangedDummy`/`Prefab_Enemy_RangedDummy`를 원하는 이름으로 리네임(스크립트 파일명 + 프리팹 파일명, GUID는 유지되므로 참조는 안 깨짐)
+- [x] 자리표시자 이름을 확정 이름 `EnemyProteinScoop`(프로틴 스쿱)/`Prefab_Enemy_ProteinScoop`로 리네임(스크립트 파일명 + 프리팹 파일명, GUID 유지로 참조는 안 깨짐)
