@@ -45,12 +45,8 @@ namespace Adbagture.Enemy
                     break;
 
                 case State.Chase:
-                    if (distance > _detectionRange)
-                    {
-                        _state = State.Idle;
-                        break;
-                    }
-
+                    // 탐지 범위를 벗어나도 Idle로 복귀하지 않고 계속 추적함(한 번 발견하면 놓치지 않음).
+                    // 추후 은신 기믹 등 외부 트리거가 추적을 끊고 싶을 때만 State.Idle로 되돌리는 방식으로 확장 예정.
                     MoveTowards(playerTransform.position);
                     break;
             }

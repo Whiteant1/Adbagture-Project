@@ -16,7 +16,7 @@
 | Prefab_EnemyWaterBottle | World Space | `Prefab_EnemyDummy`와 동일 스케일(1×1 unit) | `EnemyDummy`와 달리 물리 이동을 위해 `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 
 ## 몬스터 AI FSM (EnemyWaterBottle, 구 EnemyChaser)
-`Enemy`를 상속하는 실제 이동/추적 적 `EnemyWaterBottle`(`Assets/Scripts/Enemy/EnemyWaterBottle.cs`, 프리팹/스크립트 모두 `EnemyChaser`에서 이름 변경됨)입니다. `Idle → Chase` 2상태 FSM으로 플레이어와의 거리에 따라 추적 여부만 전환하고, 공격은 별도 사거리 판정 없이 실제 물리 접촉(`OnCollisionEnter2D`/`OnCollisionStay2D`)으로 처리 — 부딪힌 상대의 `PlayerHealth`를 찾아 `_attackInterval` 간격으로 `TakeDamage`를 호출합니다.
+`Enemy`를 상속하는 실제 이동/추적 적 `EnemyWaterBottle`(`Assets/Scripts/Enemy/EnemyWaterBottle.cs`, 프리팹/스크립트 모두 `EnemyChaser`에서 이름 변경됨)입니다. `Idle → Chase` 2상태 FSM으로, `Idle`에서 `_detectionRange` 이내로 들어오면 `Chase`로 전환되지만 `Chase`는 탐지 범위를 벗어나도 다시 `Idle`로 돌아가지 않고 영구히 추적함(한 번 발견하면 놓치지 않음 — 은신 등 별도 기믹이 생기면 그때 명시적으로 `Idle`로 되돌리는 로직 추가 예정, 현재는 미구현). 공격은 별도 사거리 판정 없이 실제 물리 접촉(`OnCollisionEnter2D`/`OnCollisionStay2D`)으로 처리 — 부딪힌 상대의 `PlayerHealth`를 찾아 `_attackInterval` 간격으로 `TakeDamage`를 호출합니다.
 
 `Prefab_EnemyWaterBottle.prefab`은 이미 `Prefab_EnemyDummy`를 복제해 제작 완료된 상태이며, `Prefab_Room_Boss`의 스폰 포인트에도 연결되어 있습니다:
 
@@ -29,3 +29,4 @@
 - [x] `EnemySpawnPoint`(또는 `EnemyManager`) 인스펙터의 적 프리팹 슬롯에 `Prefab_EnemyWaterBottle`를 연결해 배치 (`Prefab_Room_Boss`에 반영됨)
 - [ ] Play 모드 → 탐지 범위 밖에서는 가만히 있다가(Idle), 플레이어가 가까워지면 계속 쫓아오는지(Chase), 실제로 몸이 플레이어에 부딪혔을 때만 일정 간격으로 피해를 주는지 확인
 - [ ] 플레이어와 계속 붙어있는 상태에서 `_attackInterval` 간격으로만 피해가 들어가고(매 프레임 중복 피해 없음), 떨어졌다 다시 부딪히면 다시 피해가 들어가는지 확인
+- [ ] 한 번 `Chase`로 전환된 뒤 플레이어가 `_detectionRange` 밖으로 완전히 멀어져도 `Idle`로 돌아가지 않고 계속 쫓아오는지 확인(의도된 동작 — 은신 기믹 도입 전까지는 추적이 풀리지 않음)
