@@ -158,3 +158,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | d3583a0 | 인벤토리 슬롯 드래그 앤 드롭 추가 - CompartmentManager/FrontPocketManager 저장을 List에서 고정 슬롯 배열(ItemStack[])로 변경, IItemContainer 인터페이스 추가, ItemSlotUI에 드래그 핸들러 구현(Compartment/FrontPocket 간 이동 포함) |
 | 852d2de | CompartmentManager/FrontPocketManager의 ItemStack[] 초기화를 Awake에서 지연 초기화(GetStacks())로 변경 - Awake 실행 순서 문제로 CompartmentGridUI.Refresh()에서 나던 NullReferenceException 수정 |
 | 792c0df | ItemData.Use 기본 구현에 Debug.Log 추가 - 앞주머니 단축키 입력 파이프라인이 제대로 연결됐는지 확인용 |
+| 15dacd7 | 소비 아이템 5종(RedWaterBottle/Dumbbell/Book/Laptop/Scissors) 추가, PlayerCombatStats 컴포넌트로 공격력/공속/치명타 스탯 관리, RoomManager.OnRoomCleared 이벤트로 "다음 방 한정" 버프 자동 초기화, PlayerAttack이 자체 _damage/_attacksPerSecond 대신 PlayerCombatStats 참조하도록 변경(GameScene Player에 컴포넌트 추가, 에디터 반영) |
