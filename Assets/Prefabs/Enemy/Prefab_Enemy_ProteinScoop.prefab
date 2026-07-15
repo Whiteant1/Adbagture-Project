@@ -168,13 +168,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3d8674461d39806858bf64cc0d8dedd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyProteinScoop
   _maxHealth: 10
   _moveSpeed: 2
   _attackPower: 1
   _dropItemData: {fileID: 0}
   _detectionRange: 8
-  _attackRange: 5
+  _attackRange: 10
   _attackInterval: 1.5
   _projectilePrefab: {fileID: 389560065298149701, guid: 167f61c398aef289a3b1368997c24b7e, type: 3}
