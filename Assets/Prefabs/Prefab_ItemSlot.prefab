@@ -87,7 +87,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 68169866093881879}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c364490e9989a03428ade79391d82e6a, type: 3}
+  m_Script: {fileID: 11500000, guid: 519b1efc6dcdaeb49bf4f4688df5c5d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.UI.ItemSlotUI
   _iconImage: {fileID: 4150718617871428730}
