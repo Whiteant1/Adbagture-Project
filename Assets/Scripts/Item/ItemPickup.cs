@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using Adbagture.Player;
 
@@ -8,10 +9,14 @@ namespace Adbagture.Item
     public class ItemPickup : MonoBehaviour
     {
         [SerializeField] private ItemData _itemData;
+        [SerializeField] private float _suckInDuration = 0.25f;
+
+        private Collider2D _collider;
 
         private void Awake()
         {
-            GetComponent<Collider2D>().isTrigger = true;
+            _collider = GetComponent<Collider2D>();
+            _collider.isTrigger = true;
             ApplyIcon();
         }
 
@@ -31,15 +36,40 @@ namespace Adbagture.Item
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.TryGetComponent(out PlayerController _))
+            if (!other.TryGetComponent(out PlayerController player))
             {
                 return;
             }
 
-            if (InventoryManager.Instance.AddItem(_itemData))
+            if (!InventoryManager.Instance.AddItem(_itemData))
             {
-                Destroy(gameObject);
+                return;
             }
+
+            // 인벤토리 반영은 즉시 처리하고, 이 픽업은 재중복 트리거만 막은 채 연출이 끝나면 사라짐
+            _collider.enabled = false;
+            StartCoroutine(SuckIntoBag(player.transform));
+        }
+
+        // 아이템이 플레이어(가방) 쪽으로 빨려들어가듯 가속하며 축소되는 연출(ease-in)
+        private IEnumerator SuckIntoBag(Transform target)
+        {
+            Vector3 startPosition = transform.position;
+            Vector3 startScale = transform.localScale;
+            float elapsed = 0f;
+
+            while (elapsed < _suckInDuration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / _suckInDuration);
+                float easedT = t * t;
+
+                transform.position = Vector3.Lerp(startPosition, target.position, easedT);
+                transform.localScale = Vector3.Lerp(startScale, Vector3.zero, easedT);
+                yield return null;
+            }
+
+            Destroy(gameObject);
         }
     }
 }

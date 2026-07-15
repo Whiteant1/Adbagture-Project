@@ -48,10 +48,18 @@
 - [ ] 투사체가 벽(Tilemap)에 맞으면 뚫고 지나가지 않고 그 자리에서 사라지는지 확인(과거엔 벽을 그냥 통과해 `_lifetime`까지 계속 날아가는 버그가 있었음, `EnemyProjectile.OnTriggerEnter2D`에 `TilemapCollider2D` 체크 추가로 수정)
 - [x] 자리표시자 이름을 확정 이름 `EnemyProteinScoop`(프로틴 스쿱)/`Prefab_Enemy_ProteinScoop`로 리네임(스크립트 파일명 + 프리팹 파일명, GUID 유지로 참조는 안 깨짐)
 
-## Player - 아이템 획득 연출 (PlayerBagBounce)
-`Assets/Scripts/Player/PlayerBagBounce.cs`를 추가했습니다. 아이템을 주울 때(`InventoryManager.OnInventoryChanged` 발행 시) Player의 `transform.localScale`을 짧게 부풀렸다가 되돌리는 펀치 스케일 연출입니다. Player가 씬(`GameScene.unity`)에 직접 배치된 오브젝트라 프리팹이 아니므로, 아래 항목은 에디터에서 직접 연결해주세요:
+## Player - 아이템 획득 연출 (PlayerBagBounce + ItemPickup 흡입)
+"가방이 열리고 아이템이 빨려들어가는" 연출을 두 스크립트의 조합으로 구현했습니다(둘 다 같은 `InventoryManager.OnInventoryChanged` 타이밍에 얽혀 있어 함께 확인이 필요합니다):
+
+- `PlayerBagBounce`(`Assets/Scripts/Player/PlayerBagBounce.cs`): 아이템 획득 순간 Player의 `transform.localScale`을 짧게 부풀렸다가 되돌리는 펀치 스케일 — "가방이 반응(열림)"을 대신하는 연출.
+- `ItemPickup`(`Assets/Scripts/Item/ItemPickup.cs`, `Assets/Prefabs/ItemPickup.prefab`): 획득 성공 시 즉시 `Destroy`되지 않고, 재중복 트리거만 막은 채(`Collider2D.enabled = false`) `_suckInDuration`(기본 0.25초) 동안 플레이어 위치로 가속하며 축소된 뒤 사라짐 — "아이템이 가방 속으로 빨려들어감" 연출.
+
+Player가 씬(`GameScene.unity`)에 직접 배치된 오브젝트라 프리팹이 아니므로, `PlayerBagBounce` 부착은 에디터에서 직접 해주세요:
 
 - [ ] `GameScene.unity`의 `Player` 오브젝트(루트, `PlayerController`가 붙어있는 오브젝트)에 `PlayerBagBounce` 컴포넌트 추가
 - [ ] 인스펙터에서 `_bounceDuration`(기본 0.3초)/`_bounceScale`(기본 1.2배)/`_bounceCurve`(기본 0→1→0 삼각형 곡선) 값을 원하는 느낌으로 조정
-- [ ] Play 모드 → 아이템을 주울 때마다 캐릭터가 짧게 통통 튀는지, 연속으로 여러 개를 주웠을 때 애니메이션이 끊기지 않고 자연스럽게 재시작되는지 확인
-- [ ] 참고: 현재 플레이어에 가방만 따로 그리는 스프라이트/자식 오브젝트가 없어(`rucksack_*` 스프라이트가 몸 전체를 포함한 한 장짜리 프레임) 몸 전체가 통통 튀는 것으로 구현됨. 나중에 가방만 별도 레이어로 분리된 아트가 생기면 `PlayerBagBounce`를 그 자식 오브젝트에 옮겨 붙이면 가방만 애니메이션되도록 바뀜(코드 변경 없이 컴포넌트 재배치만으로 가능)
+- [ ] `ItemPickup.prefab` 인스펙터에서 `_suckInDuration`(기본 0.25초, `PlayerBagBounce`의 `_bounceDuration`과 비슷하거나 살짝 짧게 맞추면 "열림 → 흡입"이 자연스럽게 이어짐)을 원하는 느낌으로 조정
+- [ ] Play 모드 → 아이템을 주우면 캐릭터가 짧게 통통 튀면서 동시에 픽업 스프라이트가 플레이어 쪽으로 빨려들어가듯 축소하며 사라지는지 확인
+- [ ] 픽업이 날아가는 도중 플레이어가 움직여도 궤적이 플레이어를 따라 휘어지는지 확인(매 프레임 목표 위치를 다시 읽어오는 홈밍 방식)
+- [ ] 인벤토리가 가득 차서 `AddItem`이 실패하는 경우, 흡입 연출 없이 픽업이 그대로 월드에 남아있는지 확인(실패 시 아무 것도 하지 않음)
+- [ ] 참고: 현재 플레이어에 가방만 따로 그리는 스프라이트/자식 오브젝트가 없어(`rucksack_*` 스프라이트가 몸 전체를 포함한 한 장짜리 프레임) `PlayerBagBounce`는 몸 전체가 통통 튀는 것으로 구현됨. 나중에 가방만 별도 레이어로 분리된 아트가 생기면 `PlayerBagBounce`를 그 자식 오브젝트에 옮겨 붙이면 가방만 애니메이션되도록 바뀜(코드 변경 없이 컴포넌트 재배치만으로 가능)
