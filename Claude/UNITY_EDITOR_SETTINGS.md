@@ -45,4 +45,13 @@
 - [x] `EnemySpawnPoint`(또는 `EnemyManager`) 인스펙터의 적 프리팹 슬롯에 `Prefab_Enemy_ProteinScoop`를 연결해 배치 (`Prefab_Room_Boss`의 `EnemySpawnPoint (1)`에 반영됨)
 - [ ] Play 모드 → 사거리 밖이면 접근(Chase), 사거리 안 + 쿨타임 종료 시 투사체를 발사(Attack)하고 멈추는지, 발사 직후 쿨타임 동안은 플레이어 반대 방향으로 후퇴(Retreat)하는지 확인
 - [ ] 투사체가 플레이어에 맞으면 `PlayerHealth.TakeDamage`가 호출되고 투사체가 사라지는지, `_lifetime` 동안 아무것도 못 맞히면 자동으로 사라지는지 확인
+- [ ] 투사체가 벽(Tilemap)에 맞으면 뚫고 지나가지 않고 그 자리에서 사라지는지 확인(과거엔 벽을 그냥 통과해 `_lifetime`까지 계속 날아가는 버그가 있었음, `EnemyProjectile.OnTriggerEnter2D`에 `TilemapCollider2D` 체크 추가로 수정)
 - [x] 자리표시자 이름을 확정 이름 `EnemyProteinScoop`(프로틴 스쿱)/`Prefab_Enemy_ProteinScoop`로 리네임(스크립트 파일명 + 프리팹 파일명, GUID 유지로 참조는 안 깨짐)
+
+## Player - 아이템 획득 연출 (PlayerBagBounce)
+`Assets/Scripts/Player/PlayerBagBounce.cs`를 추가했습니다. 아이템을 주울 때(`InventoryManager.OnInventoryChanged` 발행 시) Player의 `transform.localScale`을 짧게 부풀렸다가 되돌리는 펀치 스케일 연출입니다. Player가 씬(`GameScene.unity`)에 직접 배치된 오브젝트라 프리팹이 아니므로, 아래 항목은 에디터에서 직접 연결해주세요:
+
+- [ ] `GameScene.unity`의 `Player` 오브젝트(루트, `PlayerController`가 붙어있는 오브젝트)에 `PlayerBagBounce` 컴포넌트 추가
+- [ ] 인스펙터에서 `_bounceDuration`(기본 0.3초)/`_bounceScale`(기본 1.2배)/`_bounceCurve`(기본 0→1→0 삼각형 곡선) 값을 원하는 느낌으로 조정
+- [ ] Play 모드 → 아이템을 주울 때마다 캐릭터가 짧게 통통 튀는지, 연속으로 여러 개를 주웠을 때 애니메이션이 끊기지 않고 자연스럽게 재시작되는지 확인
+- [ ] 참고: 현재 플레이어에 가방만 따로 그리는 스프라이트/자식 오브젝트가 없어(`rucksack_*` 스프라이트가 몸 전체를 포함한 한 장짜리 프레임) 몸 전체가 통통 튀는 것으로 구현됨. 나중에 가방만 별도 레이어로 분리된 아트가 생기면 `PlayerBagBounce`를 그 자식 오브젝트에 옮겨 붙이면 가방만 애니메이션되도록 바뀜(코드 변경 없이 컴포넌트 재배치만으로 가능)

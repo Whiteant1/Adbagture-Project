@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using Adbagture.Player;
 
 namespace Adbagture.Enemy
@@ -36,13 +37,18 @@ namespace Adbagture.Enemy
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.TryGetComponent(out PlayerHealth playerHealth))
+            if (other.TryGetComponent(out PlayerHealth playerHealth))
             {
+                playerHealth.TakeDamage(_damage);
+                Destroy(gameObject);
                 return;
             }
 
-            playerHealth.TakeDamage(_damage);
-            Destroy(gameObject);
+            // 벽(Tilemap)에 막히면 그대로 통과하지 않고 사라짐
+            if (other.TryGetComponent(out TilemapCollider2D _))
+            {
+                Destroy(gameObject);
+            }
         }
     }
 }
