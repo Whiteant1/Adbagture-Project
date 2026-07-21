@@ -23,14 +23,3 @@
 | StatusEffectBar | Screen Space | 300 × 100 | `Canvas_ScreenSpace` 하위, 하단 중앙 고정(bottom-anchor, 바닥에서 190px 위 — `UI_Inventory`의 닫힘 peek 높이 160px보다 위). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬 |
 | Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 |
 | Prefab_StatusEffectIcon/RemainingTimeText | Screen Space | 40 × 24 | 아이콘 우하단 정렬, 남은 지속시간(초)을 정수로 표시 |
-
-## 상태이상 시스템 (Wet / ZipperTangle / Torn)
-- [ ] GameScene Player 오브젝트에 `PlayerStatusEffects` 컴포넌트 추가 (`PlayerController`/`PlayerCombatStats`와 같은 오브젝트, `[RequireComponent]`로 자동 요구됨)
-- [ ] `Canvas_ScreenSpace` 하위에 `StatusEffectBar`(300×100) 생성 - 하단 중앙 고정, `UI_Inventory` peek 영역(160px)보다 위(바닥에서 190px)
-- [ ] `Prefab_StatusEffectIcon`(80×80) 제작 - `Image`(아이콘) + `TextMeshProUGUI`(RemainingTimeText, 40×24, 우하단) 자식 구성, `StatusEffectIconUI`에 두 참조 연결
-- [ ] `StatusEffectBar`에 `StatusEffectBarUI` 부착 후 `_statusEffects`(Player의 `PlayerStatusEffects`), `_iconPrefab`(`Prefab_StatusEffectIcon`), `_iconParent`(자기 자신 또는 Horizontal Layout Group 붙은 자식) 연결
-- [ ] `_iconEntries` 배열에 `Wet`/`ZipperTangle`/`Torn` 3개 항목을 추가하고 각각 아이콘 스프라이트 연결 (아이콘 아트는 자리표시자로 시작 가능)
-- [ ] `Prefab_Enemy_Scissors`의 `EnemyScissors._tornDebuffChance` 확인/튜닝 (기본 0.5)
-- [ ] `PlayerStatusEffects`의 각 수치(`_wetDuration` 3초/`_wetMoveSpeedMultiplier` 0.7, `_zipperTangleDuration` 3초/`_zipperTangleAttackSpeedMultiplier` 0.7, `_tornDuration` 5초/`_tornTickInterval` 1초/`_tornChancePerTick` 0.2)는 기본값으로 구현됨 - 밸런스 확정 시 Player 인스펙터에서 조정
-- [ ] ZipperTangle은 아직 담당 몬스터가 정해지지 않음 - 추후 몬스터가 정해지면 해당 `MeleeEnemy`/`RangedEnemy` 하위 클래스의 `PerformAttack()`/`FireAt()`을 오버라이드해 `PlayerStatusEffects.ApplyStatusEffect(StatusEffectType.ZipperTangle)` 호출 추가
-
