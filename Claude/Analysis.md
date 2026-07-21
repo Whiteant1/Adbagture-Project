@@ -162,4 +162,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 02651c9 | 몬스터 4종 추가: EnemyDumbbell/EnemyBook/EnemyScissors(MeleeEnemy 상속)와 EnemyLaptop(RangedEnemy 상속) 빈 구현체 + 대응 프리팹 4개 제작, 각 프리팹 _dropItemData를 동명의 소비 아이템 에셋과 연결(처치 시 드롭) |
 | 78becbe | MeleeEnemy를 Idle->Chase->Telegraph FSM으로 개편(원거리처럼 접근하되 사거리 안에선 물러나지 않고 정지), 공격 전 빨간 장판(Prefab_AttackTelegraph)으로 범위 예고, 기존 충돌 기반 접촉 데미지 제거, 공격 판정을 PerformAttack() virtual로 분리해 몬스터별 기믹 확장 가능하게 함 |
 | ae11850 | 최상위 newsource/ 폴더(Unity가 인식 못 하는 위치)를 Assets/newsource/로 이동. PlayerAttack_Custom.cs/SwordProjectile_Custom.cs가 Git LFS 포인터 상태로 체크아웃되어 CS1002 나던 문제를 git lfs smudge로 실제 코드 복원. 두 스크립트는 Assets/Scripts/Player의 PlayerAttack/SwordProjectile과 클래스명이 중복되어 CS0101이 발생해 통합 검토 전까지 #if false로 임시 비활성화(실제 통합은 미착수) |
-| (예정) | Enemy에 Animator 캐싱 + Attack Trigger 재생용 PlayAttackAnimation() 추가, MeleeEnemy.StartTelegraph()/RangedEnemy.FireAt()에서 호출하도록 연결(Idle/Attack 모션용, 실제 Animator Controller 구성은 에디터 수동 작업 필요) |
+| b640039 | Enemy에 Animator 캐싱 + Attack Trigger 재생용 PlayAttackAnimation() 추가, MeleeEnemy.StartTelegraph()/RangedEnemy.FireAt()에서 호출하도록 연결(Idle/Attack 모션용, 실제 Animator Controller 구성은 에디터 수동 작업 필요) |
