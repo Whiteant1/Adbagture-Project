@@ -163,4 +163,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 78becbe | MeleeEnemy를 Idle->Chase->Telegraph FSM으로 개편(원거리처럼 접근하되 사거리 안에선 물러나지 않고 정지), 공격 전 빨간 장판(Prefab_AttackTelegraph)으로 범위 예고, 기존 충돌 기반 접촉 데미지 제거, 공격 판정을 PerformAttack() virtual로 분리해 몬스터별 기믹 확장 가능하게 함 |
 | ae11850 | 최상위 newsource/ 폴더(Unity가 인식 못 하는 위치)를 Assets/newsource/로 이동. PlayerAttack_Custom.cs/SwordProjectile_Custom.cs가 Git LFS 포인터 상태로 체크아웃되어 CS1002 나던 문제를 git lfs smudge로 실제 코드 복원. 두 스크립트는 Assets/Scripts/Player의 PlayerAttack/SwordProjectile과 클래스명이 중복되어 CS0101이 발생해 통합 검토 전까지 #if false로 임시 비활성화(실제 통합은 미착수) |
 | b640039 | Enemy에 Animator 캐싱 + Attack Trigger 재생용 PlayAttackAnimation() 추가, MeleeEnemy.StartTelegraph()/RangedEnemy.FireAt()에서 호출하도록 연결(Idle/Attack 모션용, 실제 Animator Controller 구성은 에디터 수동 작업 필요) |
-| (예정) | MeleeEnemy에 _attackAreaRadius(기본 4.5) 필드 추가로 탐지용 _attackRange(예고 시작 거리)와 실제 데미지 판정/장판 크기를 분리 - 장판이 탐지 사거리보다 넓은 영역을 공격하도록 변경 |
+| 856dc43 | MeleeEnemy에 _attackAreaRadius(기본 4.5) 필드 추가로 탐지용 _attackRange(예고 시작 거리)와 실제 데미지 판정/장판 크기를 분리 - 장판이 탐지 사거리보다 넓은 영역을 공격하도록 변경 |
