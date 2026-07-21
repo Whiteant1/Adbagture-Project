@@ -14,7 +14,10 @@ namespace Adbagture.Enemy
         }
 
         [SerializeField] private float _detectionRange = 6f;
-        [SerializeField] private float _attackRange = 1.5f;
+        [SerializeField, Tooltip("이 거리 안에 들어오면 추적을 멈추고 장판 예고를 시작함(탐지용 사거리)")]
+        private float _attackRange = 1.5f;
+        [SerializeField, Tooltip("실제로 데미지가 들어가는 범위(장판 크기). _attackRange보다 넓게 잡으면 장판 예고가 시작된 위치보다 더 넓은 영역을 공격함")]
+        private float _attackAreaRadius = 4.5f;
         [SerializeField] private float _telegraphDuration = 0.5f;
         [SerializeField] private float _attackInterval = 1.5f;
         [SerializeField, Tooltip("공격 전 정지 시 표시할 빨간 장판. 비워두면 시각 표시 없이 타이밍만 동작")]
@@ -90,7 +93,7 @@ namespace Adbagture.Enemy
             if (_telegraphPrefab != null)
             {
                 _activeTelegraph = Instantiate(_telegraphPrefab, transform.position, Quaternion.identity, transform);
-                _activeTelegraph.transform.localScale = new Vector3(_attackRange * 2f, _attackRange * 2f, 1f);
+                _activeTelegraph.transform.localScale = new Vector3(_attackAreaRadius * 2f, _attackAreaRadius * 2f, 1f);
             }
         }
 
@@ -116,7 +119,7 @@ namespace Adbagture.Enemy
             }
 
             float distance = Vector2.Distance(_rigidbody.position, playerTransform.position);
-            if (distance > _attackRange)
+            if (distance > _attackAreaRadius)
             {
                 Debug.Log($"{name}의 공격이 빗나감 (Player가 장판 범위를 벗어남)");
                 return;

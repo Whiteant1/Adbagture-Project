@@ -84,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.55, g: 0.35, b: 0.15, a: 1}
+  m_Sprite: {fileID: -6241895079290320083, guid: 077a0d0bd43737e4690a78e786fc5b1c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -157,7 +157,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &3621411646111907840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,7 +175,7 @@ MonoBehaviour:
   _attackPower: 1
   _dropItemData: {fileID: 11400000, guid: 574afbe7b99042cd89e7260eb93703b7, type: 2}
   _detectionRange: 6
-  _attackRange: 1.5
+  _attackRange: 3
   _telegraphDuration: 0.5
   _attackInterval: 1.5
   _telegraphPrefab: {fileID: 253584768286269472, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}

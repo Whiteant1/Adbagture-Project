@@ -37,9 +37,12 @@
 ## 근접 공격 시스템 개편 (접근 후 정지 + 빨간 장판 예고)
 `MeleeEnemy`를 Idle → Chase(원거리처럼 접근만 하고 사거리 안에서도 물러나지 않음) → Telegraph(제자리 정지 + 빨간 장판 표시) → 공격 실행 → 다시 Chase로 순환하는 구조로 재작성했습니다. 기존 물리 충돌 기반 접촉 데미지(`OnCollisionEnter2D`)는 제거됐습니다. 공격 판정은 `protected virtual void PerformAttack()`으로 분리해뒀으니, 나중에 돌진/범위 공격 같은 몬스터별 기믹은 각 `EnemyXxx` 클래스가 이 메서드를 오버라이드해서 구현하면 됩니다(현재 `EnemyWaterBottle`/`EnemyDumbbell`/`EnemyBook`/`EnemyScissors`는 전부 기본 구현 그대로 사용 — 제자리에서 즉시 데미지). 장판 예고 시간(`_telegraphDuration`) 동안 플레이어가 범위 밖으로 피하면 공격이 빗나갑니다. 신규 `Prefab_AttackTelegraph`를 만들어 기존 근접 몬스터 6개 프리팹(`Prefab_Enemy_WaterBottle_Blue/Red/Yellow`, `Prefab_Enemy_Dumbbell`, `Prefab_Enemy_Book`, `Prefab_Enemy_Scissors`) 모두에 연결해뒀습니다.
 
-- [ ] Play 모드 → 근접 몬스터가 감지 범위(`_detectionRange`) 진입 시 접근하다가, 공격 사거리(`_attackRange`, 기본 1.5)에서 멈추고 빨간 장판이 뜬 뒤(`_telegraphDuration`, 기본 0.5초) 공격하는지 확인
-- [ ] 장판이 뜬 상태에서 플레이어가 범위 밖으로 이동하면 공격이 빗나가는지(콘솔에 "빗나감" 로그) 확인
-- [ ] 장판 스프라이트가 현재 자리표시자(빨간 반투명 원)로 표시되는지, 위치/크기가 몬스터 사거리와 맞는지 확인 — 정식 장판 아트로 교체 필요
+`_attackRange`(추적을 멈추고 장판 예고를 시작하는 탐지용 사거리, 6개 프리팹 전부 1.5→3으로 이미 수동 조정됨)와 실제 데미지 판정 범위를 분리하기 위해 `_attackAreaRadius`(신규, 기본값 4.5) 필드를 추가했습니다. 장판(`Prefab_AttackTelegraph`) 크기와 `PerformAttack()`의 명중 판정 모두 이제 `_attackAreaRadius` 기준으로 동작합니다 — `_attackRange`보다 크게 잡으면 예고가 시작된 시점보다 플레이어가 더 깊이 들어와야(또는 더 넓은 영역에 있어도) 실제로 맞는 방식이 됩니다.
+
+- [ ] 6개 프리팹 전부 `_attackAreaRadius` 값을 확인/조정 (신규 필드라 아직 프리팹에 저장 안 된 상태면 코드 기본값 4.5로 동작 — `_attackRange`인 3보다 커야 의도한 대로 동작함)
+- [ ] Play 모드 → 근접 몬스터가 감지 범위(`_detectionRange`) 진입 시 접근하다가, 공격 사거리(`_attackRange`)에서 멈추고 빨간 장판이 뜬 뒤(`_telegraphDuration`, 기본 0.5초) 공격하는지, 장판 크기가 `_attackAreaRadius` 기준으로 `_attackRange`보다 넓게 표시되는지 확인
+- [ ] 장판이 뜬 상태에서 플레이어가 `_attackAreaRadius` 범위 밖으로 이동하면 공격이 빗나가는지(콘솔에 "빗나감" 로그) 확인
+- [ ] 장판 스프라이트가 현재 자리표시자(빨간 반투명 원)로 표시되는지 확인 — 정식 장판 아트로 교체 필요
 - [ ] 공격 쿨타임(`_attackInterval`, 기본 1.5초) 동안에는 몬스터가 사거리 안에서 물러나지 않고 가만히 대기하는지 확인
 - [ ] 추후 아령(돌진)/가위(범위 공격) 등 몬스터별 공격 기믹을 추가하고 싶다면 해당 `EnemyXxx.cs`에서 `PerformAttack()`을 오버라이드
 
