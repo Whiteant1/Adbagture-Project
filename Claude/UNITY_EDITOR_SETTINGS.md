@@ -20,6 +20,11 @@
 | Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `_attackRange*2`로 스케일 조정됨 | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), Collider 없음, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) |
-| StatusEffectBar | Screen Space | 300 × 100 | `Canvas_ScreenSpace` 하위, 하단 중앙 고정(bottom-anchor, 바닥에서 190px 위 — `UI_Inventory`의 닫힘 peek 높이 160px보다 위). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬 |
+| StatusEffectBar | Screen Space | 300 × 100 | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬 |
 | Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 |
 | Prefab_StatusEffectIcon/RemainingTimeText | Screen Space | 40 × 24 | 아이콘 우하단 정렬, 남은 지속시간(초)을 정수로 표시 |
+
+## StatusEffectBar 인벤토리 연동 수정
+- [ ] `StatusEffectBar`를 `Canvas_ScreenSpace` 직계 자식에서 `UI_Inventory`(Panel_Inventory) 자식으로 재배치(하이어라키에서 드래그) — `CompartmentUI._panelRectTransform`이 움직이는 대상 자체의 자식이 돼야 슬라이드에 같이 딸려 올라감
+- [ ] `StatusEffectBar`의 RectTransform Anchor를 `(0.5, 1)`/Pivot `(0.5, 0)`으로 변경(패널 상단 중앙 기준), Anchored Position `(0, 20)`으로 설정 — 패널이 닫혀있든 열려있든 항상 패널의 "위" 바로 위에 위치
+- [ ] `UI_Inventory`(또는 그 상위)에 `RectMask2D`/`Mask`가 붙어있는지 확인 — 있다면 패널 rect 바깥(위쪽)에 위치한 `StatusEffectBar`가 가려질 수 있으므로 마스크 대상에서 제외하거나 마스크 없는 별도 부모로 조정
