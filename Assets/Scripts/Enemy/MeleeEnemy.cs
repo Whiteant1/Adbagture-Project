@@ -69,7 +69,10 @@ namespace Adbagture.Enemy
                     break;
 
                 case State.Telegraph:
-                    // 빨간 장판으로 공격 범위를 예고하는 동안은 제자리에 멈춰 있음
+                    // 빨간 장판으로 공격 범위를 예고하는 동안은 제자리에 멈춰 있어야 함.
+                    // Dynamic Rigidbody2D라 플레이어/다른 몬스터와 부딪히면 속도가 남아 밀려날 수 있어 매 틱 강제로 0으로 고정.
+                    _rigidbody.linearVelocity = Vector2.zero;
+
                     if (Time.time >= _telegraphEndTime)
                     {
                         ExecuteAttack();
