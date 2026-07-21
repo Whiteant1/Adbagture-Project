@@ -174,3 +174,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 856dc43 | MeleeEnemy에 _attackAreaRadius(기본 4.5) 필드 추가로 탐지용 _attackRange(예고 시작 거리)와 실제 데미지 판정/장판 크기를 분리 - 장판이 탐지 사거리보다 넓은 영역을 공격하도록 변경 |
 | d22cfac | MeleeEnemy.Telegraph 상태에서 매 FixedUpdate 틱마다 _rigidbody.linearVelocity를 0으로 고정 - Dynamic Rigidbody2D가 충돌 임펄스로 밀려 공격 예고 중에도 미끄러지던 문제 수정 |
 | 94ba929 | 상태이상 시스템(Wet/ZipperTangle/Torn) 추가: PlayerStatusEffects + PlayerController.MoveSpeedMultiplier/PlayerCombatStats.AttackSpeedMultiplier 배율 훅, FrontPocketManager.RemoveRandomItem, MeleeEnemy.PerformAttack이 명중 여부(bool)를 반환하도록 변경해 EnemyWaterBottle(Wet)/EnemyScissors(확률적 Torn) 연결, StatusEffectBarUI/StatusEffectIconUI로 인벤토리 위 상태이상 아이콘 표시. ZipperTangle은 담당 몬스터 미정 |
+| db415ff | 상태이상 시스템 에디터 수동 설정 반영: GameScene Player에 PlayerStatusEffects 추가, StatusEffectBar/Prefab_StatusEffectIcon 제작 및 연결, 완료된 체크리스트 정리 |
