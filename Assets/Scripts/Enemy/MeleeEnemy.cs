@@ -113,19 +113,20 @@ namespace Adbagture.Enemy
             _state = State.Chase;
         }
 
-        // 공격 판정 본체. 돌진/범위 공격 등 기믹이 있는 몬스터는 이 메서드를 오버라이드해서 구현
-        protected virtual void PerformAttack()
+        // 공격 판정 본체. 돌진/범위 공격 등 기믹이 있는 몬스터는 이 메서드를 오버라이드해서 구현.
+        // 반환값은 실제로 Player를 맞췄는지 여부 - 상태이상처럼 "명중 시에만" 추가로 적용해야 하는 하위 클래스가 참고
+        protected virtual bool PerformAttack()
         {
             if (!TryGetPlayer(out Transform playerTransform))
             {
-                return;
+                return false;
             }
 
             float distance = Vector2.Distance(_rigidbody.position, playerTransform.position);
             if (distance > _attackAreaRadius)
             {
                 Debug.Log($"{name}의 공격이 빗나감 (Player가 장판 범위를 벗어남)");
-                return;
+                return false;
             }
 
             PlayerHealth playerHealth = playerTransform.GetComponent<PlayerHealth>();
@@ -134,6 +135,8 @@ namespace Adbagture.Enemy
                 playerHealth.TakeDamage(_attackPower);
                 Debug.Log($"{name}이(가) Player를 공격함 ({_attackPower} 피해)");
             }
+
+            return true;
         }
     }
 }

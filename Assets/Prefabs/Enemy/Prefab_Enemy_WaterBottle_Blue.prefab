@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8627102828387662194}
   - component: {fileID: 2529619710982458914}
   - component: {fileID: 7637241996620833353}
-  - component: {fileID: -993754237962009807}
+  - component: {fileID: 211617128507890780}
   m_Layer: 0
   m_Name: Prefab_Enemy_WaterBottle_Blue
   m_TagString: Enemy
@@ -181,7 +181,7 @@ MonoBehaviour:
   _telegraphDuration: 1
   _attackInterval: 1.5
   _telegraphPrefab: {fileID: 253584768286269472, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
---- !u!95 &-993754237962009807
+--- !u!95 &211617128507890780
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -191,7 +191,7 @@ Animator:
   m_GameObject: {fileID: 7625415373699484690}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e29bfa2ce5ce00e48978148e57a8c3e4, type: 2}
+  m_Controller: {fileID: 22100000, guid: 61e4719922d097048a928f0aa3e6f614, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

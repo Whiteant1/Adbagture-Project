@@ -79,6 +79,37 @@ namespace Adbagture.Item
             return false;
         }
 
+        // Torn 상태이상이 확률 판정에 성공했을 때 호출 - 채워진 슬롯 중 하나를 무작위로 골라 1개 제거
+        public bool RemoveRandomItem()
+        {
+            ItemStack[] stacks = GetStacks();
+            List<int> occupiedIndices = new List<int>();
+
+            for (int i = 0; i < stacks.Length; i++)
+            {
+                if (stacks[i] != null)
+                {
+                    occupiedIndices.Add(i);
+                }
+            }
+
+            if (occupiedIndices.Count == 0)
+            {
+                return false;
+            }
+
+            int index = occupiedIndices[UnityEngine.Random.Range(0, occupiedIndices.Count)];
+            stacks[index].Count--;
+
+            if (stacks[index].Count <= 0)
+            {
+                stacks[index] = null;
+            }
+
+            OnFrontPocketChanged?.Invoke();
+            return true;
+        }
+
         public void SetSlot(int index, ItemStack stack)
         {
             GetStacks()[index] = stack;

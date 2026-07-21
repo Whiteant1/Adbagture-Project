@@ -16,8 +16,11 @@ namespace Adbagture.Player
         private float _attackSpeedBonus;
         private float _critChanceBonus;
 
+        // ZipperTangle 등 공격속도 디버프가 적용하는 배율(PlayerStatusEffects가 매 프레임 갱신, 기본 1)
+        public float AttackSpeedMultiplier { get; set; } = 1f;
+
         public float AttackPower => _baseAttackPower + _attackPowerBonus;
-        public float AttacksPerSecond => Mathf.Max(0.01f, _baseAttacksPerSecond + _attackSpeedBonus);
+        public float AttacksPerSecond => Mathf.Max(0.01f, (_baseAttacksPerSecond + _attackSpeedBonus) * AttackSpeedMultiplier);
         public float CritChance => Mathf.Clamp01(_baseCritChance + _critChanceBonus);
         public float CritDamageMultiplier => _critDamageMultiplier;
 

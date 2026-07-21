@@ -22,6 +22,9 @@ namespace Adbagture.Player
         private Vector2 _moveInput;
         private float _lastMovingTime = float.NegativeInfinity;
 
+        // Wet 등 이동속도 디버프가 적용하는 배율(PlayerStatusEffects가 매 프레임 갱신, 기본 1)
+        public float MoveSpeedMultiplier { get; set; } = 1f;
+
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody2D>();
@@ -68,7 +71,7 @@ namespace Adbagture.Player
         // 타일맵 콜라이더와의 충돌 처리를 위해 물리 갱신 주기에 맞춰 이동시킴
         private void FixedUpdate()
         {
-            Vector2 targetPosition = _rigidbody.position + _moveInput * (_moveSpeed * Time.fixedDeltaTime);
+            Vector2 targetPosition = _rigidbody.position + _moveInput * (_moveSpeed * MoveSpeedMultiplier * Time.fixedDeltaTime);
             _rigidbody.MovePosition(targetPosition);
         }
     }

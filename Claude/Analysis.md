@@ -37,6 +37,13 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 - **Player 공격** (`Assets/Scripts/Player/PlayerAttack.cs`, `SwordProjectile.cs`)
   - `PlayerAttack`: New Input System의 `Player/Attack` 액션(마우스 좌클릭/터치/게임패드 버튼)이 발생하면, 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 공격 방향을 계산하고 `SwordProjectile`을 생성. `_attacksPerSecond`(초당 공격 가능 횟수, 기본 1)로 공격 속도를 제한하며, `Time.time`이 `_nextAttackTime`을 넘기 전까지는 공격이 무시됨.
   - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출. 적을 맞춰도 스스로 파괴되지 않고 관통하며 계속 날아감(`_lifetime` 경과 시에만 자동 파괴). 이미 피해를 준 적은 `_hitEnemies`(`HashSet<Enemy>`)에 기록해 같은 적을 중복 히트하지 않고, 다른 적은 계속 관통하며 각각 한 번씩만 맞춤.
+- **Player 상태이상** (`Assets/Scripts/Player/StatusEffectType.cs`, `PlayerStatusEffects.cs`, `Assets/Scripts/UI/StatusEffectIconUI.cs`, `StatusEffectBarUI.cs`)
+  - `StatusEffectType`(enum): `Wet`(이동속도 감소)/`ZipperTangle`(공격속도 감소)/`Torn`(확률적 앞주머니 아이템 삭제) 3종. `PlayerStatusEffects`가 각 상태이상의 지속시간을 관리하는 유일한 컴포넌트(`PlayerController`/`PlayerCombatStats`와 같은 오브젝트에 부착, `[RequireComponent]`로 강제). 각 상태이상은 `_wetEndTime` 등 `Time.time` 기준 종료 시각 하나만 저장하는 방식으로 지속시간을 추적(`MeleeEnemy._telegraphEndTime`과 동일한 관례) — 코루틴 대신 `Update()`에서 매 프레임 `Time.time`과 비교. 같은 상태이상이 다시 걸리면 스택이 쌓이지 않고 종료 시각만 다시 미래로 갱신됨(Refresh, 효과 강도는 고정).
+  - `ApplyStatusEffect(StatusEffectType)`: 몬스터 등 외부에서 상태이상을 걸 때 호출하는 유일한 진입점. `GetRemainingDuration(StatusEffectType)`: 0 이하면 비활성, UI가 매 프레임 폴링해서 아이콘 표시/제거 여부와 잔여시간을 읽어감(이벤트 구독 없이 `HealthBarUI`와 동일한 폴링 관례).
+  - Wet/ZipperTangle은 `PlayerController.MoveSpeedMultiplier`/`PlayerCombatStats.AttackSpeedMultiplier`(둘 다 신규 추가된 `{ get; set; } = 1f;` 프로퍼티)에 배율을 매 프레임 대입하는 방식으로 구현 - 두 컴포넌트는 배율값만 들고 있고 지속시간 판단은 전혀 하지 않음(관심사 분리). `PlayerController.FixedUpdate`의 이동 계산과 `PlayerCombatStats.AttacksPerSecond` getter가 각각 이 배율을 곱함.
+  - Torn은 상태이상이 활성화된 동안 `_tornTickInterval`(기본 1초)마다 `_tornChancePerTick`(기본 20%) 확률을 굴려 성공하면 `FrontPocketManager.RemoveRandomItem()`(신규 추가, 채워진 슬롯 중 무작위 하나를 골라 개수 1 차감, 0이 되면 슬롯을 `null`로 비움)을 호출. 이미 활성 상태에서 다시 걸리면 종료 시각만 늘어나고 다음 틱까지 남은 시간은 그대로 유지됨(틱 스케줄 리셋 안 함).
+  - 실제로 상태이상을 유발하는 몬스터는 `MeleeEnemy.PerformAttack()`이 `bool`(명중 여부)을 반환하도록 변경된 것을 이용해 하위 클래스가 오버라이드: `EnemyWaterBottle`은 명중 시 항상 `Wet`, `EnemyScissors`는 명중 시 `_tornDebuffChance`(기본 50%) 확률로만 `Torn`을 부여. `ZipperTangle`은 아직 담당 몬스터가 정해지지 않아 미연결 상태(API만 존재).
+  - UI는 `StatusEffectBarUI`(인벤토리 패널 위, Screen Space)가 `_iconEntries`(`StatusEffectType` → `Sprite` 매핑 배열)를 기준으로 매 프레임 `PlayerStatusEffects.GetRemainingDuration`을 폴링해 활성 상태이상만 `StatusEffectIconUI` 아이콘으로 동적 생성/제거하고 잔여시간(초)을 표시. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "상태이상 시스템" 항목 참고.
 - **UI - Compartment** (`Assets/Scripts/UI/CompartmentUI.cs`)
   - `InputSystem_Actions`의 `Player/Inventory` 액션(`<Keyboard>/e`, 단순 Press)이 발생하면 패널을 토글. 기존 `Player/Interact` 액션(`<Keyboard>/e`, Hold)과 같은 키를 공유하므로 짧게 누르면 토글, 길게 누르면 상호작용이라는 구도가 됨(액션 이름 자체는 `Inventory`로 남아있음, 리네임하지 않음 — 아래 가방 컨셉 분리 참고).
   - `Awake()` 시점에 인스펙터에 배치된 위치를 '닫힘' 위치로 간주하고, 패널 높이(`RectTransform.rect.height`)에서 `_closedPeekHeight`(기본 160, `FrontPocketGrid` 한 줄이 살짝 보이는 높이)를 뺀 만큼 위로 올린 좌표를 '열림' 위치로 계산 (완전히 안 보이게 내리지 않고 앞주머니 줄만 화면 아래쪽에 걸쳐 보임). 토글 시 `Coroutine` + `AnimationCurve`로 두 위치 사이를 보간해 하단→상단 슬라이드 연출. `Time.unscaledDeltaTime` 사용으로 추후 패널 오픈 중 게임 일시정지 연출과도 호환.
@@ -78,6 +85,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 ## Pending Tasks (할 일)
 - (완료) 몬스터 AI 상태(FSM): `Enemy` 하위에 `MeleeEnemy`/`RangedEnemy` 두 갈래 추상 클래스로 정리됨. 위 Enemy 항목 참고. `MeleeEnemy`는 `EnemyWaterBottle`, `RangedEnemy`는 `EnemyProteinScoop`으로 각각 프리팹까지 제작 완료. 남은 확인 항목은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "몬스터 AI FSM" 체크리스트 참고(특히 `EnemyProteinScoop` 관련 프리팹은 에디터 밖에서 만들어져 첫 임포트 확인이 필요함).
 - (예정) 보스 몬스터: 보스마다 `Enemy` 바로 하위에 별도 클래스로 두기로 논의됨(스킬 등 행동이 보스마다 크게 갈릴 것으로 예상되어 `MeleeEnemy`/`RangedEnemy`처럼 공유 로직을 위한 중간 추상 클래스는 만들지 않음). 실제 보스 로직/프리팹은 아직 착수 전.
+- (일부 완료) 상태이상: `Wet`/`ZipperTangle`/`Torn` 시스템(`PlayerStatusEffects`) 자체는 구현 완료, `EnemyWaterBottle`(Wet)/`EnemyScissors`(확률적 Torn)까지 연결됨. `ZipperTangle`은 담당 몬스터가 아직 정해지지 않아 API만 존재하고 어떤 몬스터에도 연결되지 않은 상태 - 담당 몬스터가 정해지면 위 Player 상태이상 항목 참고해서 연결 필요. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "상태이상 시스템" 체크리스트 참고.
 
 ## Change History
 | Commit | Description |
