@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24747a2403c647fcb90662278bbfc068, type: 3}
   m_Name: Book
-  m_EditorClassIdentifier:
-  _itemIcon: {fileID: 0}
+  m_EditorClassIdentifier: 
+  _itemIcon: {fileID: -6241895079290320083, guid: 077a0d0bd43737e4690a78e786fc5b1c, type: 3}
   _isStackable: 1
   _attackSpeedBonus: 0.5

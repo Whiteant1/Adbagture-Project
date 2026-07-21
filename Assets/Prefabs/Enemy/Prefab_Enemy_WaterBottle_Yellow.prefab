@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8627102828387662194}
   - component: {fileID: 2529619710982458914}
   - component: {fileID: 7637241996620833353}
+  - component: {fileID: 6184789131363252736}
   m_Layer: 0
   m_Name: Prefab_Enemy_WaterBottle_Yellow
   m_TagString: Enemy
@@ -82,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 0.4764151, b: 0.4764151, a: 1}
@@ -179,3 +180,25 @@ MonoBehaviour:
   _telegraphDuration: 0.5
   _attackInterval: 1.5
   _telegraphPrefab: {fileID: 253584768286269472, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
+--- !u!95 &6184789131363252736
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7625415373699484690}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

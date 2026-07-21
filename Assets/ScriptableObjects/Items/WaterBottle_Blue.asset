@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735220636cec46279ee6938d5dcfa03b, type: 3}
+  m_Name: WaterBottle_Blue
+  m_EditorClassIdentifier: 
+  _itemIcon: {fileID: 3464360351886183547, guid: 7a873ba873fe2b142981696c81e5817d, type: 3}
+  _isStackable: 1
+  _healAmount: 5

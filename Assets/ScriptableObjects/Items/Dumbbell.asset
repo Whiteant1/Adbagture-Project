@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ee30f93decc94a9ab77f3d3aa32e6bef, type: 3}
   m_Name: Dumbbell
-  m_EditorClassIdentifier:
-  _itemIcon: {fileID: 0}
+  m_EditorClassIdentifier: 
+  _itemIcon: {fileID: -1144956463951300222, guid: b45f40990a23c104ebe16f50e0320044, type: 3}
   _isStackable: 1
   _attackPowerBonus: 3

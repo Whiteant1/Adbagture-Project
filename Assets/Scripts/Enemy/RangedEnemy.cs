@@ -82,6 +82,7 @@ namespace Adbagture.Enemy
         private void FireAt(Vector3 targetPosition)
         {
             _nextAttackTime = Time.time + _attackInterval;
+            PlayAttackAnimation();
 
             Vector2 direction = ((Vector2)targetPosition - _rigidbody.position).normalized;
             EnemyProjectile projectile = Instantiate(_projectilePrefab, transform.position, Quaternion.identity);

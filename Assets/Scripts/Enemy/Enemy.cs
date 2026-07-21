@@ -9,6 +9,8 @@ namespace Adbagture.Enemy
     [RequireComponent(typeof(Collider2D))]
     public abstract class Enemy : MonoBehaviour, IHealthProvider
     {
+        private static readonly int AttackTrigger = Animator.StringToHash("Attack");
+
         [SerializeField] protected float _maxHealth = 10f;
         [SerializeField] protected float _moveSpeed = 2f;
         [SerializeField] protected float _attackPower = 1f;
@@ -17,6 +19,7 @@ namespace Adbagture.Enemy
         protected float _currentHealth;
 
         private PlayerController _player;
+        private Animator _animator;
 
         public event Action<Enemy> OnDied;
 
@@ -28,6 +31,18 @@ namespace Adbagture.Enemy
         protected virtual void Awake()
         {
             _currentHealth = _maxHealth;
+            _animator = GetComponent<Animator>();
+        }
+
+        // 공격 모션 재생(Attack Trigger). MeleeEnemy는 장판 예고 시작 시점에, RangedEnemy는 투사체 발사 시점에 호출.
+        // Animator가 없는 몬스터(EnemyDummy 등)는 조용히 무시됨 - Idle 애니메이션은 컨트롤러의 기본 상태로만 표현되고
+        // 별도 파라미터가 필요 없어 Attack Trigger 하나만 있으면 됨(Attack 상태 종료 시 Exit Time으로 자동 복귀).
+        protected void PlayAttackAnimation()
+        {
+            if (_animator != null)
+            {
+                _animator.SetTrigger(AttackTrigger);
+            }
         }
 
         // 플레이어를 추적/조준해야 하는 하위 클래스(MeleeEnemy, RangedEnemy 등)가 공통으로 쓰는 지연 캐싱 조회.

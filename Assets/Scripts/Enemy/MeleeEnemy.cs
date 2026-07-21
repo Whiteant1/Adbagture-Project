@@ -85,6 +85,7 @@ namespace Adbagture.Enemy
         {
             _state = State.Telegraph;
             _telegraphEndTime = Time.time + _telegraphDuration;
+            PlayAttackAnimation();
 
             if (_telegraphPrefab != null)
             {
