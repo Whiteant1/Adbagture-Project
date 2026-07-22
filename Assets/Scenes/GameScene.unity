@@ -1103,7 +1103,7 @@ MonoBehaviour:
     TargetRoomCount: 10
     MinSpecialRoomDistance: 2
     TentRoomCount: 0
-    RoomSpacing: 23
+    RoomSpacing: 24
     Seed: 0
   _startRoomPrefabs:
     _deadEndPrefabs:
