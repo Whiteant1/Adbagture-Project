@@ -186,3 +186,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | a3d300c | flooring_main1 타일 슬라이스 에셋 16개 및 Room 프리팹(Boss/Normal 4종)/Main Palette/GameScene 타일맵 에디터 작업 반영 |
 | f4909ca | SceneTransitionManager 추가(Singleton, LoadGameScene), MainScene Button_Start OnClick 연결 및 EditorBuildSettings.asset에 MainScene/GameScene 등록(에디터 반영) |
 | 8b22afe | AudioManager(BGM/SFX 볼륨, PlayerPrefs 저장) 및 SettingsPanelUI(볼륨 슬라이더+해상도 드롭다운) 추가, MainScene에 AudioManager 오브젝트 배치(에디터 반영) |
+| b41f896 | Panel_Settings 설정 창 UI 직접 제작(Title/BGM·SFX Slider/해상도 이전·다음 버튼+값 텍스트/Close 버튼), Button_Option 연결, SettingsPanelUI 해상도 컨트롤을 Dropdown에서 이전/다음 버튼 방식으로 변경(에디터 반영) |
