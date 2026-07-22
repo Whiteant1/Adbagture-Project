@@ -47,6 +47,11 @@ namespace Adbagture.Manager
                 return;
             }
 
+            // MainScene -> GameScene 전환에도 살아남아야 볼륨/재생 상태가 끊기지 않음.
+            // GameScene을 곧바로 Play해도 동작하도록 GameScene에도 동일한 AudioManager를 배치해두면,
+            // 이 경우엔 그게 살아남은 인스턴스가 되어 정상 동작함.
+            DontDestroyOnLoad(gameObject);
+
             _bgmVolume = PlayerPrefs.GetFloat(BgmVolumeKey, 1f);
             _sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
             _bgmSource.volume = _bgmVolume;
