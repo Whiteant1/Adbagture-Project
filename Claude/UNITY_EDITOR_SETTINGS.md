@@ -50,18 +50,11 @@
 - [ ] 실제 BGM/SFX 오디오 클립(`.wav`/`.mp3` 등)이 아직 없음 — 확보되면 `AudioManager.PlayBgm(AudioClip)`/`PlaySfx(AudioClip)`을 호출하는 곳(메인 메뉴 BGM 시작, 버튼 클릭음 등)을 연결해야 실제로 소리가 남
 
 ## Panel_Settings (설정 창: BGM/SFX 볼륨 + 해상도)
-- `Assets/Scripts/UI/SettingsPanelUI.cs`가 슬라이더 2개(BGM/SFX)와 해상도 `TMP_Dropdown` 하나를 제어. 위 UI 규격 치트시트의 `Panel_Settings` 관련 행 참고. UI 하이어라키(Slider/Dropdown 내부 구조)는 Unity 기본 UI 생성 메뉴(`GameObject > UI > Slider`, `GameObject > UI > Dropdown - TextMeshPro`)로 만드는 게 안전해 이 파일은 직접 만들지 않음 — 아래 순서대로 수동 제작 필요.
-- [ ] `MainScene`의 `Canvas` 하위에 `Panel_Settings`(900×700, 배경 반투명 `Image`) 생성, 기본 비활성(`Is Active` 꺼짐)
-- [ ] `Panel_Settings`에 `SettingsPanelUI` 컴포넌트 부착
-- [ ] `Text_Title`(TMP, "Settings") 추가
-- [ ] `GameObject > UI > Slider`로 BGM용 Slider 생성(`Panel_Settings` 하위, 이름 `Slider_Bgm`), `Min Value` 0 / `Max Value` 1 / `Whole Numbers` 꺼짐. 옆에 라벨 텍스트("BGM Volume") 배치
-- [ ] 같은 방식으로 SFX용 `Slider_Sfx` 생성, 옆에 라벨 텍스트("SFX Volume")
-- [ ] `GameObject > UI > Dropdown - TextMeshPro`로 `Dropdown_Resolution` 생성(`Panel_Settings` 하위), 옆에 라벨 텍스트("Resolution") — 목록 항목은 `SettingsPanelUI.Awake()`가 런타임에 `Screen.resolutions` 기준으로 자동 채우므로 에디터에서 미리 Options를 넣을 필요 없음
-- [ ] `Button_Close`(200×70, "Close") 추가
-- [ ] `Panel_Settings`(`SettingsPanelUI`) Inspector에서 `_bgmSlider`=`Slider_Bgm`, `_sfxSlider`=`Slider_Sfx`, `_resolutionDropdown`=`Dropdown_Resolution` 연결
-- [ ] `Slider_Bgm`의 `On Value Changed (Single)`에 `Panel_Settings`(`SettingsPanelUI`) → `OnBgmSliderChanged` 연결
-- [ ] `Slider_Sfx`의 `On Value Changed (Single)`에 `Panel_Settings`(`SettingsPanelUI`) → `OnSfxSliderChanged` 연결
-- [ ] `Dropdown_Resolution`의 `On Value Changed (Int32)`에 `Panel_Settings`(`SettingsPanelUI`) → `OnResolutionChanged` 연결
-- [ ] `Button_Close`의 `On Click ()`에 `Panel_Settings` → `GameObject.SetActive` (Bool 인자 `false`) 연결
-- [ ] `MainScene`의 기존 `Button_Option`(현재 OnClick 비어있음)의 `On Click ()`에 `Panel_Settings` → `GameObject.SetActive` (Bool 인자 `true`) 연결
-- [ ] Play 모드에서 `Button_Option` → 패널 열림 → BGM/SFX 슬라이더 조작 시 값 유지(재실행 후에도 `PlayerPrefs`로 복원되는지), 해상도 드롭다운 선택 시 실제 창 크기가 바뀌는지 확인
+- `Assets/Scripts/UI/SettingsPanelUI.cs`가 슬라이더 2개(BGM/SFX)와 해상도 이전/다음 버튼(`TMP_Dropdown` 대신 채택 — Dropdown의 Template/Viewport/Content/Item 중첩 구조는 손으로 직접 만들기엔 오류 위험이 커서 이전/다음 버튼 + 값 표시 텍스트로 단순화)을 제어. `Panel_Settings`와 그 안의 `Text_Title`/`Label_Bgm`/`Slider_Bgm`(Background+Fill Area+Fill+Handle Slide Area+Handle 풀 구조)/`Label_Sfx`/`Slider_Sfx`/`Label_Resolution`/`Button_ResolutionPrev`/`Text_ResolutionValue`/`Button_ResolutionNext`/`Button_Close`까지 전부 `MainScene.unity` 파일을 직접 수정해 반영 완료(코드로 `SettingsPanelUI` 필드 연결, `Button_Option.OnClick`도 `Open()`으로 연결됨). 위 UI 규격 치트시트의 `Panel_Settings` 관련 행 참고.
+- [ ] 에디터에서 `MainScene`을 열어 `Canvas` 하위에 `Panel_Settings`(비활성 상태로 보임, 하이어라키에서 선택하면 Scene 뷰에 표시됨)와 그 안의 위 오브젝트들이 정상적으로 보이는지 확인
+- [ ] `Panel_Settings`(`SettingsPanelUI`) Inspector에서 `_bgmSlider`/`_sfxSlider`/`_resolutionValueText` 필드가 비어있지 않은지 확인
+- [ ] Play 모드에서 `Button_Option` 클릭 → 패널이 화면 중앙에 열리는지 확인
+- [ ] BGM/SFX 슬라이더를 움직여 값이 바뀌는지, Play 모드를 껐다 켜도(`PlayerPrefs`로 저장되므로) 마지막 값이 유지되는지 확인
+- [ ] `<`/`>` 버튼으로 해상도 값 텍스트가 순환하는지, 실제 창 크기가 바뀌는지 확인
+- [ ] `Button_Close`로 패널이 닫히는지 확인
+- 슬라이더/버튼은 스프라이트 없이 단색 사각형(placeholder, `Prefab_AttackTelegraph`와 같은 관례)으로 제작됨 — 실제 아트가 정해지면 `Background`/`Fill`/`Handle`/버튼 `Image`의 `Sprite`만 에디터에서 교체하면 됨(기능 코드 변경 불필요)
