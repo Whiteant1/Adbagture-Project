@@ -196,3 +196,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 7aa3cfe | RoomGenerationSettings.TentRoomCount 추가로 던전당 텐트 방 개수 조절 가능(RoomGraphGenerator가 Tent 배치를 해당 횟수만큼 반복 호출) |
 | 6e9485b | DungeonGenerator._cellSize를 RoomGenerationSettings.RoomSpacing으로 이동해 방과 방 사이 거리를 다른 생성 설정과 한 곳에서 조절 가능하게 함(GameScene 기존 값 24 유지) |
 | f2cb7c2 | Prefab_Door 스프라이트 타일링 방식 에디터 조정 반영 |
+| 7a32a06 | flooring_main1 스프라이트 Pixels Per Unit 조정(15->16), Prefab_Room_Boss 타일 편집, GameScene RoomSpacing 값 조정(23->24) - 에디터 작업 반영 |
