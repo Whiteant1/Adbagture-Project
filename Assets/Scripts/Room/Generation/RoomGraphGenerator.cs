@@ -44,9 +44,14 @@ namespace Adbagture.Room.Generation
                 return false;
             }
 
-            if (!TryPlaceSpecialRoom(graph, settings, random, RoomType.Tent))
+            // TryPlaceSpecialRoom은 branchOrigins에서 이미 배치된 Boss/Tent 칸을 제외하므로,
+            // 여러 번 호출해도 각 Tent가 서로 다른 막다른 경로로 배치됨.
+            for (int i = 0; i < settings.TentRoomCount; i++)
             {
-                return false;
+                if (!TryPlaceSpecialRoom(graph, settings, random, RoomType.Tent))
+                {
+                    return false;
+                }
             }
 
             return TryFillNormalRooms(graph, settings, random);

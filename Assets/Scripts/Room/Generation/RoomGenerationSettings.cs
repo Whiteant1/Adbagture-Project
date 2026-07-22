@@ -14,6 +14,9 @@ namespace Adbagture.Room.Generation
         [UnityEngine.Tooltip("특수 방(Boss/Tent)이 분기 지점으로부터 떨어져야 하는 최소 칸 수")]
         public int MinSpecialRoomDistance = 2;
 
+        [UnityEngine.Tooltip("Tent(텐트) 방 개수 (Boss는 항상 1개)")]
+        public int TentRoomCount = 1;
+
         [UnityEngine.Tooltip("0이면 매번 랜덤 시드 사용")]
         public int Seed = 0;
     }
