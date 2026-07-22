@@ -285,7 +285,7 @@ BlendTree:
     m_DirectBlendParameter: MoveX
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: b97c90fe808ec7043a7e997ebb646434, type: 2}
+    m_Motion: {fileID: 7400000, guid: bd1813335af8e2c40a42edf9120f421d, type: 2}
     m_Threshold: 0.14285715
     m_Position: {x: 0.71, y: 0.71}
     m_TimeScale: 1
@@ -293,7 +293,7 @@ BlendTree:
     m_DirectBlendParameter: MoveX
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: c0e93f2def250c0498d1df1a595e9f6c, type: 2}
+    m_Motion: {fileID: 7400000, guid: 63ce2d1a6b4fb634d93a7cc0e6dc8f1e, type: 2}
     m_Threshold: 0.2857143
     m_Position: {x: 0, y: 1}
     m_TimeScale: 1
@@ -301,7 +301,7 @@ BlendTree:
     m_DirectBlendParameter: MoveX
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 1f4d72e255886ff418795826f80b4784, type: 2}
+    m_Motion: {fileID: 7400000, guid: 167510aac02763f438a4e9b98a175fee, type: 2}
     m_Threshold: 0.42857143
     m_Position: {x: -0.71, y: 0.71}
     m_TimeScale: 1
