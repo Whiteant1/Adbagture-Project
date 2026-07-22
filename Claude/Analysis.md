@@ -84,11 +84,16 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 
 - **Scene 전환** (`Assets/Scripts/Manager/SceneTransitionManager.cs`)
   - `Singleton<SceneTransitionManager>`. `MainScene`(신규 메인 메뉴 씬, `Button_Start`/`Button_Option`/`Text_Title` 구성)의 `Button_Start.OnClick`에 연결된 `LoadGameScene()`이 `SceneManager.LoadScene(_gameSceneName)`(기본값 "GameScene")을 호출해 `GameScene`으로 전환. `MainScene` 오브젝트 배치/OnClick 연결/`EditorBuildSettings.asset`(`MainScene`→`GameScene` 순서로 등록, 파일이 존재하지 않던 옛 `SampleScene` 참조 제거)은 `.unity`/`.asset` 파일을 직접 수정해 반영됨 — 에디터에서 실제로 정상 동작하는지 확인 필요, 체크리스트는 `Claude/UNITY_EDITOR_SETTINGS.md`의 "MainScene → GameScene 전환" 항목 참고.
+- **오디오 / 설정 창** (`Assets/Scripts/Manager/AudioManager.cs`, `Assets/Scripts/UI/SettingsPanelUI.cs`)
+  - `AudioManager`(`Singleton<AudioManager>`): `BgmVolume`/`SfxVolume`(0~1) 프로퍼티가 `PlayerPrefs`(`BgmVolume`/`SfxVolume` 키)에 즉시 저장·복원됨. BGM은 전용 `_bgmSource`(Loop 켜짐, `.volume`을 직접 배율로 사용)에 `PlayBgm(AudioClip, loop=true)`로 재생, SFX는 `_sfxSource`(볼륨 1 고정)에 `PlaySfx(AudioClip)`으로 `PlayOneShot(clip, _sfxVolume)`을 호출해 매 재생마다 배율을 넘김 — 같은 소스에서 두 값을 공유하면 한쪽 볼륨 조절이 다른 쪽까지 스케일해버리는 문제가 있어 `AudioSource`를 두 개(자식 `BgmSource`/`SfxSource`)로 분리함. `MainScene`에만 배치됨(현재 게임 내 오디오 클립이 없어 `GameScene`에는 아직 추가 안 함 — 아래 Pending Tasks 참고).
+  - `SettingsPanelUI`(`Panel_Settings`, `MainScene`의 `Canvas` 자식, `Button_Option`으로 열림): BGM/SFX 슬라이더 2개(`OnBgmSliderChanged`/`OnSfxSliderChanged`가 각각 `AudioManager.Instance.BgmVolume`/`SfxVolume`에 대입)와 해상도 `TMP_Dropdown` 하나. `Awake()`가 `Screen.resolutions`를 가로×세로 기준으로 중복 제거(주사율 차이 무시) + 해상도 큰 순 정렬해 드롭다운 옵션을 런타임에 채우고, 저장된 해상도(`PlayerPrefs` `ResolutionWidth`/`ResolutionHeight`, 없으면 현재 `Screen.width/height`)에 해당하는 항목을 선택 상태로 맞춤. `OnResolutionChanged(int)`가 `Screen.SetResolution(width, height, Screen.fullScreen)`(전체화면 여부는 건드리지 않고 유지) 호출 후 선택값을 `PlayerPrefs`에 저장. `OnEnable`에서 두 슬라이더 값을 `AudioManager`의 현재 값으로 `SetValueWithoutNotify` 동기화(패널을 다시 열 때마다 최신값 반영, 불필요한 이벤트 재발행 방지).
+  - UI 하이어라키(`Panel_Settings`와 그 안의 Slider/Dropdown/Button)는 Unity 기본 UI 생성 메뉴로 만들어야 해서 아직 없음 — 체크리스트는 `Claude/UNITY_EDITOR_SETTINGS.md`의 "Panel_Settings" 항목 참고.
 
 ## Pending Tasks (할 일)
 - (완료) 몬스터 AI 상태(FSM): `Enemy` 하위에 `MeleeEnemy`/`RangedEnemy` 두 갈래 추상 클래스로 정리됨. 위 Enemy 항목 참고. `MeleeEnemy`는 `EnemyWaterBottle`, `RangedEnemy`는 `EnemyProteinScoop`으로 각각 프리팹까지 제작 완료. 남은 확인 항목은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "몬스터 AI FSM" 체크리스트 참고(특히 `EnemyProteinScoop` 관련 프리팹은 에디터 밖에서 만들어져 첫 임포트 확인이 필요함).
 - (예정) 보스 몬스터: 보스마다 `Enemy` 바로 하위에 별도 클래스로 두기로 논의됨(스킬 등 행동이 보스마다 크게 갈릴 것으로 예상되어 `MeleeEnemy`/`RangedEnemy`처럼 공유 로직을 위한 중간 추상 클래스는 만들지 않음). 실제 보스 로직/프리팹은 아직 착수 전.
 - (일부 완료) 상태이상: `Wet`/`ZipperTangle`/`Torn` 시스템(`PlayerStatusEffects`) 자체는 구현 완료, `EnemyWaterBottle`(Wet)/`EnemyScissors`(확률적 Torn)까지 연결됨. `ZipperTangle`은 담당 몬스터가 아직 정해지지 않아 API만 존재하고 어떤 몬스터에도 연결되지 않은 상태 - 담당 몬스터가 정해지면 위 Player 상태이상 항목 참고해서 연결 필요. 에디터 설정은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "상태이상 시스템" 체크리스트 참고.
+- (예정) 오디오 클립 연결: `AudioManager`/`SettingsPanelUI` 인프라는 구현됐지만 실제 BGM/SFX 오디오 에셋이 아직 없어 소리가 전혀 나지 않음. 클립이 확보되면 메인 메뉴 BGM 시작 호출, 버튼 클릭음, 공격/피격/아이템 획득 등 SFX 호출 지점을 연결하고 `GameScene`에도 `AudioManager`(+`BgmSource`/`SfxSource`)를 배치해야 함(현재는 `MainScene`에만 있음).
 
 ## Change History
 | Commit | Description |
