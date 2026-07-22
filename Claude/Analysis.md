@@ -185,3 +185,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | db415ff | 상태이상 시스템 에디터 수동 설정 반영: GameScene Player에 PlayerStatusEffects 추가, StatusEffectBar/Prefab_StatusEffectIcon 제작 및 연결, 완료된 체크리스트 정리 |
 | a3d300c | flooring_main1 타일 슬라이스 에셋 16개 및 Room 프리팹(Boss/Normal 4종)/Main Palette/GameScene 타일맵 에디터 작업 반영 |
 | f4909ca | SceneTransitionManager 추가(Singleton, LoadGameScene), MainScene Button_Start OnClick 연결 및 EditorBuildSettings.asset에 MainScene/GameScene 등록(에디터 반영) |
+| 8b22afe | AudioManager(BGM/SFX 볼륨, PlayerPrefs 저장) 및 SettingsPanelUI(볼륨 슬라이더+해상도 드롭다운) 추가, MainScene에 AudioManager 오브젝트 배치(에디터 반영) |
