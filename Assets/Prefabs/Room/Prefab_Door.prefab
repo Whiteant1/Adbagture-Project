@@ -154,6 +154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.Door
   _spriteRenderer: {fileID: 8496708893252758872}
   _openAlpha: 0.3
+  _floorPatch: {fileID: 6113454873991442432}
 --- !u!1 &6322820263604687872
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,7 +182,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1048888614751299561}
@@ -235,7 +236,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2887505851958059071, guid: c1050f7e42080df4f95e61ad4440b351, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4bcd21f2a771cd4489a3c21f95acb41a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
