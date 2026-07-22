@@ -82,6 +82,9 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `RoomController.Initialize(Door[] doors)`(추가): 인스펙터에서 미리 door를 연결해둔 기존 수동 배치 방식은 그대로 유지하고, 프로시저럴 스폰 시에만 이 API로 런타임 주입하는 additive 변경.
   - 실제 방 타일맵 아트/프리팹(Start/Normal/Boss/Tent 타입별 `RoomController` 프리팹, N/E/S/W 문 소켓 위치)은 아직 없음 — Unity 에디터에서 수동 제작 필요, 체크리스트는 `Claude/UNITY_EDITOR_SETTINGS.md`의 "Room 프리팹 (DungeonGenerator)" 항목 참고.
 
+- **Scene 전환** (`Assets/Scripts/Manager/SceneTransitionManager.cs`)
+  - `Singleton<SceneTransitionManager>`. `MainScene`(신규 메인 메뉴 씬, `Button_Start`/`Button_Option`/`Text_Title` 구성)의 `Button_Start.OnClick`에 연결된 `LoadGameScene()`이 `SceneManager.LoadScene(_gameSceneName)`(기본값 "GameScene")을 호출해 `GameScene`으로 전환. `MainScene` 오브젝트 배치/OnClick 연결/`EditorBuildSettings.asset`(`MainScene`→`GameScene` 순서로 등록, 파일이 존재하지 않던 옛 `SampleScene` 참조 제거)은 `.unity`/`.asset` 파일을 직접 수정해 반영됨 — 에디터에서 실제로 정상 동작하는지 확인 필요, 체크리스트는 `Claude/UNITY_EDITOR_SETTINGS.md`의 "MainScene → GameScene 전환" 항목 참고.
+
 ## Pending Tasks (할 일)
 - (완료) 몬스터 AI 상태(FSM): `Enemy` 하위에 `MeleeEnemy`/`RangedEnemy` 두 갈래 추상 클래스로 정리됨. 위 Enemy 항목 참고. `MeleeEnemy`는 `EnemyWaterBottle`, `RangedEnemy`는 `EnemyProteinScoop`으로 각각 프리팹까지 제작 완료. 남은 확인 항목은 `Claude/UNITY_EDITOR_SETTINGS.md`의 "몬스터 AI FSM" 체크리스트 참고(특히 `EnemyProteinScoop` 관련 프리팹은 에디터 밖에서 만들어져 첫 임포트 확인이 필요함).
 - (예정) 보스 몬스터: 보스마다 `Enemy` 바로 하위에 별도 클래스로 두기로 논의됨(스킬 등 행동이 보스마다 크게 갈릴 것으로 예상되어 `MeleeEnemy`/`RangedEnemy`처럼 공유 로직을 위한 중간 추상 클래스는 만들지 않음). 실제 보스 로직/프리팹은 아직 착수 전.

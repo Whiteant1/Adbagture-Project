@@ -28,3 +28,10 @@
 - [ ] `StatusEffectBar`를 `Canvas_ScreenSpace` 직계 자식에서 `UI_Inventory`(Panel_Inventory) 자식으로 재배치(하이어라키에서 드래그) — `CompartmentUI._panelRectTransform`이 움직이는 대상 자체의 자식이 돼야 슬라이드에 같이 딸려 올라감
 - [ ] `StatusEffectBar`의 RectTransform Anchor를 `(0.5, 1)`/Pivot `(0.5, 0)`으로 변경(패널 상단 중앙 기준), Anchored Position `(0, 20)`으로 설정 — 패널이 닫혀있든 열려있든 항상 패널의 "위" 바로 위에 위치
 - [ ] `UI_Inventory`(또는 그 상위)에 `RectMask2D`/`Mask`가 붙어있는지 확인 — 있다면 패널 rect 바깥(위쪽)에 위치한 `StatusEffectBar`가 가려질 수 있으므로 마스크 대상에서 제외하거나 마스크 없는 별도 부모로 조정
+
+## MainScene → GameScene 전환 (SceneTransitionManager)
+- `Assets/Scripts/Manager/SceneTransitionManager.cs`(`Singleton<SceneTransitionManager>`)가 `LoadGameScene()`으로 `SceneManager.LoadScene(_gameSceneName)`(기본값 "GameScene") 호출. `MainScene.unity`에 `SceneTransitionManager` 오브젝트를 배치하고 `Button_Start.OnClick`을 여기 연결하는 작업까지 코드가 아니라 `.unity`/`EditorBuildSettings.asset` 파일을 직접 수정해 반영함(커브 팝업 미렌더링 문제로 `.unity`를 직접 고쳤던 `Effect_Pickup` 사례와 동일한 방식) — 에디터에서 열었을 때 아래 항목이 실제로 정상 반영됐는지 확인 필요.
+- [ ] `MainScene` 하이어라키 루트에 `SceneTransitionManager` 오브젝트가 보이고 `SceneTransitionManager` 컴포넌트(Inspector에 `Game Scene Name` = "GameScene")가 정상 부착되어 있는지 확인
+- [ ] `Button_Start`의 Inspector → `Button` 컴포넌트 → `On Click ()`에 `SceneTransitionManager.LoadGameScene`이 연결되어 있는지 확인(비어 보이면 하이어라키에서 `SceneTransitionManager` 오브젝트를 드래그해 다시 연결)
+- [ ] `File > Build Settings`에 `MainScene`(index 0)/`GameScene`(index 1)이 등록되어 있는지 확인 — 기존에 등록돼 있던 `SampleScene.unity`는 실제 파일이 존재하지 않는 오래된 참조라 제거하고 이 두 씬으로 교체함
+- [ ] Play 모드로 `MainScene`에서 `Start` 버튼을 눌러 `GameScene`으로 정상 전환되는지 확인
