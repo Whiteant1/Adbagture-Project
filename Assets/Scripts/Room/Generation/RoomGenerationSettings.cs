@@ -17,6 +17,9 @@ namespace Adbagture.Room.Generation
         [UnityEngine.Tooltip("Tent(텐트) 방 개수 (Boss는 항상 1개)")]
         public int TentRoomCount = 1;
 
+        [UnityEngine.Tooltip("방과 방 사이의 거리(그리드 셀 간격, world unit). 방 프리팹 자체 크기보다 작으면 방끼리 겹침")]
+        public float RoomSpacing = 26f;
+
         [UnityEngine.Tooltip("0이면 매번 랜덤 시드 사용")]
         public int Seed = 0;
     }

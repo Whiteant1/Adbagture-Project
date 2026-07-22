@@ -12,7 +12,6 @@ namespace Adbagture.Room
     public class DungeonGenerator : Singleton<DungeonGenerator>
     {
         [SerializeField] private RoomGenerationSettings _settings = new RoomGenerationSettings();
-        [SerializeField] private float _cellSize = 26f;
         [SerializeField] private RoomShapePrefabSet _startRoomPrefabs;
         [SerializeField] private RoomShapePrefabSet _normalRoomPrefabs;
         [SerializeField] private RoomController _bossRoomPrefab;
@@ -80,7 +79,7 @@ namespace Adbagture.Room
                 }
 
                 RoomController prefab = GetPrefab(entry.Value.Type, shape);
-                Vector3 worldPosition = new Vector3(entry.Key.x * _cellSize, entry.Key.y * _cellSize, 0f);
+                Vector3 worldPosition = new Vector3(entry.Key.x * _settings.RoomSpacing, entry.Key.y * _settings.RoomSpacing, 0f);
                 Quaternion rotation = Quaternion.Euler(0f, 0f, rotationDegrees);
                 RoomController room = Instantiate(prefab, worldPosition, rotation, transform);
 
