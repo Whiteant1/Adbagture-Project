@@ -16,18 +16,18 @@ namespace Adbagture.Enemy
         [SerializeField] private float _detectionRange = 6f;
         [SerializeField, Tooltip("이 거리 안에 들어오면 추적을 멈추고 장판 예고를 시작함(탐지용 사거리)")]
         private float _attackRange = 1.5f;
-        [SerializeField, Tooltip("실제로 데미지가 들어가는 범위(장판 크기). _attackRange보다 넓게 잡으면 장판 예고가 시작된 위치보다 더 넓은 영역을 공격함")]
-        private float _attackAreaRadius = 4.5f;
+        [SerializeField, Tooltip("_telegraphPrefab의 스프라이트/PolygonCollider2D 모양에 곱해지는 크기 배율(기본 1,1 = 프리팹에 그려진 원본 크기 그대로)")]
+        private Vector2 _attackAreaScale = Vector2.one;
         [SerializeField] private float _telegraphDuration = 0.5f;
         [SerializeField] private float _attackInterval = 1.5f;
-        [SerializeField, Tooltip("공격 전 정지 시 표시할 빨간 장판. 비워두면 시각 표시 없이 타이밍만 동작")]
-        private SpriteRenderer _telegraphPrefab;
+        [SerializeField, Tooltip("공격 전 정지 시 표시하고 실제 데미지 판정 모양으로도 쓰이는 장판. 스프라이트 모양이 곧 공격 범위이므로 반드시 지정해야 함(비워두면 항상 빗나감)")]
+        private AttackAreaTelegraph _telegraphPrefab;
 
         private Rigidbody2D _rigidbody;
         private State _state = State.Idle;
         private float _nextAttackTime;
         private float _telegraphEndTime;
-        private SpriteRenderer _activeTelegraph;
+        private AttackAreaTelegraph _activeTelegraph;
 
         protected override void Awake()
         {
@@ -96,19 +96,21 @@ namespace Adbagture.Enemy
             if (_telegraphPrefab != null)
             {
                 _activeTelegraph = Instantiate(_telegraphPrefab, transform.position, Quaternion.identity, transform);
-                _activeTelegraph.transform.localScale = new Vector3(_attackAreaRadius * 2f, _attackAreaRadius * 2f, 1f);
+                _activeTelegraph.transform.localScale = new Vector3(_attackAreaScale.x, _attackAreaScale.y, 1f);
             }
         }
 
         private void ExecuteAttack()
         {
+            // 판정에 _activeTelegraph의 모양(PolygonCollider2D)이 필요하므로 파괴하기 전에 먼저 판정한다.
+            PerformAttack();
+
             if (_activeTelegraph != null)
             {
                 Destroy(_activeTelegraph.gameObject);
                 _activeTelegraph = null;
             }
 
-            PerformAttack();
             _nextAttackTime = Time.time + _attackInterval;
             _state = State.Chase;
         }
@@ -122,8 +124,7 @@ namespace Adbagture.Enemy
                 return false;
             }
 
-            float distance = Vector2.Distance(_rigidbody.position, playerTransform.position);
-            if (distance > _attackAreaRadius)
+            if (_activeTelegraph == null || !_activeTelegraph.Contains(playerTransform.position))
             {
                 Debug.Log($"{name}의 공격이 빗나감 (Player가 장판 범위를 벗어남)");
                 return false;
