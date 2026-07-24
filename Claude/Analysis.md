@@ -198,3 +198,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | f2cb7c2 | Prefab_Door 스프라이트 타일링 방식 에디터 조정 반영 |
 | 7a32a06 | flooring_main1 스프라이트 Pixels Per Unit 조정(15->16), Prefab_Room_Boss 타일 편집, GameScene RoomSpacing 값 조정(23->24) - 에디터 작업 반영 |
 | 8717e8f | 북쪽 계열(North/NorthEast/NorthWest) 이동 애니메이션/스프라이트 수정, Assets/newsource에 나머지 방향 원본 스프라이트 시트(rucksack_animation_modified01) 추가 - 에디터 작업 반영 |
+| 88b8cd4 | MeleeEnemy 공격 판정을 원형 반지름(_attackAreaRadius)에서 스프라이트 모양 기반(AttackAreaTelegraph, PolygonCollider2D.OverlapPoint)으로 변경, _attackAreaScale 배율 필드 추가, ExecuteAttack이 장판 파괴 전에 PerformAttack을 먼저 호출하도록 순서 수정 |
