@@ -39,6 +39,11 @@
 - [ ] `Prefab_AttackTelegraph`의 스프라이트 Import Settings → `Physics Shape` 탭에서 원 모양대로 외곽선이 잡혀 있는지 확인(현재 `PolygonCollider2D`엔 19점짜리 원형 외곽선이 이미 자동 생성되어 있음 — Unity가 스프라이트 알파 모양으로 자동 생성한 것으로 보이며, 에디터에서 `Edit Collider`로 실제 형태가 원에 가까운지 육안 확인만 필요)
 - [ ] Play 모드에서 근접 몬스터가 공격 예고 후 판정 범위 안에 있을 때만 명중(Debug.Log로 "Player를 공격함"/"빗나감" 확인)하는지 테스트
 
+### 장판이 작게 시작해서 점점 커지는 연출 (AttackAreaTelegraph._growthSprites)
+- `AttackAreaTelegraph`에 `_growthSprites`(`Sprite[]`) 필드와 `PlayGrowthAnimation(duration)` 추가됨 - `MeleeEnemy.StartTelegraph()`가 장판을 Instantiate한 직후 `_telegraphDuration`을 넘겨 자동 호출하므로 별도 코드 연결 불필요. **판정 범위(`PolygonCollider2D`)는 이 연출과 무관하게 처음부터 `_attackAreaScale`로 정해진 최종 크기로 고정됨** - 이 필드는 순수하게 보이는 스프라이트만 작은 것→큰 것 순서로 갈아끼우는 시각 연출임.
+- [ ] 장판을 쓰는 프리팹(`Prefab_AttackTelegraph`, 색상별 `Prefab_Puddle_*` 등)의 `AttackAreaTelegraph` Inspector → `_growthSprites` 배열에 작은 크기부터 큰 크기 순서로 스프라이트를 등록(비워두면 기존처럼 스프라이트가 고정된 채로 표시됨 - 하위 호환)
+- [ ] Play 모드에서 공격 예고 시작 시 작은 스프라이트로 나타났다가 `_telegraphDuration` 동안 점점 큰 스프라이트로 바뀌는지, 그리고 실제 판정(명중/빗나감)은 시각적 크기와 무관하게 `_attackAreaScale` 기준 최종 범위로 일정하게 동작하는지 확인
+
 ## 물병(EnemyWaterBottle) 공격 애니메이션 + 물웅덩이 장판(DamageZone)
 - 공격 예고 장판(`AttackAreaTelegraph`, 3색 공통 `Prefab_AttackTelegraph`)은 기존처럼 판정 후 파괴되고, 그 자리에 별도의 `_puddlePrefab`(색상별로 다른 스프라이트 지정 가능)을 새로 배치해 `DamageZone`을 부착하는 방식으로 구현됨(`MeleeEnemy.HandleTelegraphAfterAttack` 가상 메서드 + `EnemyWaterBottle` 오버라이드) — 예고 장판과 물웅덩이가 서로 다른 스프라이트를 쓸 수 있음. 웅덩이 크기는 예고 장판과 동일한 스케일(`_attackAreaScale` 적용값)을 그대로 물려받아 "장판 범위 = 공격 범위"를 유지함.
 - `Assets/Resources/Enemy/BottleR_pool.png`/`BottleY_pool.png`/`BottleB_pool.png`(이미 프로젝트에 추가된 색상별 물웅덩이 아트)를 각 물병 색상의 `_puddlePrefab`으로 연결하려면 아래 순서대로 프리팹을 만들어야 함:

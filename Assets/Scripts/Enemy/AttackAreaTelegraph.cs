@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace Adbagture.Enemy
@@ -10,11 +11,17 @@ namespace Adbagture.Enemy
     [RequireComponent(typeof(PolygonCollider2D))]
     public class AttackAreaTelegraph : MonoBehaviour
     {
+        [SerializeField, Tooltip("작은 크기부터 큰 크기 순서로 넣어두면 PlayGrowthAnimation() 호출 시 이 순서대로 스프라이트가 바뀌며 커지는 것처럼 보임. 비워두면 원래 스프라이트가 그대로 유지됨")]
+        private Sprite[] _growthSprites;
+
         private PolygonCollider2D _hitArea;
+        private SpriteRenderer _spriteRenderer;
+        private Coroutine _growthCoroutine;
 
         private void Awake()
         {
             _hitArea = GetComponent<PolygonCollider2D>();
+            _spriteRenderer = GetComponent<SpriteRenderer>();
             // Rigidbody2D를 가진 몬스터의 자식으로 생성되므로, 트리거가 아니면 몬스터 본체의 복합 콜라이더에
             // 합쳐져 물리적으로 밀어내는 벽처럼 동작해버림 - 판정 전용이라 항상 트리거여야 함.
             _hitArea.isTrigger = true;
@@ -23,6 +30,36 @@ namespace Adbagture.Enemy
         public bool Contains(Vector2 worldPoint)
         {
             return _hitArea.OverlapPoint(worldPoint);
+        }
+
+        // duration 동안 _growthSprites를 순서대로 균등하게 나눠 보여줘 크기가 점점 커지는 것처럼 연출함.
+        // 실제 판정 범위(PolygonCollider2D)는 이 애니메이션과 무관하게 처음 스케일된 크기 그대로 유지됨 - 장판
+        // 범위는 항상 공격 범위와 같아야 하므로, 시각적으로만 커지고 판정은 처음부터 최종 크기로 고정.
+        public void PlayGrowthAnimation(float duration)
+        {
+            if (_growthSprites == null || _growthSprites.Length == 0)
+            {
+                return;
+            }
+
+            if (_growthCoroutine != null)
+            {
+                StopCoroutine(_growthCoroutine);
+            }
+
+            _growthCoroutine = StartCoroutine(GrowthRoutine(duration));
+        }
+
+        private IEnumerator GrowthRoutine(float duration)
+        {
+            float frameDuration = duration / _growthSprites.Length;
+            WaitForSeconds wait = new WaitForSeconds(frameDuration);
+
+            foreach (Sprite frame in _growthSprites)
+            {
+                _spriteRenderer.sprite = frame;
+                yield return wait;
+            }
         }
     }
 }

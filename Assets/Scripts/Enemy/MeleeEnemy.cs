@@ -97,6 +97,7 @@ namespace Adbagture.Enemy
             {
                 _activeTelegraph = Instantiate(_telegraphPrefab, transform.position, Quaternion.identity, transform);
                 _activeTelegraph.transform.localScale = new Vector3(_attackAreaScale.x, _attackAreaScale.y, 1f);
+                _activeTelegraph.PlayGrowthAnimation(_telegraphDuration);
             }
         }
 
