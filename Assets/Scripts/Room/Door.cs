@@ -6,20 +6,13 @@ namespace Adbagture.Room
     public class Door : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer _spriteRenderer;
-        [SerializeField, Range(0f, 1f)] private float _openAlpha = 0.3f;
         [SerializeField] private Transform _floorPatch;
 
         private Collider2D _collider;
-        private float _closedAlpha = 1f;
 
         private void Awake()
         {
             _collider = GetComponent<Collider2D>();
-
-            if (_spriteRenderer != null)
-            {
-                _closedAlpha = _spriteRenderer.color.a;
-            }
 
             // 동서 연결 문은 90도 회전 배치되는데, 바닥 타일은 방향성이 없어 항상 정방향(정사각형)으로 보여야 함.
             // 문 루트가 X/Y 비대칭 스케일(4x1)을 갖고 있어 RoomController.FloorVisual처럼 회전만 되돌리면
@@ -44,25 +37,22 @@ namespace Adbagture.Room
         public void Open()
         {
             _collider.enabled = false;
-            SetAlpha(_openAlpha);
+            SetVisible(false);
         }
 
         public void Close()
         {
             _collider.enabled = true;
-            SetAlpha(_closedAlpha);
+            SetVisible(true);
         }
 
-        private void SetAlpha(float alpha)
+        // FloorPatch는 별도 SpriteRenderer라 여기서 건드리지 않음 - 문이 열려 안 보여도 통로 바닥은 계속 보여야 함.
+        private void SetVisible(bool visible)
         {
-            if (_spriteRenderer == null)
+            if (_spriteRenderer != null)
             {
-                return;
+                _spriteRenderer.enabled = visible;
             }
-
-            Color color = _spriteRenderer.color;
-            color.a = alpha;
-            _spriteRenderer.color = color;
         }
     }
 }
