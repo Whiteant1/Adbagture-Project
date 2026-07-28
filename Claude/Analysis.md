@@ -213,4 +213,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 4d53543 | AttackAreaTelegraph에 _growthSprites/PlayGrowthAnimation 추가 - 장판이 작은 스프라이트에서 큰 스프라이트로 순서대로 바뀌며 커지는 것처럼 보이는 연출 추가(판정 범위는 무관하게 고정 유지), MeleeEnemy.StartTelegraph()에서 자동 호출 |
 | cb939f0 | AttackAreaTelegraph.PlayGrowthAnimation에 스케일 애니메이션 오버로드 추가(리소스 프레임 크기가 고정이라 코드로 확대 보정), EnemyWaterBottle 물웅덩이가 _puddleScale(기본 1:3.5)로 별도 크기 지정, DamageZone 자동 소멸 타이머 제거하고 다음 공격 시 교체되도록 변경 |
 | ccb3644 | 물웅덩이 지속시간을 "다음 공격 전까지 유지"에서 다시 고정 지속시간(_puddleDuration, 10초) 방식으로 되돌림 |
-| (pending) | RangedEnemy.FireAt에서 발사체 생성 부분을 LaunchAttack 가상 메서드로 분리, 시계 몬스터(EnemyClock)와 질리언 Q 스타일 투척 시한폭탄(EnemyClockBomb) 추가 |
+| 49000e5 | RangedEnemy.FireAt에서 발사체 생성 부분을 LaunchAttack 가상 메서드로 분리, 시계 몬스터(EnemyClock)와 질리언 Q 스타일 투척 시한폭탄(EnemyClockBomb) 추가 |
