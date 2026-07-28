@@ -83,8 +83,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.1, b: 0.1, a: 0.4}
+  m_Sprite: {fileID: 7558656718133591179, guid: eb5ea189630f2dc4cb534b931f078ac8, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.4}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -131,7 +131,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.76, y: 0.22}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -172,3 +172,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d1f15a54cc96314f95de5473954f536, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.AttackAreaTelegraph
+  _growthSprites:
+  - {fileID: 7558656718133591179, guid: eb5ea189630f2dc4cb534b931f078ac8, type: 3}
+  - {fileID: 8605098580587140472, guid: eb5ea189630f2dc4cb534b931f078ac8, type: 3}
+  - {fileID: -2495645759326383548, guid: eb5ea189630f2dc4cb534b931f078ac8, type: 3}
+  - {fileID: 4030138901374538278, guid: eb5ea189630f2dc4cb534b931f078ac8, type: 3}

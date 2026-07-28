@@ -37,6 +37,19 @@ namespace Adbagture.Enemy
         // 범위는 항상 공격 범위와 같아야 하므로, 시각적으로만 커지고 판정은 처음부터 최종 크기로 고정.
         public void PlayGrowthAnimation(float duration)
         {
+            StartGrowth(duration, Vector3.one, false);
+        }
+
+        // 리소스 자체가 프레임마다 크기 차이 없이 만들어졌을 때를 위한 오버로드 - 스프라이트를 갈아끼우는 동안
+        // transform.localScale도 targetScale까지 함께 커지도록 해서, 스프라이트만으로는 표현 못 하는 확대 효과를
+        // 코드로 보정한다. 이 경우엔 트랜스폼이 실제로 커지므로 PolygonCollider2D(판정 범위)도 함께 커짐에 유의.
+        public void PlayGrowthAnimation(float duration, Vector3 targetScale)
+        {
+            StartGrowth(duration, targetScale, true);
+        }
+
+        private void StartGrowth(float duration, Vector3 targetScale, bool animateScale)
+        {
             if (_growthSprites == null || _growthSprites.Length == 0)
             {
                 return;
@@ -47,17 +60,24 @@ namespace Adbagture.Enemy
                 StopCoroutine(_growthCoroutine);
             }
 
-            _growthCoroutine = StartCoroutine(GrowthRoutine(duration));
+            _growthCoroutine = StartCoroutine(GrowthRoutine(duration, targetScale, animateScale));
         }
 
-        private IEnumerator GrowthRoutine(float duration)
+        private IEnumerator GrowthRoutine(float duration, Vector3 targetScale, bool animateScale)
         {
-            float frameDuration = duration / _growthSprites.Length;
+            int frameCount = _growthSprites.Length;
+            float frameDuration = duration / frameCount;
             WaitForSeconds wait = new WaitForSeconds(frameDuration);
 
-            foreach (Sprite frame in _growthSprites)
+            for (int i = 0; i < frameCount; i++)
             {
-                _spriteRenderer.sprite = frame;
+                _spriteRenderer.sprite = _growthSprites[i];
+
+                if (animateScale)
+                {
+                    transform.localScale = targetScale * ((i + 1f) / frameCount);
+                }
+
                 yield return wait;
             }
         }

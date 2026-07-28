@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2567791103824534491, guid: a5ad9a95224078444a906cdbad9ac40d, type: 3}
+  m_Sprite: {fileID: 5485864001889178767, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.4}
   m_FlipX: 0
   m_FlipY: 0
@@ -172,3 +172,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d1f15a54cc96314f95de5473954f536, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.AttackAreaTelegraph
+  _growthSprites:
+  - {fileID: 5485864001889178767, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+  - {fileID: 4347401634457521709, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+  - {fileID: -4566460172423975576, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+  - {fileID: -8134757902905415557, guid: 55ef80767c170294a91a83e08e5df990, type: 3}

@@ -45,14 +45,17 @@
 - [ ] Play 모드에서 공격 예고 시작 시 작은 스프라이트로 나타났다가 `_telegraphDuration` 동안 점점 큰 스프라이트로 바뀌는지, 그리고 실제 판정(명중/빗나감)은 시각적 크기와 무관하게 `_attackAreaScale` 기준 최종 범위로 일정하게 동작하는지 확인
 
 ## 물병(EnemyWaterBottle) 공격 애니메이션 + 물웅덩이 장판(DamageZone)
-- 공격 예고 장판(`AttackAreaTelegraph`, 3색 공통 `Prefab_AttackTelegraph`)은 기존처럼 판정 후 파괴되고, 그 자리에 별도의 `_puddlePrefab`(색상별로 다른 스프라이트 지정 가능)을 새로 배치해 `DamageZone`을 부착하는 방식으로 구현됨(`MeleeEnemy.HandleTelegraphAfterAttack` 가상 메서드 + `EnemyWaterBottle` 오버라이드) — 예고 장판과 물웅덩이가 서로 다른 스프라이트를 쓸 수 있음. 웅덩이 크기는 예고 장판과 동일한 스케일(`_attackAreaScale` 적용값)을 그대로 물려받아 "장판 범위 = 공격 범위"를 유지함.
+- 공격 예고 장판(`AttackAreaTelegraph`, 3색 공통 `Prefab_AttackTelegraph`)은 기존처럼 판정 후 파괴되고, 그 자리에 별도의 `_puddlePrefab`(색상별로 다른 스프라이트 지정 가능)을 새로 배치해 `DamageZone`을 부착하는 방식으로 구현됨(`MeleeEnemy.HandleTelegraphAfterAttack` 가상 메서드 + `EnemyWaterBottle` 오버라이드) — 예고 장판과 물웅덩이가 서로 다른 스프라이트를 쓸 수 있음.
+- **물웅덩이 크기/커지는 연출**: 물웅덩이 크기는 더 이상 예고 장판 스케일을 물려받지 않고 `EnemyWaterBottle._puddleScale`(`Vector2`, 기본 `(1, 3.5)`)로 별도 지정 — 물웅덩이 리소스(`BottleR/Y/B_pool`)가 요청하신 대로 x:y = 1:3.5 비율로 표시됨. 리소스 프레임 자체는 크기 차이 없이 만들어져 있어도, `_puddleGrowthDuration`(기본 1초) 동안 `AttackAreaTelegraph.PlayGrowthAnimation(duration, targetScale)`(스케일 오버로드)가 `_puddlePrefab`의 `_growthSprites`를 순서대로 보여주면서 `transform.localScale`도 `_puddleScale`까지 코드로 함께 키워 실제로 커지는 것처럼 보이게 함.
+- **다음 공격 전까지 유지**: `DamageZone`이 더 이상 고정 시간 후 자동 소멸하지 않음(`_puddleDuration` 필드 제거) — 물웅덩이는 이 몬스터가 **다음 공격을 실행하는 시점**(`HandleTelegraphAfterAttack` 재호출)에만 파괴되고 새 웅덩이로 교체됨. 몬스터가 죽거나 다음 층으로 넘어갈 때까지 다시 공격하지 않으면 웅덩이는 계속 남아있음(다음 층 이동 시엔 `DungeonGenerator.ClearExistingDungeon()`이 정리).
 - `Assets/Resources/Enemy/BottleR_pool.png`/`BottleY_pool.png`/`BottleB_pool.png`(이미 프로젝트에 추가된 색상별 물웅덩이 아트)를 각 물병 색상의 `_puddlePrefab`으로 연결하려면 아래 순서대로 프리팹을 만들어야 함:
-- [ ] `Prefab_AttackTelegraph`를 3번 복제해 `Prefab_Puddle_Red`/`Prefab_Puddle_Yellow`/`Prefab_Puddle_Blue`로 이름 변경(복제하면 `PolygonCollider2D`+`AttackAreaTelegraph` 컴포넌트가 이미 붙어있는 상태로 같이 복제됨)
+- [ ] `Prefab_AttackTelegraph`를 3번 복제해 `Prefab_Puddle_Red`/`Prefab_Puddle_Yellow`/`Prefab_Puddle_Blue`로 이름 변경(복제하면 `PolygonCollider2D`+`AttackAreaTelegraph` 컴포넌트가 이미 붙어있는 상태로 같이 복제됨) — 이미 만들어두신 `Prefab_AttackTelegraph_Red/Yellow/Blue`가 있다면 그걸 그대로 써도 됨(이름은 무관, 컴포넌트 구성만 맞으면 됨)
 - [ ] 각 복제본의 `SpriteRenderer.Sprite`를 `BottleR_pool`/`BottleY_pool`/`BottleB_pool`로 교체
 - [ ] 교체한 스프라이트의 Import Settings → `Physics Shape`이 새 웅덩이 모양대로 잡혀 있는지 확인하고 `PolygonCollider2D`의 `Edit Collider`로 필요하면 보정(웅덩이 모양이 원래 원형 장판과 다르면 자동 생성된 외곽선이 어긋날 수 있음)
-- [ ] `Prefab_Enemy_WaterBottle_Red/Yellow/Blue` 각각의 `EnemyWaterBottle` Inspector → `_puddlePrefab`에 자기 색깔의 `Prefab_Puddle_*`를 연결(비워두면 물웅덩이 없이 예고 장판만 파괴되고 끝남)
-- [ ] (선택) 같은 3개 프리팹의 `_puddleDamagePerTick`(기본 1)/`_puddleTickInterval`(기본 1초)/`_puddleDuration`(기본 3초)을 색상별로 다르게 튜닝하고 싶으면 Inspector에서 조정
-- [ ] Play 모드에서 물병 공격 후 예고 장판이 사라진 자리에 색상에 맞는 물웅덩이가 새로 나타나는지, 그 안에 서 있으면 매 `_puddleTickInterval`마다 피해를 받는지, `_puddleDuration` 후 자연히 사라지는지 확인
+- [ ] (선택) 커지는 연출을 쓰려면 각 웅덩이 프리팹의 `AttackAreaTelegraph._growthSprites`에 작은→큰 순서로 프레임을 등록(비워두면 성장 애니메이션 없이 `_puddleScale` 크기로 바로 나타남 - 그래도 비율은 적용됨)
+- [ ] `Prefab_Enemy_WaterBottle_Red/Yellow/Blue` 각각의 `EnemyWaterBottle` Inspector → `_puddlePrefab`에 자기 색깔의 웅덩이 프리팹을 연결(비워두면 물웅덩이 없이 예고 장판만 파괴되고 끝남)
+- [ ] (선택) 같은 3개 프리팹의 `_puddleScale`(기본 `(1, 3.5)`)/`_puddleGrowthDuration`(기본 1초)/`_puddleDamagePerTick`(기본 1)/`_puddleTickInterval`(기본 1초)을 색상별로 다르게 튜닝하고 싶으면 Inspector에서 조정
+- [ ] Play 모드에서 물병 공격 후 예고 장판이 사라진 자리에 색상에 맞는 물웅덩이가 작게 나타났다가 점점 커지는지, 그 안에 서 있으면 매 `_puddleTickInterval`마다 피해를 받는지, 이 몬스터가 다시 공격하기 전까지는 사라지지 않고 다음 공격 시점에 새 웅덩이로 교체되는지 확인
 - 물병 공격 애니메이션은 이미 존재하는 `Enemy.PlayAttackAnimation()`(Animator의 `Attack` Trigger)이 `MeleeEnemy.StartTelegraph()` 시점에 자동 호출되므로 코드 연결은 이미 되어 있음 - 실제 물병 전용 공격 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨. `Prefab_Enemy_WaterBottle_Red/Yellow/Blue`는 이미 서로 다른 `Animator Controller` 애셋을 쓰고 있어(색상 틴트가 아니라 각자 별도 컨트롤러) 색상별 공격 클립을 각자의 컨트롤러에 넣어도 다른 색상에 영향 없음.
 - [ ] 물병 `Animator Controller`(색상별로 각자)에 공격 모션 State 추가하고 `Attack` Trigger로 전환되도록 연결(다른 몬스터가 이미 쓰는 관례와 동일 - `Claude/Analysis.md`의 Enemy 항목 참고)
 - [ ] Play 모드에서 각 색상 물병이 자기 색의 몸통/공격 모션/물웅덩이로 공격하는지 확인
