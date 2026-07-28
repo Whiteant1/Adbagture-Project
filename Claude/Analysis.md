@@ -208,4 +208,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 65c6141 | Door._spriteRenderer를 SpriteRenderer[](_spriteRenderers) 배열로 변경 - 문이 두 짝(Door_1/Door_2)으로 나뉜 프리팹 구조에서도 모두 숨김 처리 가능하도록 함 |
 | 2ef8040 | MeleeEnemy에 HandleTelegraphAfterAttack 가상 메서드 추가, DamageZone(AttackAreaTelegraph 재사용 지속 피해 장판) 신규 추가, EnemyWaterBottle이 공격 후 장판을 물웅덩이(DamageZone)로 전환하도록 오버라이드 |
 | b678f14 | EnemyWaterBottle에 _puddlePrefab 필드 분리 추가 - 예고 장판은 기존대로 파괴하고 같은 위치/스케일에 색상별 물웅덩이 프리팹(BottleR/Y/B_pool 스프라이트 활용)을 새로 배치하도록 변경 |
-| (pending) | AttackAreaTelegraph에 _growthSprites/PlayGrowthAnimation 추가 - 장판이 작은 스프라이트에서 큰 스프라이트로 순서대로 바뀌며 커지는 것처럼 보이는 연출 추가(판정 범위는 무관하게 고정 유지), MeleeEnemy.StartTelegraph()에서 자동 호출 |
+| 4d53543 | AttackAreaTelegraph에 _growthSprites/PlayGrowthAnimation 추가 - 장판이 작은 스프라이트에서 큰 스프라이트로 순서대로 바뀌며 커지는 것처럼 보이는 연출 추가(판정 범위는 무관하게 고정 유지), MeleeEnemy.StartTelegraph()에서 자동 호출 |
