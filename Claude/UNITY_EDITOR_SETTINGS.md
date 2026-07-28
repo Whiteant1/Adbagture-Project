@@ -29,10 +29,22 @@
 | Panel_Settings/SfxRow (Label+Slider) | Screen Space | 라벨 200×60 + Slider 500×40 | 좌우 배치, 세로 위치 `(0, 0)`. 라벨 "SFX Volume" |
 | Panel_Settings/ResolutionRow (Label+Dropdown) | Screen Space | 라벨 200×60 + Dropdown 400×60 | 좌우 배치, 세로 위치 `(0, -100)`. 라벨 "Resolution", `TMP_Dropdown` |
 | Panel_Settings/Button_Close | Screen Space | 200 × 70 | 패널 하단 중앙, `(0, -280)`. "Close" |
+| Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 반투명(`LoadingScreen`과 같은 관례) `Image` 배경. 기본 비활성, `DungeonGenerator._gameClearScreen`이 5층 보스 클리어 후 계단 진입 시 `SetActive(true)` |
+| Panel_GameClear/Text_Title | Screen Space | 700 × 150 | 화면 중앙 `(0, 80)`. "GAME CLEAR" |
+| Panel_GameClear/Button_MainMenu | Screen Space | 300 × 80 | 화면 중앙 `(0, -80)`. "메인 메뉴로", `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결 |
 
 ## 몬스터 공격 범위 모양 (AttackAreaTelegraph)
 - `MeleeEnemy`의 공격 판정이 원형 반지름(`_attackAreaRadius`, 삭제됨) 방식에서 `AttackAreaTelegraph`(`Assets/Scripts/Enemy/AttackAreaTelegraph.cs`, `PolygonCollider2D.OverlapPoint`로 판정) 방식으로 바뀜 — 장판 스프라이트 모양이 곧 실제 데미지 판정 범위가 되므로, 몬스터마다 원형/사각형/부채꼴 등 서로 다른 모양의 스프라이트만 갈아끼우면 판정 로직 수정 없이 그대로 반영됨. `_telegraphPrefab` 필드 타입이 `SpriteRenderer`에서 `AttackAreaTelegraph`로 바뀌어서 기존 6개 근접 몬스터 프리팹(`Prefab_Enemy_WaterBottle_Red/Yellow/Blue`, `Prefab_Enemy_Scissors`, `Prefab_Enemy_Dumbbell`, `Prefab_Enemy_Book`)의 `_telegraphPrefab` 연결이 타입 불일치로 전부 끊어짐 — 아래 순서대로 재연결 필요.
 - 6개 근접 몬스터 프리팹(`Prefab_Enemy_WaterBottle_Red/Yellow/Blue`, `Prefab_Enemy_Scissors`, `Prefab_Enemy_Dumbbell`, `Prefab_Enemy_Book`)의 `_telegraphPrefab`을 `Prefab_AttackTelegraph`의 `AttackAreaTelegraph` 컴포넌트로 재연결하고(기존엔 타입이 바뀌기 전 `SpriteRenderer` 컴포넌트를 가리키고 있어 끊어진 상태였음), `_attackAreaRadius`(삭제된 필드) 자리를 `_attackAreaScale: (9, 9)`로 교체 완료(.prefab 파일 직접 수정) — 기존 반지름 4.5(지름 9)와 동일한 판정 크기 유지.
 - [ ] `Prefab_AttackTelegraph`의 스프라이트 Import Settings → `Physics Shape` 탭에서 원 모양대로 외곽선이 잡혀 있는지 확인(현재 `PolygonCollider2D`엔 19점짜리 원형 외곽선이 이미 자동 생성되어 있음 — Unity가 스프라이트 알파 모양으로 자동 생성한 것으로 보이며, 에디터에서 `Edit Collider`로 실제 형태가 원에 가까운지 육안 확인만 필요)
 - [ ] Play 모드에서 근접 몬스터가 공격 예고 후 판정 범위 안에 있을 때만 명중(Debug.Log로 "Player를 공격함"/"빗나감" 확인)하는지 테스트
+
+## 던전 층 구분 (DungeonGenerator._totalFloors / Panel_GameClear)
+- `DungeonGenerator`가 `CurrentFloor`(게임 시작 시 1)를 들고 있다가 `Staircase`가 호출하는 `GenerateNextDungeon()`마다 1씩 증가시키며 새 던전을 생성함. `CurrentFloor`가 `_totalFloors`(기본 5) 이상인 상태에서 계단에 진입하면 다음 던전을 생성하는 대신 `_gameClearScreen`을 켜고 `Time.timeScale = 0`으로 게임을 정지(`PauseController`와 동일한 관례) — 별도의 "보스 처치 확인" 로직 없이, 5층은 보스 방을 클리어해야만 `_stairs`(계단)가 활성화되므로(`RoomController.ClearRoom()`) 자연히 "보스를 해치워야 끝난다"가 성립함.
+- `SceneTransitionManager`에 `LoadMainScene()`(`_mainSceneName`, 기본 "MainScene") 추가됨 — `Panel_GameClear`의 버튼이 호출하면 `Time.timeScale`을 1로 복원한 뒤 `MainScene`으로 전환(복원하지 않으면 `MainScene`도 정지 상태로 로드됨).
+- [ ] `GameScene`의 `DungeonGenerator` Inspector에서 `_totalFloors`가 5인지 확인(기본값 그대로면 별도 설정 불필요)
+- [ ] `Canvas_ScreenSpace` 하위에 `Panel_GameClear`(위 UI 규격 치트시트 항목 참고) 제작 후 `DungeonGenerator._gameClearScreen`에 연결
+- [ ] `Panel_GameClear/Button_MainMenu`의 `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결
+- [ ] `MainScene`이 `File > Build Settings`에 등록되어 있는지 확인(기존 `SceneTransitionManager` 항목에서 이미 등록됨)
+- [ ] Play 모드로 1~5층을 순서대로 클리어하며 계단마다 다음 층이 생성되는지, 5층 보스를 처치하고 계단에 들어가면 새 던전 대신 `Panel_GameClear`가 뜨고 게임이 멈추는지, "메인 메뉴로" 버튼으로 `MainScene`에 정상 복귀하는지 확인
 

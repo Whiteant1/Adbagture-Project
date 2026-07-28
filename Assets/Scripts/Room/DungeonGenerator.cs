@@ -20,6 +20,13 @@ namespace Adbagture.Room
         [SerializeField] private PlayerController _player;
         [SerializeField] private GameObject _loadingScreen;
         [SerializeField] private float _minLoadingDuration = 1f;
+        [SerializeField, Tooltip("보스를 해치우고 계단으로 나가면 게임 클리어 처리되는 마지막 층 번호")]
+        private int _totalFloors = 5;
+        [SerializeField] private GameObject _gameClearScreen;
+
+        // 게임 시작 시 1층부터 시작. Staircase가 GenerateNextDungeon()을 호출할 때마다 1씩 증가.
+        public int CurrentFloor { get; private set; } = 1;
+        public int TotalFloors => _totalFloors;
 
         private void Start()
         {
@@ -27,9 +34,28 @@ namespace Adbagture.Room
         }
 
         // 계단 등 외부 트리거가 다음 던전으로 넘어갈 때 호출하는 공개 진입점.
+        // 이미 마지막 층(_totalFloors)이면 다음 던전을 생성하는 대신 게임 클리어 처리로 대체함.
         public void GenerateNextDungeon()
         {
+            if (CurrentFloor >= _totalFloors)
+            {
+                TriggerGameClear();
+                return;
+            }
+
+            CurrentFloor++;
             StartCoroutine(GenerateWithLoadingScreen());
+        }
+
+        private void TriggerGameClear()
+        {
+            if (_gameClearScreen != null)
+            {
+                _gameClearScreen.SetActive(true);
+            }
+
+            // PauseController와 동일한 관례로 Time.timeScale을 0으로 내려 이동/공격 등 모든 게임플레이를 정지.
+            Time.timeScale = 0f;
         }
 
         // Generate()가 코루틴 없이 한 프레임 안에 즉시 끝나기 때문에, 로딩화면을 켜고 같은 프레임에
