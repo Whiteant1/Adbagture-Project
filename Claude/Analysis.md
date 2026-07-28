@@ -205,4 +205,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | a8a0d1f | DungeonGenerator에 CurrentFloor/_totalFloors(5) 추가로 던전 층 구분 구현, 마지막 층 계단 진입 시 다음 던전 생성 대신 게임 클리어 처리(Panel_GameClear + Time.timeScale=0), SceneTransitionManager.LoadMainScene() 추가 |
 | 6468c42 | Door.Open()/Close()가 알파값 대신 SpriteRenderer.enabled로 문 스프라이트를 완전히 숨기도록 변경(FloorPatch는 별도 렌더러라 계속 보임), _openAlpha/_closedAlpha 필드 제거 |
 | 65c6141 | Door._spriteRenderer를 SpriteRenderer[](_spriteRenderers) 배열로 변경 - 문이 두 짝(Door_1/Door_2)으로 나뉜 프리팹 구조에서도 모두 숨김 처리 가능하도록 함 |
-| (pending) | MeleeEnemy에 HandleTelegraphAfterAttack 가상 메서드 추가, DamageZone(AttackAreaTelegraph 재사용 지속 피해 장판) 신규 추가, EnemyWaterBottle이 공격 후 장판을 물웅덩이(DamageZone)로 전환하도록 오버라이드 |
+| 2ef8040 | MeleeEnemy에 HandleTelegraphAfterAttack 가상 메서드 추가, DamageZone(AttackAreaTelegraph 재사용 지속 피해 장판) 신규 추가, EnemyWaterBottle이 공격 후 장판을 물웅덩이(DamageZone)로 전환하도록 오버라이드 |
