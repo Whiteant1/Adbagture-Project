@@ -107,12 +107,19 @@ namespace Adbagture.Enemy
 
             if (_activeTelegraph != null)
             {
-                Destroy(_activeTelegraph.gameObject);
+                HandleTelegraphAfterAttack(_activeTelegraph);
                 _activeTelegraph = null;
             }
 
             _nextAttackTime = Time.time + _attackInterval;
             _state = State.Chase;
+        }
+
+        // 공격 판정이 끝난 뒤 장판을 어떻게 처리할지 결정하는 훅. 기본은 예고 임무가 끝났으니 즉시 파괴.
+        // 물웅덩이처럼 판정 후에도 자리에 남아 지속 피해를 줘야 하는 몬스터는 오버라이드해서 대체 처리(예: DamageZone 부착).
+        protected virtual void HandleTelegraphAfterAttack(AttackAreaTelegraph telegraph)
+        {
+            Destroy(telegraph.gameObject);
         }
 
         // 공격 판정 본체. 돌진/범위 공격 등 기믹이 있는 몬스터는 이 메서드를 오버라이드해서 구현.

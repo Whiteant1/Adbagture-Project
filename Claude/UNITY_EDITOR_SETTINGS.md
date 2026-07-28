@@ -48,8 +48,11 @@
 - [ ] `MainScene`이 `File > Build Settings`에 등록되어 있는지 확인(기존 `SceneTransitionManager` 항목에서 이미 등록됨)
 - [ ] Play 모드로 1~5층을 순서대로 클리어하며 계단마다 다음 층이 생성되는지, 5층 보스를 처치하고 계단에 들어가면 새 던전 대신 `Panel_GameClear`가 뜨고 게임이 멈추는지, "메인 메뉴로" 버튼으로 `MainScene`에 정상 복귀하는지 확인
 
-## Door 스프라이트 숨김 (문 열림 시 완전히 안 보이게)
-- `Door.Open()`/`Close()`가 알파값 대신 `SpriteRenderer.enabled`를 꺼서 문을 완전히 숨김. 문 프리팹이 하나의 스프라이트가 아니라 두 짝(`Door_1`/`Door_2`)으로 나뉜 구조로 바뀌어서, `Door._spriteRenderers`가 배열(`SpriteRenderer[]`)로 두 개 다 연결받도록 변경됨 — 하나만 연결하면 나머지 한 짝은 문이 열려도 계속 보임.
-- [ ] `Prefab_Door` Inspector → `Door` 컴포넌트 → `_spriteRenderers` 배열 크기를 2로 설정하고 `Door_1`/`Door_2` 자식의 `SpriteRenderer`를 각각 연결
-- [ ] Play 모드에서 방에 진입해 문이 닫혔다가(두 짝 다 보임) 클리어 후 열렸을 때(두 짝 다 안 보임, `FloorPatch`만 남아 보임) 정상 동작하는지 확인
+## 물병(EnemyWaterBottle) 공격 애니메이션 + 물웅덩이 장판(DamageZone)
+- 공격 시 물웅덩이(장판)가 자리에 남아 틱마다 지속 피해를 주도록 `MeleeEnemy.HandleTelegraphAfterAttack` 가상 메서드 + `DamageZone`(신규 컴포넌트) 추가, `EnemyWaterBottle`이 오버라이드해서 연결 완료(코드 작업, `Prefab_AttackTelegraph`를 그대로 재사용하므로 별도 프리팹 제작 없이 3개 물병 프리팹 모두 자동 적용됨). 장판 범위는 요청하신 대로 공격 예고 때 쓰인 `AttackAreaTelegraph` 모양을 그대로 재사용함.
+- [ ] (선택) `Prefab_Enemy_WaterBottle_Red/Yellow/Blue` 각각의 `_puddleDamagePerTick`(기본 1)/`_puddleTickInterval`(기본 1초)/`_puddleDuration`(기본 3초)을 색상별로 다르게 튜닝하고 싶으면 Inspector에서 조정(기본값 그대로면 3종 모두 동일하게 동작)
+- [ ] Play 모드에서 물병 공격 후 예고 장판이 사라지지 않고 그 자리에 남아있는지, 그 안에 서 있으면 매 `_puddleTickInterval`마다 피해를 받는지, `_puddleDuration` 후 자연히 사라지는지 확인
+- [ ] (선택, 아트) 지금은 장판이 공격 예고와 같은 스프라이트(반투명 원)를 그대로 재사용함 - "물웅덩이"로 구분되는 별도 색/스프라이트를 원하면 `Prefab_AttackTelegraph`와는 별개로 물병 전용 장판 프리팹을 만들어 `MeleeEnemy._telegraphPrefab`과는 별도 필드로 교체하는 리팩터링이 필요함(현재는 요청 범위 밖이라 미착수)
+- 물병 공격 애니메이션은 이미 존재하는 `Enemy.PlayAttackAnimation()`(Animator의 `Attack` Trigger)이 `MeleeEnemy.StartTelegraph()` 시점에 자동 호출되므로 코드 연결은 이미 되어 있음 - 실제 물병 전용 공격 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨.
+- [ ] 물병 `Animator Controller`에 공격 모션 State 추가하고 `Attack` Trigger로 전환되도록 연결(다른 몬스터가 이미 쓰는 관례와 동일 - `Claude/Analysis.md`의 Enemy 항목 참고)
 
