@@ -201,4 +201,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 8717e8f | 북쪽 계열(North/NorthEast/NorthWest) 이동 애니메이션/스프라이트 수정, Assets/newsource에 나머지 방향 원본 스프라이트 시트(rucksack_animation_modified01) 추가 - 에디터 작업 반영 |
 | 88b8cd4 | MeleeEnemy 공격 판정을 원형 반지름(_attackAreaRadius)에서 스프라이트 모양 기반(AttackAreaTelegraph, PolygonCollider2D.OverlapPoint)으로 변경, _attackAreaScale 배율 필드 추가, ExecuteAttack이 장판 파괴 전에 PerformAttack을 먼저 호출하도록 순서 수정 |
 | 1ec3345 | 근접 몬스터 6종(WaterBottle_Red/Yellow/Blue, Scissors, Dumbbell, Book)의 _telegraphPrefab을 끊어진 SpriteRenderer 참조에서 AttackAreaTelegraph 컴포넌트로 재연결, _attackAreaRadius(4.5) 자리를 _attackAreaScale(9,9)로 교체 |
-| (pending) | DungeonGenerator에 CurrentFloor/_totalFloors(5) 추가로 던전 층 구분 구현, 마지막 층 계단 진입 시 다음 던전 생성 대신 게임 클리어 처리(Panel_GameClear + Time.timeScale=0), SceneTransitionManager.LoadMainScene() 추가 |
+| a8a0d1f | DungeonGenerator에 CurrentFloor/_totalFloors(5) 추가로 던전 층 구분 구현, 마지막 층 계단 진입 시 다음 던전 생성 대신 게임 클리어 처리(Panel_GameClear + Time.timeScale=0), SceneTransitionManager.LoadMainScene() 추가 |
