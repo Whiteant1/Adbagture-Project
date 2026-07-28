@@ -5,7 +5,8 @@ namespace Adbagture.Room
     [RequireComponent(typeof(Collider2D))]
     public class Door : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer _spriteRenderer;
+        [SerializeField, Tooltip("문이 열리면 함께 숨겨질 스프라이트들 (예: 두 짝으로 나뉜 Door_1/Door_2)")]
+        private SpriteRenderer[] _spriteRenderers;
         [SerializeField] private Transform _floorPatch;
 
         private Collider2D _collider;
@@ -49,9 +50,17 @@ namespace Adbagture.Room
         // FloorPatch는 별도 SpriteRenderer라 여기서 건드리지 않음 - 문이 열려 안 보여도 통로 바닥은 계속 보여야 함.
         private void SetVisible(bool visible)
         {
-            if (_spriteRenderer != null)
+            if (_spriteRenderers == null)
             {
-                _spriteRenderer.enabled = visible;
+                return;
+            }
+
+            foreach (SpriteRenderer spriteRenderer in _spriteRenderers)
+            {
+                if (spriteRenderer != null)
+                {
+                    spriteRenderer.enabled = visible;
+                }
             }
         }
     }

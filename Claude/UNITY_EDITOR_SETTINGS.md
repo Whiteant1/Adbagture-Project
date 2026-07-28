@@ -12,7 +12,7 @@
 | Prefab_ItemSlot(구 Prefab_InventorySlot) | Screen Space | 120 × 120 | Compartment 8×4=32칸/FrontPocket 5칸 공용, Spacing 20×20. `ItemSlotUI`(구 `InventorySlotUI`) 부착, 드래그 앤 드롭으로 슬롯 간 아이템 이동/스왑 가능(Compartment ↔ FrontPocket 포함) |
 | Prefab_ItemSlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
 | Room 프리팹 (DungeonGenerator) | World Space | 방마다 아트에 맞게 제작 | 그리드 셀 간격(`DungeonGenerator._settings.RoomSpacing`, Room Generation Settings 안의 `Room Spacing`) 26 unit 기준(방과 방 사이 4칸 간격), N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
-| Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤 |
+| Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤. 두 짝(`Door_1`/`Door_2`)으로 나뉜 스프라이트 구조 — `Door._spriteRenderers`(배열)에 둘 다 연결해야 열렸을 때 함께 숨겨짐, 아래 "Door 스프라이트 숨김" 항목 참고 |
 | LoadingScreen | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 단색 `Image`. 씬 시작 시 기본 활성 상태 |
 | Prefab_Enemy_WaterBottle | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `EnemyDummy`와 달리 물리 이동을 위해 `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). `MeleeEnemy` 상속 |
 | Prefab_Enemy_ProteinScoop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 첫 원거리 몬스터 자리표시자. `RangedEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
@@ -47,4 +47,9 @@
 - [ ] `Panel_GameClear/Button_MainMenu`의 `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결
 - [ ] `MainScene`이 `File > Build Settings`에 등록되어 있는지 확인(기존 `SceneTransitionManager` 항목에서 이미 등록됨)
 - [ ] Play 모드로 1~5층을 순서대로 클리어하며 계단마다 다음 층이 생성되는지, 5층 보스를 처치하고 계단에 들어가면 새 던전 대신 `Panel_GameClear`가 뜨고 게임이 멈추는지, "메인 메뉴로" 버튼으로 `MainScene`에 정상 복귀하는지 확인
+
+## Door 스프라이트 숨김 (문 열림 시 완전히 안 보이게)
+- `Door.Open()`/`Close()`가 알파값 대신 `SpriteRenderer.enabled`를 꺼서 문을 완전히 숨김. 문 프리팹이 하나의 스프라이트가 아니라 두 짝(`Door_1`/`Door_2`)으로 나뉜 구조로 바뀌어서, `Door._spriteRenderers`가 배열(`SpriteRenderer[]`)로 두 개 다 연결받도록 변경됨 — 하나만 연결하면 나머지 한 짝은 문이 열려도 계속 보임.
+- [ ] `Prefab_Door` Inspector → `Door` 컴포넌트 → `_spriteRenderers` 배열 크기를 2로 설정하고 `Door_1`/`Door_2` 자식의 `SpriteRenderer`를 각각 연결
+- [ ] Play 모드에서 방에 진입해 문이 닫혔다가(두 짝 다 보임) 클리어 후 열렸을 때(두 짝 다 안 보임, `FloorPatch`만 남아 보임) 정상 동작하는지 확인
 
