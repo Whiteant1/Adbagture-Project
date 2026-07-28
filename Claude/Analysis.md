@@ -203,4 +203,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 1ec3345 | 근접 몬스터 6종(WaterBottle_Red/Yellow/Blue, Scissors, Dumbbell, Book)의 _telegraphPrefab을 끊어진 SpriteRenderer 참조에서 AttackAreaTelegraph 컴포넌트로 재연결, _attackAreaRadius(4.5) 자리를 _attackAreaScale(9,9)로 교체 |
 | a8a0d1f | DungeonGenerator에 CurrentFloor/_totalFloors(5) 추가로 던전 층 구분 구현, 마지막 층 계단 진입 시 다음 던전 생성 대신 게임 클리어 처리(Panel_GameClear + Time.timeScale=0), SceneTransitionManager.LoadMainScene() 추가 |
 | 6468c42 | Door.Open()/Close()가 알파값 대신 SpriteRenderer.enabled로 문 스프라이트를 완전히 숨기도록 변경(FloorPatch는 별도 렌더러라 계속 보임), _openAlpha/_closedAlpha 필드 제거 |
-| (pending) | Door._spriteRenderer를 SpriteRenderer[](_spriteRenderers) 배열로 변경 - 문이 두 짝(Door_1/Door_2)으로 나뉜 프리팹 구조에서도 모두 숨김 처리 가능하도록 함 |
+| 65c6141 | Door._spriteRenderer를 SpriteRenderer[](_spriteRenderers) 배열로 변경 - 문이 두 짝(Door_1/Door_2)으로 나뉜 프리팹 구조에서도 모두 숨김 처리 가능하도록 함 |
