@@ -83,7 +83,13 @@ namespace Adbagture.Enemy
         {
             _nextAttackTime = Time.time + _attackInterval;
             PlayAttackAnimation();
+            LaunchAttack(targetPosition);
+        }
 
+        // 실제 공격 효과 생성. 기본은 직선으로 날아가는 EnemyProjectile이지만, 시한폭탄처럼 다른 투사체
+        // 거동(목표 지점까지 날아가 떨어진 뒤 지연 폭발 등)이 필요한 몬스터는 이 메서드를 오버라이드.
+        protected virtual void LaunchAttack(Vector3 targetPosition)
+        {
             Vector2 direction = ((Vector2)targetPosition - _rigidbody.position).normalized;
             EnemyProjectile projectile = Instantiate(_projectilePrefab, transform.position, Quaternion.identity);
             projectile.Init(direction, _attackPower);

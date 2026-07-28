@@ -16,6 +16,8 @@
 | LoadingScreen | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 단색 `Image`. 씬 시작 시 기본 활성 상태 |
 | Prefab_Enemy_WaterBottle | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `EnemyDummy`와 달리 물리 이동을 위해 `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). `MeleeEnemy` 상속 |
 | Prefab_Enemy_ProteinScoop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 첫 원거리 몬스터 자리표시자. `RangedEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
+| Prefab_Enemy_Clock | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit, 자리표시자) | 시계 몬스터. `EnemyClock`(`RangedEnemy` 상속) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_bombPrefab`에 `Prefab_EnemyClockBomb` 연결 |
+| Prefab_EnemyClockBomb | World Space | 기본 1×1 unit(자리표시자), 폭발 판정 범위는 `PolygonCollider2D` 모양 그대로 사용 | `EnemyClock`이 목표 지점에 투척하는 시한폭탄. `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수, `Prefab_AttackTelegraph`와 동일 구성) + `EnemyClockBomb` 부착 - 아래 "시계 몬스터" 항목 참고 |
 | Prefab_Enemy_Projectile | World Space | 0.5×0.5 unit (자리표시자, 아트 확정 시 조정) | `RangedEnemy`가 발사하는 투사체. `Collider2D`는 Is Trigger 체크, `Rigidbody2D`는 `EnemyProjectile.Awake()`가 런타임에 Kinematic으로 강제 전환 |
 | Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
@@ -59,4 +61,17 @@
 - 물병 공격 애니메이션은 이미 존재하는 `Enemy.PlayAttackAnimation()`(Animator의 `Attack` Trigger)이 `MeleeEnemy.StartTelegraph()` 시점에 자동 호출되므로 코드 연결은 이미 되어 있음 - 실제 물병 전용 공격 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨. `Prefab_Enemy_WaterBottle_Red/Yellow/Blue`는 이미 서로 다른 `Animator Controller` 애셋을 쓰고 있어(색상 틴트가 아니라 각자 별도 컨트롤러) 색상별 공격 클립을 각자의 컨트롤러에 넣어도 다른 색상에 영향 없음.
 - [ ] 물병 `Animator Controller`(색상별로 각자)에 공격 모션 State 추가하고 `Attack` Trigger로 전환되도록 연결(다른 몬스터가 이미 쓰는 관례와 동일 - `Claude/Analysis.md`의 Enemy 항목 참고)
 - [ ] Play 모드에서 각 색상 물병이 자기 색의 몸통/공격 모션/물웅덩이로 공격하는지 확인
+
+## 시계 몬스터 (EnemyClock / EnemyClockBomb) - 질리언 Q 스타일 투척 시한폭탄
+- `EnemyClock`(`RangedEnemy` 상속)이 사거리 안에서 공격 시점이 되면 `EnemyClockBomb`을 몬스터 위치에 생성해 그 순간의 플레이어 위치(목표 지점, 이후 추적하지 않음)로 던짐. `EnemyClockBomb`이 `_travelDuration`(기본 0.5초) 동안 날아가 목표 지점에 도착한 뒤, `_fuseDuration`(기본 2초) 동안 대기하다 터져서(순간 AoE 데미지, 지속 피해 아님) 그 시점에 범위 안에 있는 플레이어에게 피해를 줌 - 범위는 `AttackAreaTelegraph`의 `PolygonCollider2D` 모양 그대로(다른 장판들과 같은 관례).
+- `Prefab_Enemy_Dummy`/`Prefab_Enemy_ProteinScoop`처럼 아직 확정 아트가 없어 자리표시자로 제작 필요. 순서:
+- [ ] `Prefab_Enemy_Dummy`를 복제해 `Prefab_Enemy_Clock`으로 이름 변경 → `EnemyDummy` 컴포넌트 제거, `Rigidbody2D`(Body Type: Dynamic, Gravity Scale: 0) 추가, `EnemyClock` 컴포넌트 추가(`RangedEnemy` 계열이라 `Prefab_Enemy_ProteinScoop`과 같은 구성)
+- [ ] `Prefab_AttackTelegraph`를 복제해 `Prefab_EnemyClockBomb`으로 이름 변경(복제하면 `PolygonCollider2D`+`AttackAreaTelegraph`가 이미 붙은 상태로 같이 복제됨) → `EnemyClockBomb` 컴포넌트 추가(같은 오브젝트에 `AttackAreaTelegraph`가 있어야 하므로 `[RequireComponent]`가 자동으로 확인)
+- [ ] `Prefab_Enemy_Clock`의 `EnemyClock` Inspector → `_bombPrefab`에 `Prefab_EnemyClockBomb` 연결
+- [ ] `Prefab_Enemy_Clock`의 `RangedEnemy` 필드(`_detectionRange`/`_attackRange`/`_attackInterval`) 및 `Enemy` 공통 필드(`_maxHealth`/`_moveSpeed`/`_attackPower`/`_dropItemData`) 값 설정(다른 원거리 몬스터 프리팹 참고)
+- [ ] (선택) `Prefab_EnemyClockBomb`의 `EnemyClockBomb` Inspector → `_travelDuration`(기본 0.5초)/`_fuseDuration`(기본 2초) 조정, `AttackAreaTelegraph._growthSprites`에 시계가 째깍거리는 프레임을 등록하면 퓨즈 대기 동안 순서대로 재생됨(비워두면 무변화)
+- [ ] `Prefab_EnemyClockBomb`의 스프라이트 Import Settings → `Physics Shape`으로 폭발 판정 범위 모양 확인(원형 그대로 쓰면 `Prefab_AttackTelegraph`에서 복제된 외곽선 그대로 사용 가능)
+- [ ] Enemy Manager/Room의 `EnemySpawnPoint`에 `Prefab_Enemy_Clock`을 연결해 스폰 테스트
+- [ ] Play 모드에서 시계 몬스터가 사거리 밖에서는 접근, 사거리 안에서는 멈춰서 폭탄을 던지고 후퇴(카이팅)하는지, 던져진 폭탄이 목표 지점까지 날아가 떨어진 뒤 `_fuseDuration` 후 터지는지, 터질 때 그 자리에 있으면 피해를 입고 미리 벗어나면 빗나가는지(Debug.Log로 "폭발하며 피해를 입힘"/"빗나감" 확인) 확인
+- 공격 애니메이션은 다른 몬스터와 동일하게 `Enemy.PlayAttackAnimation()`(Animator `Attack` Trigger)이 `RangedEnemy.FireAt()` 시점에 자동 호출됨 - 실제 투척 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨
 
