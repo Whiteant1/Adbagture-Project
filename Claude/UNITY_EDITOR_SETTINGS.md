@@ -39,20 +39,16 @@
 - [ ] `Prefab_AttackTelegraph`의 스프라이트 Import Settings → `Physics Shape` 탭에서 원 모양대로 외곽선이 잡혀 있는지 확인(현재 `PolygonCollider2D`엔 19점짜리 원형 외곽선이 이미 자동 생성되어 있음 — Unity가 스프라이트 알파 모양으로 자동 생성한 것으로 보이며, 에디터에서 `Edit Collider`로 실제 형태가 원에 가까운지 육안 확인만 필요)
 - [ ] Play 모드에서 근접 몬스터가 공격 예고 후 판정 범위 안에 있을 때만 명중(Debug.Log로 "Player를 공격함"/"빗나감" 확인)하는지 테스트
 
-## 던전 층 구분 (DungeonGenerator._totalFloors / Panel_GameClear)
-- `DungeonGenerator`가 `CurrentFloor`(게임 시작 시 1)를 들고 있다가 `Staircase`가 호출하는 `GenerateNextDungeon()`마다 1씩 증가시키며 새 던전을 생성함. `CurrentFloor`가 `_totalFloors`(기본 5) 이상인 상태에서 계단에 진입하면 다음 던전을 생성하는 대신 `_gameClearScreen`을 켜고 `Time.timeScale = 0`으로 게임을 정지(`PauseController`와 동일한 관례) — 별도의 "보스 처치 확인" 로직 없이, 5층은 보스 방을 클리어해야만 `_stairs`(계단)가 활성화되므로(`RoomController.ClearRoom()`) 자연히 "보스를 해치워야 끝난다"가 성립함.
-- `SceneTransitionManager`에 `LoadMainScene()`(`_mainSceneName`, 기본 "MainScene") 추가됨 — `Panel_GameClear`의 버튼이 호출하면 `Time.timeScale`을 1로 복원한 뒤 `MainScene`으로 전환(복원하지 않으면 `MainScene`도 정지 상태로 로드됨).
-- [ ] `GameScene`의 `DungeonGenerator` Inspector에서 `_totalFloors`가 5인지 확인(기본값 그대로면 별도 설정 불필요)
-- [ ] `Canvas_ScreenSpace` 하위에 `Panel_GameClear`(위 UI 규격 치트시트 항목 참고) 제작 후 `DungeonGenerator._gameClearScreen`에 연결
-- [ ] `Panel_GameClear/Button_MainMenu`의 `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결
-- [ ] `MainScene`이 `File > Build Settings`에 등록되어 있는지 확인(기존 `SceneTransitionManager` 항목에서 이미 등록됨)
-- [ ] Play 모드로 1~5층을 순서대로 클리어하며 계단마다 다음 층이 생성되는지, 5층 보스를 처치하고 계단에 들어가면 새 던전 대신 `Panel_GameClear`가 뜨고 게임이 멈추는지, "메인 메뉴로" 버튼으로 `MainScene`에 정상 복귀하는지 확인
-
 ## 물병(EnemyWaterBottle) 공격 애니메이션 + 물웅덩이 장판(DamageZone)
-- 공격 시 물웅덩이(장판)가 자리에 남아 틱마다 지속 피해를 주도록 `MeleeEnemy.HandleTelegraphAfterAttack` 가상 메서드 + `DamageZone`(신규 컴포넌트) 추가, `EnemyWaterBottle`이 오버라이드해서 연결 완료(코드 작업, `Prefab_AttackTelegraph`를 그대로 재사용하므로 별도 프리팹 제작 없이 3개 물병 프리팹 모두 자동 적용됨). 장판 범위는 요청하신 대로 공격 예고 때 쓰인 `AttackAreaTelegraph` 모양을 그대로 재사용함.
-- [ ] (선택) `Prefab_Enemy_WaterBottle_Red/Yellow/Blue` 각각의 `_puddleDamagePerTick`(기본 1)/`_puddleTickInterval`(기본 1초)/`_puddleDuration`(기본 3초)을 색상별로 다르게 튜닝하고 싶으면 Inspector에서 조정(기본값 그대로면 3종 모두 동일하게 동작)
-- [ ] Play 모드에서 물병 공격 후 예고 장판이 사라지지 않고 그 자리에 남아있는지, 그 안에 서 있으면 매 `_puddleTickInterval`마다 피해를 받는지, `_puddleDuration` 후 자연히 사라지는지 확인
-- [ ] (선택, 아트) 지금은 장판이 공격 예고와 같은 스프라이트(반투명 원)를 그대로 재사용함 - "물웅덩이"로 구분되는 별도 색/스프라이트를 원하면 `Prefab_AttackTelegraph`와는 별개로 물병 전용 장판 프리팹을 만들어 `MeleeEnemy._telegraphPrefab`과는 별도 필드로 교체하는 리팩터링이 필요함(현재는 요청 범위 밖이라 미착수)
-- 물병 공격 애니메이션은 이미 존재하는 `Enemy.PlayAttackAnimation()`(Animator의 `Attack` Trigger)이 `MeleeEnemy.StartTelegraph()` 시점에 자동 호출되므로 코드 연결은 이미 되어 있음 - 실제 물병 전용 공격 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨.
-- [ ] 물병 `Animator Controller`에 공격 모션 State 추가하고 `Attack` Trigger로 전환되도록 연결(다른 몬스터가 이미 쓰는 관례와 동일 - `Claude/Analysis.md`의 Enemy 항목 참고)
+- 공격 예고 장판(`AttackAreaTelegraph`, 3색 공통 `Prefab_AttackTelegraph`)은 기존처럼 판정 후 파괴되고, 그 자리에 별도의 `_puddlePrefab`(색상별로 다른 스프라이트 지정 가능)을 새로 배치해 `DamageZone`을 부착하는 방식으로 구현됨(`MeleeEnemy.HandleTelegraphAfterAttack` 가상 메서드 + `EnemyWaterBottle` 오버라이드) — 예고 장판과 물웅덩이가 서로 다른 스프라이트를 쓸 수 있음. 웅덩이 크기는 예고 장판과 동일한 스케일(`_attackAreaScale` 적용값)을 그대로 물려받아 "장판 범위 = 공격 범위"를 유지함.
+- `Assets/Resources/Enemy/BottleR_pool.png`/`BottleY_pool.png`/`BottleB_pool.png`(이미 프로젝트에 추가된 색상별 물웅덩이 아트)를 각 물병 색상의 `_puddlePrefab`으로 연결하려면 아래 순서대로 프리팹을 만들어야 함:
+- [ ] `Prefab_AttackTelegraph`를 3번 복제해 `Prefab_Puddle_Red`/`Prefab_Puddle_Yellow`/`Prefab_Puddle_Blue`로 이름 변경(복제하면 `PolygonCollider2D`+`AttackAreaTelegraph` 컴포넌트가 이미 붙어있는 상태로 같이 복제됨)
+- [ ] 각 복제본의 `SpriteRenderer.Sprite`를 `BottleR_pool`/`BottleY_pool`/`BottleB_pool`로 교체
+- [ ] 교체한 스프라이트의 Import Settings → `Physics Shape`이 새 웅덩이 모양대로 잡혀 있는지 확인하고 `PolygonCollider2D`의 `Edit Collider`로 필요하면 보정(웅덩이 모양이 원래 원형 장판과 다르면 자동 생성된 외곽선이 어긋날 수 있음)
+- [ ] `Prefab_Enemy_WaterBottle_Red/Yellow/Blue` 각각의 `EnemyWaterBottle` Inspector → `_puddlePrefab`에 자기 색깔의 `Prefab_Puddle_*`를 연결(비워두면 물웅덩이 없이 예고 장판만 파괴되고 끝남)
+- [ ] (선택) 같은 3개 프리팹의 `_puddleDamagePerTick`(기본 1)/`_puddleTickInterval`(기본 1초)/`_puddleDuration`(기본 3초)을 색상별로 다르게 튜닝하고 싶으면 Inspector에서 조정
+- [ ] Play 모드에서 물병 공격 후 예고 장판이 사라진 자리에 색상에 맞는 물웅덩이가 새로 나타나는지, 그 안에 서 있으면 매 `_puddleTickInterval`마다 피해를 받는지, `_puddleDuration` 후 자연히 사라지는지 확인
+- 물병 공격 애니메이션은 이미 존재하는 `Enemy.PlayAttackAnimation()`(Animator의 `Attack` Trigger)이 `MeleeEnemy.StartTelegraph()` 시점에 자동 호출되므로 코드 연결은 이미 되어 있음 - 실제 물병 전용 공격 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨. `Prefab_Enemy_WaterBottle_Red/Yellow/Blue`는 이미 서로 다른 `Animator Controller` 애셋을 쓰고 있어(색상 틴트가 아니라 각자 별도 컨트롤러) 색상별 공격 클립을 각자의 컨트롤러에 넣어도 다른 색상에 영향 없음.
+- [ ] 물병 `Animator Controller`(색상별로 각자)에 공격 모션 State 추가하고 `Attack` Trigger로 전환되도록 연결(다른 몬스터가 이미 쓰는 관례와 동일 - `Claude/Analysis.md`의 Enemy 항목 참고)
+- [ ] Play 모드에서 각 색상 물병이 자기 색의 몸통/공격 모션/물웅덩이로 공격하는지 확인
 
