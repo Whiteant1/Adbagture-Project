@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: 4f343c92cf438f045899bee8a5c37f64
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8808884040249764102
+    second: boarderaser_eastjump_0
+  - first:
+      213: -5409678410263568822
+    second: boarderaser_eastjump_1
+  - first:
+      213: -7152784526992812928
+    second: boarderaser_eastjump_2
+  - first:
+      213: -4914947595011758803
+    second: boarderaser_eastjump_3
+  - first:
+      213: 4762264737416504484
+    second: boarderaser_eastjump_4
+  - first:
+      213: -4962908386653876743
+    second: boarderaser_eastjump_5
+  - first:
+      213: 6998587108002610925
+    second: boarderaser_eastjump_6
+  - first:
+      213: 9030545864300953791
+    second: boarderaser_eastjump_7
+  - first:
+      213: 4470269052410931047
+    second: boarderaser_eastjump_8
+  - first:
+      213: 9215609150029274522
+    second: boarderaser_eastjump_9
+  - first:
+      213: -3256039189864123805
+    second: boarderaser_eastjump_10
+  - first:
+      213: -8942337629366791969
+    second: boarderaser_eastjump_11
+  - first:
+      213: 6160498763505889979
+    second: boarderaser_eastjump_12
+  - first:
+      213: -254607520200333311
+    second: boarderaser_eastjump_13
+  - first:
+      213: -5090699099594136511
+    second: boarderaser_eastjump_14
+  - first:
+      213: 3239273932592060039
+    second: boarderaser_eastjump_15
+  - first:
+      213: 4872134904696560334
+    second: boarderaser_eastjump_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: boarderaser_eastjump_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 9
+        width: 47
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af61e4903ae80c580800000000000000
+      internalID: -8808884040249764102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_1
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 9
+        width: 47
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ed327c526fce4b0800000000000000
+      internalID: -5409678410263568822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_2
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 8
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084dea9ae543cbc90800000000000000
+      internalID: -7152784526992812928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 22
+        width: 46
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25e9ade3399acbb0800000000000000
+      internalID: -4914947595011758803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_4
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 32
+        width: 46
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a464101c86f61240800000000000000
+      internalID: 4762264737416504484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_5
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 28
+        width: 45
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd40b0fd15302bb0800000000000000
+      internalID: -4962908386653876743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_6
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 16
+        width: 43
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deebf1605e9ff1160800000000000000
+      internalID: 6998587108002610925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_7
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 2
+        width: 41
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb008812e91f25d70800000000000000
+      internalID: 9030545864300953791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_8
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 0
+        width: 53
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7672067c406990e30800000000000000
+      internalID: 4470269052410931047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_9
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 0
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d955012bb64ef70800000000000000
+      internalID: 9215609150029274522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_10
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 0
+        width: 61
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362f569ab9930d2d0800000000000000
+      internalID: -3256039189864123805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_11
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 0
+        width: 51
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0dbfbfd4f66e380800000000000000
+      internalID: -8942337629366791969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_12
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 0
+        width: 55
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb270065cfc7e7550800000000000000
+      internalID: 6160498763505889979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_13
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 8
+        width: 32
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108e0513fc3777cf0800000000000000
+      internalID: -254607520200333311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_14
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 9
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1446a4ef3243a59b0800000000000000
+      internalID: -5090699099594136511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_15
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 7
+        width: 25
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7861552ba7634fc20800000000000000
+      internalID: 3239273932592060039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boarderaser_eastjump_16
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 4
+        width: 31
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca5834d1ec4d9340800000000000000
+      internalID: 4872134904696560334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      boarderaser_eastjump_0: -8808884040249764102
+      boarderaser_eastjump_1: -5409678410263568822
+      boarderaser_eastjump_10: -3256039189864123805
+      boarderaser_eastjump_11: -8942337629366791969
+      boarderaser_eastjump_12: 6160498763505889979
+      boarderaser_eastjump_13: -254607520200333311
+      boarderaser_eastjump_14: -5090699099594136511
+      boarderaser_eastjump_15: 3239273932592060039
+      boarderaser_eastjump_16: 4872134904696560334
+      boarderaser_eastjump_2: -7152784526992812928
+      boarderaser_eastjump_3: -4914947595011758803
+      boarderaser_eastjump_4: 4762264737416504484
+      boarderaser_eastjump_5: -4962908386653876743
+      boarderaser_eastjump_6: 6998587108002610925
+      boarderaser_eastjump_7: 9030545864300953791
+      boarderaser_eastjump_8: 4470269052410931047
+      boarderaser_eastjump_9: 9215609150029274522
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

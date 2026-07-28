@@ -32,37 +32,7 @@
 
 ## 몬스터 공격 범위 모양 (AttackAreaTelegraph)
 - `MeleeEnemy`의 공격 판정이 원형 반지름(`_attackAreaRadius`, 삭제됨) 방식에서 `AttackAreaTelegraph`(`Assets/Scripts/Enemy/AttackAreaTelegraph.cs`, `PolygonCollider2D.OverlapPoint`로 판정) 방식으로 바뀜 — 장판 스프라이트 모양이 곧 실제 데미지 판정 범위가 되므로, 몬스터마다 원형/사각형/부채꼴 등 서로 다른 모양의 스프라이트만 갈아끼우면 판정 로직 수정 없이 그대로 반영됨. `_telegraphPrefab` 필드 타입이 `SpriteRenderer`에서 `AttackAreaTelegraph`로 바뀌어서 기존 6개 근접 몬스터 프리팹(`Prefab_Enemy_WaterBottle_Red/Yellow/Blue`, `Prefab_Enemy_Scissors`, `Prefab_Enemy_Dumbbell`, `Prefab_Enemy_Book`)의 `_telegraphPrefab` 연결이 타입 불일치로 전부 끊어짐 — 아래 순서대로 재연결 필요.
-- [ ] `Prefab_AttackTelegraph`(현재 빨간 반투명 원, Collider 없는 placeholder)를 열어 `PolygonCollider2D` 컴포넌트 추가(Is Trigger는 `AttackAreaTelegraph.Awake()`가 코드로 강제하므로 체크 안 해도 됨) 후 `AttackAreaTelegraph` 컴포넌트 추가
-- [ ] `Prefab_AttackTelegraph`의 스프라이트 Import Settings → `Physics Shape` 탭에서 원 모양대로 외곽선을 잡고(자동 생성 버튼 사용 가능), `PolygonCollider2D`의 `Edit Collider`로 확인/보정 — 이 모양이 곧 공격 판정 범위가 됨
-- [ ] 6개 근접 몬스터 프리팹 각각에서 `MeleeEnemy`(또는 하위 클래스) Inspector → `_telegraphPrefab`에 `Prefab_AttackTelegraph`를 다시 연결(타입이 바뀌어 기존 연결이 비어있음)
-- [ ] 같은 6개 프리팹에서 `_attackAreaScale`을 `(9, 9)`로 설정 — 기존 `_attackAreaRadius`가 전부 4.5였고(반지름 4.5 = 지름 9), `Prefab_AttackTelegraph`가 1×1 unit 원본이라 이전과 동일한 판정 크기를 유지하려면 이 값이 필요함(이후 몬스터별로 다른 크기/모양을 쓰고 싶으면 프리팹을 늘리거나 이 배율을 조정)
+- 6개 근접 몬스터 프리팹(`Prefab_Enemy_WaterBottle_Red/Yellow/Blue`, `Prefab_Enemy_Scissors`, `Prefab_Enemy_Dumbbell`, `Prefab_Enemy_Book`)의 `_telegraphPrefab`을 `Prefab_AttackTelegraph`의 `AttackAreaTelegraph` 컴포넌트로 재연결하고(기존엔 타입이 바뀌기 전 `SpriteRenderer` 컴포넌트를 가리키고 있어 끊어진 상태였음), `_attackAreaRadius`(삭제된 필드) 자리를 `_attackAreaScale: (9, 9)`로 교체 완료(.prefab 파일 직접 수정) — 기존 반지름 4.5(지름 9)와 동일한 판정 크기 유지.
+- [ ] `Prefab_AttackTelegraph`의 스프라이트 Import Settings → `Physics Shape` 탭에서 원 모양대로 외곽선이 잡혀 있는지 확인(현재 `PolygonCollider2D`엔 19점짜리 원형 외곽선이 이미 자동 생성되어 있음 — Unity가 스프라이트 알파 모양으로 자동 생성한 것으로 보이며, 에디터에서 `Edit Collider`로 실제 형태가 원에 가까운지 육안 확인만 필요)
 - [ ] Play 모드에서 근접 몬스터가 공격 예고 후 판정 범위 안에 있을 때만 명중(Debug.Log로 "Player를 공격함"/"빗나감" 확인)하는지 테스트
 
-## StatusEffectBar 인벤토리 연동 수정
-- [ ] `StatusEffectBar`를 `Canvas_ScreenSpace` 직계 자식에서 `UI_Inventory`(Panel_Inventory) 자식으로 재배치(하이어라키에서 드래그) — `CompartmentUI._panelRectTransform`이 움직이는 대상 자체의 자식이 돼야 슬라이드에 같이 딸려 올라감
-- [ ] `StatusEffectBar`의 RectTransform Anchor를 `(0.5, 1)`/Pivot `(0.5, 0)`으로 변경(패널 상단 중앙 기준), Anchored Position `(0, 20)`으로 설정 — 패널이 닫혀있든 열려있든 항상 패널의 "위" 바로 위에 위치
-- [ ] `UI_Inventory`(또는 그 상위)에 `RectMask2D`/`Mask`가 붙어있는지 확인 — 있다면 패널 rect 바깥(위쪽)에 위치한 `StatusEffectBar`가 가려질 수 있으므로 마스크 대상에서 제외하거나 마스크 없는 별도 부모로 조정
-
-## MainScene → GameScene 전환 (SceneTransitionManager)
-- `Assets/Scripts/Manager/SceneTransitionManager.cs`(`Singleton<SceneTransitionManager>`)가 `LoadGameScene()`으로 `SceneManager.LoadScene(_gameSceneName)`(기본값 "GameScene") 호출. `MainScene.unity`에 `SceneTransitionManager` 오브젝트를 배치하고 `Button_Start.OnClick`을 여기 연결하는 작업까지 코드가 아니라 `.unity`/`EditorBuildSettings.asset` 파일을 직접 수정해 반영함(커브 팝업 미렌더링 문제로 `.unity`를 직접 고쳤던 `Effect_Pickup` 사례와 동일한 방식) — 에디터에서 열었을 때 아래 항목이 실제로 정상 반영됐는지 확인 필요.
-- [ ] `MainScene` 하이어라키 루트에 `SceneTransitionManager` 오브젝트가 보이고 `SceneTransitionManager` 컴포넌트(Inspector에 `Game Scene Name` = "GameScene")가 정상 부착되어 있는지 확인
-- [ ] `Button_Start`의 Inspector → `Button` 컴포넌트 → `On Click ()`에 `SceneTransitionManager.LoadGameScene`이 연결되어 있는지 확인(비어 보이면 하이어라키에서 `SceneTransitionManager` 오브젝트를 드래그해 다시 연결)
-- [ ] `File > Build Settings`에 `MainScene`(index 0)/`GameScene`(index 1)이 등록되어 있는지 확인 — 기존에 등록돼 있던 `SampleScene.unity`는 실제 파일이 존재하지 않는 오래된 참조라 제거하고 이 두 씬으로 교체함
-- [ ] Play 모드로 `MainScene`에서 `Start` 버튼을 눌러 `GameScene`으로 정상 전환되는지 확인
-
-## AudioManager (BGM/SFX 볼륨)
-- `Assets/Scripts/Manager/AudioManager.cs`(`Singleton<AudioManager>`)가 `BgmVolume`/`SfxVolume`(0~1, `PlayerPrefs`에 저장)을 관리. `MainScene`에 `AudioManager` 오브젝트(자식 `BgmSource`/`SfxSource`, 각각 `AudioSource` 컴포넌트 하나씩)를 배치하고 `AudioManager` 컴포넌트의 `_bgmSource`/`_sfxSource` 필드에 연결하는 작업까지 `.unity` 파일을 직접 수정해 반영함 — 에디터에서 정상 반영됐는지 확인 필요.
-- [ ] `MainScene` 하이어라키 루트에 `AudioManager` 오브젝트와 그 자식 `BgmSource`/`SfxSource`가 보이는지 확인
-- [ ] `AudioManager` 컴포넌트 Inspector에서 `Bgm Source` = `BgmSource`, `Sfx Source` = `SfxSource`로 연결되어 있는지 확인
-- [ ] `BgmSource`의 `AudioSource` 컴포넌트: `Play On Awake` 꺼짐, `Loop` 켜짐 확인 (`SfxSource`는 둘 다 꺼짐 상태가 기본)
-- [ ] 실제 BGM/SFX 오디오 클립(`.wav`/`.mp3` 등)이 아직 없음 — 확보되면 `AudioManager.PlayBgm(AudioClip)`/`PlaySfx(AudioClip)`을 호출하는 곳(메인 메뉴 BGM 시작, 버튼 클릭음 등)을 연결해야 실제로 소리가 남
-
-## Panel_Settings (설정 창: BGM/SFX 볼륨 + 해상도)
-- `Assets/Scripts/UI/SettingsPanelUI.cs`가 슬라이더 2개(BGM/SFX)와 해상도 이전/다음 버튼(`TMP_Dropdown` 대신 채택 — Dropdown의 Template/Viewport/Content/Item 중첩 구조는 손으로 직접 만들기엔 오류 위험이 커서 이전/다음 버튼 + 값 표시 텍스트로 단순화)을 제어. `Panel_Settings`와 그 안의 `Text_Title`/`Label_Bgm`/`Slider_Bgm`(Background+Fill Area+Fill+Handle Slide Area+Handle 풀 구조)/`Label_Sfx`/`Slider_Sfx`/`Label_Resolution`/`Button_ResolutionPrev`/`Text_ResolutionValue`/`Button_ResolutionNext`/`Button_Close`까지 전부 `MainScene.unity` 파일을 직접 수정해 반영 완료(코드로 `SettingsPanelUI` 필드 연결, `Button_Option.OnClick`도 `Open()`으로 연결됨). 위 UI 규격 치트시트의 `Panel_Settings` 관련 행 참고.
-- [ ] 에디터에서 `MainScene`을 열어 `Canvas` 하위에 `Panel_Settings`(비활성 상태로 보임, 하이어라키에서 선택하면 Scene 뷰에 표시됨)와 그 안의 위 오브젝트들이 정상적으로 보이는지 확인
-- [ ] `Panel_Settings`(`SettingsPanelUI`) Inspector에서 `_bgmSlider`/`_sfxSlider`/`_resolutionValueText` 필드가 비어있지 않은지 확인
-- [ ] Play 모드에서 `Button_Option` 클릭 → 패널이 화면 중앙에 열리는지 확인
-- [ ] BGM/SFX 슬라이더를 움직여 값이 바뀌는지, Play 모드를 껐다 켜도(`PlayerPrefs`로 저장되므로) 마지막 값이 유지되는지 확인
-- [ ] `<`/`>` 버튼으로 해상도 값 텍스트가 순환하는지, 실제 창 크기가 바뀌는지 확인
-- [ ] `Button_Close`로 패널이 닫히는지 확인
-- 슬라이더/버튼은 스프라이트 없이 단색 사각형(placeholder, `Prefab_AttackTelegraph`와 같은 관례)으로 제작됨 — 실제 아트가 정해지면 `Background`/`Fill`/`Handle`/버튼 `Image`의 `Sprite`만 에디터에서 교체하면 됨(기능 코드 변경 불필요)

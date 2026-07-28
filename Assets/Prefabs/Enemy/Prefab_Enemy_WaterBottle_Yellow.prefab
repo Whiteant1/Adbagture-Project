@@ -177,10 +177,10 @@ MonoBehaviour:
   _dropItemData: {fileID: 11400000, guid: a067eb7e04864c498fc426865b1eee8a, type: 2}
   _detectionRange: 6
   _attackRange: 3
-  _attackAreaRadius: 4.5
+  _attackAreaScale: {x: 9, y: 9}
   _telegraphDuration: 1
   _attackInterval: 1.5
-  _telegraphPrefab: {fileID: 253584768286269472, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
+  _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
 --- !u!95 &6184789131363252736
 Animator:
   serializedVersion: 7
