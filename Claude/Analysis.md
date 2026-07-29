@@ -252,3 +252,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 9ca6986 | EnemyClockBomb이 터지기 직전 _explosionTelegraphPrefab을 소환해 폭발 범위를 잠깐 보여준 뒤 그 모양 기준으로 판정하도록 변경 - "폭발 범위가 안 보인다" 문제 수정 |
 | 0e4322e | MeleeEnemy.StartTelegraph()의 장판 스케일이 몬스터 자신의 스케일과 곱해지던 버그 수정(transform.lossyScale로 보정), EnemyClockBomb에 SyncAnimationToFuse() 추가로 애니메이션 재생 속도를 퓨즈 시간에 맞춤 |
 | 06dd286 | Clock/ClockBomb/Staircase 프리팹 값 조정, 계단 스프라이트(stair.png) 추가, GameScene 카메라 Orthographic Size 조정(10->8) |
+| 80e7416 | RoomController에 Stairs 프로퍼티 추가, DungeonGenerator가 Instantiate 직후 Stairs 회전을 Quaternion.identity로 되돌리도록 수정 - 방 회전에 따라 계단 방향이 함께 바뀌던 문제 해결 |
