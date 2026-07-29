@@ -1131,10 +1131,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 56922134}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -8, y: 300}
-  m_SizeDelta: {x: 600, y: 100}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -900, y: -125}
+  m_SizeDelta: {x: 100, y: 800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &917645033
 MonoBehaviour:
@@ -1504,6 +1504,8 @@ MonoBehaviour:
   _attackRange: 3
   _attackAngle: 90
   _stiffenRatio: 0.3
+  _showHitboxGizmo: 1
+  _hitboxGizmoColor: {r: 1, g: 0.15, b: 0.15, a: 0.2}
 --- !u!95 &1040371810
 Animator:
   serializedVersion: 7
@@ -2147,8 +2149,8 @@ MonoBehaviour:
   _length: 4
   _segmentCount: 20
   _trailBend: 70
-  _invertCurlDirection: 1
-  _swingDirectionOffset: 45
+  _invertCurlDirection: 0
+  _swingDirectionOffset: 15
   _frame1ReverseS:
     BendCurve:
       serializedVersion: 2
@@ -2226,31 +2228,22 @@ MonoBehaviour:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 0.2
-        inSlope: 1.2857143
-        outSlope: 1.2857143
+        time: -0.011846279
+        value: 0.19412078
+        inSlope: -6.556154
+        outSlope: -6.556154
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.35
-        value: 0.65
-        inSlope: 0.14285713
-        outSlope: 0.14285713
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
+        outWeight: 0.012303231
       - serializedVersion: 3
         time: 1
-        value: 0
-        inSlope: -1
-        outSlope: -1
+        value: -0.012339941
+        inSlope: 0.33138168
+        outSlope: 0.33138168
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0.33333334
+        inWeight: 0.092157595
         outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
