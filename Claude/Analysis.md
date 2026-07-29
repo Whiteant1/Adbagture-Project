@@ -233,3 +233,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | e7228b1 | WhipAttackVisual을 반대S→S→C→1자→잔여파동 5단계 ShapeKeyframe(AnimationCurve) 블렌딩 방식으로 재구현, 타이밍을 홀드/가속/임팩트홀드/반동 4구간으로 분리, GameScene LineRenderer의 빈 Materials 슬롯을 Default-Line으로 복구 |
 | 580aa1d | 채찍 스윙(Frame5 반동) 종료 후 라인이 즉시 지워지지 않고 FadeOutRoutine(colorGradient 알파 배율 페이드)으로 서서히 사라지도록 변경 |
 | 92a37c7 | 채찍 Frame1(반대S)->Frame2(S) 전환 구간에 가우시안 파동 봉우리(wavePos)가 손잡이->채찍 끝으로 이동하며 얹히도록 DrawWhip 확장 |
+| 19b063d | 채찍 Frame4(임팩트) 형태를 1자(직선)에서 반대C(C자와 반대 부호 곡선)로 변경, _frame4Straight를 _frame4ReverseC로 리네임 |
