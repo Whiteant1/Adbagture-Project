@@ -141,6 +141,13 @@ namespace Adbagture.Room
                     room.FloorVisual.rotation = Quaternion.identity;
                 }
 
+                // 계단도 바닥 타일과 동일하게 방향성 없는 아트라, 방이 회전해도 항상 정방향으로 보이도록
+                // 회전만 되돌림(위치는 방의 자식이라 회전 배치된 자리에 그대로 유지됨).
+                if (room.Stairs != null)
+                {
+                    room.Stairs.transform.rotation = Quaternion.identity;
+                }
+
                 rooms[entry.Key] = room;
                 doorsByRoom[entry.Key] = new List<Door>();
             }

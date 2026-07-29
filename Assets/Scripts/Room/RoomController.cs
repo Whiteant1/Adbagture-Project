@@ -18,6 +18,10 @@ namespace Adbagture.Room
         // 벽 타일맵은 문 뚫린 위치가 실제 연결 방향과 맞아야 하므로 이 대상에서 제외하고 방과 함께 회전시킨다.
         public Transform FloorVisual => _floorVisual;
 
+        // FloorVisual과 동일한 이유로 노출 - 계단도 방향성 없는 아트라 방이 회전해도
+        // DungeonGenerator가 이 오브젝트의 회전만 되돌려 항상 정방향으로 보이게 함.
+        public GameObject Stairs => _stairs;
+
         private readonly List<Adbagture.Enemy.Enemy> _aliveEnemies = new List<Adbagture.Enemy.Enemy>();
         private bool _isActive;
         private bool _isCleared;
