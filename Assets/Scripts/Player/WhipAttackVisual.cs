@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -5,18 +6,84 @@ namespace Adbagture.Player
 {
     // 채찍 공격의 시각 연출 전용 컴포넌트. 실제 피해 판정(부채꼴 범위)은 PlayerAttack이 담당하고,
     // 여기서는 스프라이트/프리팹 없이 LineRenderer만으로 "휘두르는" 느낌의 연출만 그림.
+    // 반대S(준비) -> S(파동 전달) -> C(가속) -> 1자(임팩트) -> 잔여 파동(반동) 5단계 키프레임을
+    // 시간에 따라 블렌딩해서 그리는 방식.
     [RequireComponent(typeof(LineRenderer))]
     public class WhipAttackVisual : MonoBehaviour
     {
+        [Serializable]
+        public class ShapeKeyframe
+        {
+            [Tooltip("세그먼트 위치(가로축 0=손잡이 ~ 1=채찍 끝)별 휘어짐 배율(세로축 -1~1) - 이 커브의 모양 자체가 반대S/S/C/1자 등의 실루엣이 됨")]
+            public AnimationCurve BendCurve;
+            [Tooltip("이 프레임에서의 길이 배율(1보다 크면 임팩트 순간 확 늘어나는 스트레치 연출)")]
+            public float LengthMultiplier = 1f;
+            [Tooltip("이 프레임에서의 두께 배율(임팩트 순간 두껍게 하면 타격감이 강조됨)")]
+            public float WidthMultiplier = 1f;
+
+            public ShapeKeyframe() { }
+
+            public ShapeKeyframe(AnimationCurve bendCurve, float lengthMultiplier = 1f, float widthMultiplier = 1f)
+            {
+                BendCurve = bendCurve;
+                LengthMultiplier = lengthMultiplier;
+                WidthMultiplier = widthMultiplier;
+            }
+        }
+
         [SerializeField, Tooltip("채찍 라인이 그려지는 길이(월드 유닛) - PlayerAttack._attackRange와 별개로 조절 가능")]
         private float _length = 3f;
-        [SerializeField] private float _swingDuration = 0.12f;
         [SerializeField] private int _segmentCount = 10;
-        [SerializeField, Tooltip("스윙 중 끝쪽이 지나온 방향으로 처지는 정도(도) - 값을 키울수록 채찍이 더 크게 휘어짐")]
+        [SerializeField, Tooltip("ShapeKeyframe.BendCurve 값에 곱해지는 전체 각도 스케일(도) - 값을 키울수록 채찍이 더 크게 휘어짐")]
         private float _trailBend = 50f;
+
+        [Header("형태(Shape) 5단계 키프레임")]
+        [SerializeField, Tooltip("1) 준비 - 반대 S자: 힘을 모으는 예비 동작")]
+        private ShapeKeyframe _frame1ReverseS = new ShapeKeyframe(CreateCurve((0f, -1f), (0.5f, 0.6f), (1f, 0f)));
+        [SerializeField, Tooltip("2) 파동 전달 - S자: 손잡이에서 채찍 끝으로 힘이 이동")]
+        private ShapeKeyframe _frame2S = new ShapeKeyframe(CreateCurve((0f, 1f), (0.5f, -0.6f), (1f, 0f)));
+        [SerializeField, Tooltip("3) 가속 - C자: 타격 직전 팽팽하게 당겨진 구간")]
+        private ShapeKeyframe _frame3C = new ShapeKeyframe(CreateCurve((0f, 1f), (1f, 0f)));
+        [SerializeField, Tooltip("4) 타격/임팩트 - 1자: 채찍이 쫙 펴지며 순간 임팩트 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
+        private ShapeKeyframe _frame4Straight = new ShapeKeyframe(CreateCurve((0f, 0f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
+        [SerializeField, Tooltip("5) 반동 - 살짝 굽혀진 형태: 타격 후 튕겨 나가는 잔여 파동 및 회수 준비")]
+        private ShapeKeyframe _frame5Recoil = new ShapeKeyframe(CreateCurve((0f, -0.35f), (1f, 0f)));
+
+        [Header("타이밍 & 스페이싱(Timing & Spacing)")]
+        [SerializeField, Tooltip("Frame1(반대S) 자세를 유지하며 힘을 모으는 홀드 시간(초)")]
+        private float _windUpHoldDuration = 0.05f;
+        [SerializeField, Tooltip("Frame1 -> 2 -> 3 -> 4로 휘두르며 가속하는 시간(초)")]
+        private float _forwardSwingDuration = 0.10f;
+        [SerializeField, Range(0f, 1f), Tooltip("가속 구간(_forwardSwingDuration) 진행도 중 Frame2(S자)에 도달하는 시점")]
+        private float _frame2ArrivalRatio = 0.35f;
+        [SerializeField, Range(0f, 1f), Tooltip("가속 구간(_forwardSwingDuration) 진행도 중 Frame3(C자)에 도달하는 시점")]
+        private float _frame3ArrivalRatio = 0.7f;
+        [SerializeField, Tooltip("가속 구간의 이징 커브 - 기본값은 초반엔 느리게 시작해 후반에 빠르게 몰아붙이는 형태")]
+        private AnimationCurve _accelerationCurve = CreateCurve((0f, 0f), (0.4f, 0.1f), (1f, 1f));
+        [SerializeField, Tooltip("Frame4(1자, 임팩트) 모양을 강하게 유지하는 시간(초) - 1~2프레임 정도로 짧고 강하게")]
+        private float _impactHoldDuration = 0.03f;
+        [SerializeField, Tooltip("Frame4 -> 5로 반동하며 풀어지는 시간(초)")]
+        private float _recoilDuration = 0.08f;
 
         private LineRenderer _lineRenderer;
         private Coroutine _swingCoroutine;
+        private bool _isPaused;
+
+        private static AnimationCurve CreateCurve(params (float time, float value)[] points)
+        {
+            var curve = new AnimationCurve();
+            foreach ((float time, float value) in points)
+            {
+                curve.AddKey(time, value);
+            }
+
+            for (int i = 0; i < curve.length; i++)
+            {
+                curve.SmoothTangents(i, 0f);
+            }
+
+            return curve;
+        }
 
         private void Awake()
         {
@@ -32,45 +99,137 @@ namespace Adbagture.Player
                 StopCoroutine(_swingCoroutine);
             }
 
+            _isPaused = false;
             _swingCoroutine = StartCoroutine(SwingRoutine(origin, direction, angle));
         }
 
-        // 부채꼴의 한쪽 끝에서 반대쪽 끝까지 채찍 끝이 훑고 지나가는 것처럼 라인을 스윕시킴
+        // 테스트/툴링용: 외부(에디터 스크립트, 임시 입력 등)에서 재생을 멈추거나 이어갈 때 사용
+        public void Pause() => _isPaused = true;
+
+        public void Resume() => _isPaused = false;
+
+        public void Stop()
+        {
+            if (_swingCoroutine != null)
+            {
+                StopCoroutine(_swingCoroutine);
+                _swingCoroutine = null;
+            }
+
+            _lineRenderer.positionCount = 0;
+            _lineRenderer.widthMultiplier = 1f;
+        }
+
+        [ContextMenu("Test Swing (정면 방향으로 테스트 재생)")]
+        private void TestSwing()
+        {
+            Play(transform.position, transform.right, 90f);
+        }
+
+        // 부채꼴의 한쪽 끝에서 반대쪽 끝까지 채찍 끝이 훑고 지나가는 것처럼 라인을 스윕시키면서,
+        // 동시에 형태(Shape)도 반대S -> S -> C -> 1자 -> 잔여파동 순서로 블렌딩함
         private IEnumerator SwingRoutine(Vector3 origin, Vector2 direction, float angle)
         {
             float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             float halfAngle = angle * 0.5f;
-            float elapsed = 0f;
+            float startAngle = baseAngle - halfAngle;
+            float endAngle = baseAngle + halfAngle;
+
+            float windUpEnd = _windUpHoldDuration;
+            float forwardEnd = windUpEnd + _forwardSwingDuration;
+            float impactEnd = forwardEnd + _impactHoldDuration;
+            float recoilEnd = impactEnd + _recoilDuration;
 
             _lineRenderer.positionCount = _segmentCount + 1;
+            float elapsed = 0f;
 
-            while (elapsed < _swingDuration)
+            while (elapsed < recoilEnd)
             {
-                elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / _swingDuration);
-                float tipAngle = Mathf.Lerp(baseAngle - halfAngle, baseAngle + halfAngle, t);
+                if (_isPaused)
+                {
+                    yield return null;
+                    continue;
+                }
 
-                // 스윙 진행도(t)에 따라 -1(오목)에서 +1(볼록)로 부드럽게 부호가 바뀌어, 스윙 시작엔 한쪽으로
-                // 오목하게 휘었다가 중반부에 곧게 펴지고 후반부엔 반대쪽으로 볼록하게 휘는 채찍 스냅 느낌을 냄
-                float curveDirection = -Mathf.Cos(t * Mathf.PI);
-                DrawWhip(origin, tipAngle, curveDirection);
+                elapsed += Time.deltaTime;
+
+                float tipAngle;
+                ShapeKeyframe fromFrame;
+                ShapeKeyframe toFrame;
+                float blend;
+
+                if (elapsed <= windUpEnd)
+                {
+                    // Frame1(반대S) 유지 - 힘을 모으는 홀드 구간
+                    tipAngle = startAngle;
+                    fromFrame = toFrame = _frame1ReverseS;
+                    blend = 0f;
+                }
+                else if (elapsed <= forwardEnd)
+                {
+                    // Frame1 -> 2 -> 3 -> 4로 가속하며 스윙 각도도 함께 진행
+                    float localT = Mathf.Clamp01((elapsed - windUpEnd) / _forwardSwingDuration);
+                    float paced = _accelerationCurve.Evaluate(localT);
+                    tipAngle = Mathf.Lerp(startAngle, endAngle, paced);
+
+                    if (paced <= _frame2ArrivalRatio)
+                    {
+                        fromFrame = _frame1ReverseS;
+                        toFrame = _frame2S;
+                        blend = Mathf.InverseLerp(0f, _frame2ArrivalRatio, paced);
+                    }
+                    else if (paced <= _frame3ArrivalRatio)
+                    {
+                        fromFrame = _frame2S;
+                        toFrame = _frame3C;
+                        blend = Mathf.InverseLerp(_frame2ArrivalRatio, _frame3ArrivalRatio, paced);
+                    }
+                    else
+                    {
+                        fromFrame = _frame3C;
+                        toFrame = _frame4Straight;
+                        blend = Mathf.InverseLerp(_frame3ArrivalRatio, 1f, paced);
+                    }
+                }
+                else if (elapsed <= impactEnd)
+                {
+                    // Frame4(1자) 유지 - 가장 강한 임팩트 순간, 짧고 강하게
+                    tipAngle = endAngle;
+                    fromFrame = toFrame = _frame4Straight;
+                    blend = 0f;
+                }
+                else
+                {
+                    // Frame4 -> 5로 반동하며 풀어짐
+                    float localT = Mathf.Clamp01((elapsed - impactEnd) / _recoilDuration);
+                    tipAngle = endAngle;
+                    fromFrame = _frame4Straight;
+                    toFrame = _frame5Recoil;
+                    blend = localT;
+                }
+
+                DrawWhip(origin, tipAngle, fromFrame, toFrame, blend);
                 yield return null;
             }
 
             _lineRenderer.positionCount = 0;
+            _lineRenderer.widthMultiplier = 1f;
         }
 
-        // 끝(tip)은 항상 현재 스윙 각도를 그대로 따라가고, 밑동에 가까울수록 이전 각도 쪽으로 처지게 그려
-        // 채찍이 휘어지며 딸려오는 것처럼 보이게 함(밑동은 반지름이 작아 각도 차이가 거의 안 보임).
-        // curveDirection의 부호로 볼록/오목 방향을 뒤집음
-        private void DrawWhip(Vector3 origin, float tipAngleDegrees, float curveDirection)
+        // 끝(tip)은 항상 현재 스윙 각도를 그대로 따라가고, 밑동에 가까울수록 두 키프레임을 블렌딩한
+        // BendCurve 값만큼 처지게 그려 채찍이 휘어지며 딸려오는 것처럼 보이게 함
+        private void DrawWhip(Vector3 origin, float tipAngleDegrees, ShapeKeyframe from, ShapeKeyframe to, float blend)
         {
+            float length = _length * Mathf.Lerp(from.LengthMultiplier, to.LengthMultiplier, blend);
+            _lineRenderer.widthMultiplier = Mathf.Lerp(from.WidthMultiplier, to.WidthMultiplier, blend);
+
             for (int i = 0; i <= _segmentCount; i++)
             {
-                float t = (float)i / _segmentCount;
-                float bend = (1f - t) * _trailBend * curveDirection;
+                float segmentT = (float)i / _segmentCount;
+                float bendMultiplier = Mathf.Lerp(from.BendCurve.Evaluate(segmentT), to.BendCurve.Evaluate(segmentT), blend);
+                float bend = bendMultiplier * _trailBend;
                 float segmentAngle = (tipAngleDegrees - bend) * Mathf.Deg2Rad;
-                Vector3 point = origin + new Vector3(Mathf.Cos(segmentAngle), Mathf.Sin(segmentAngle), 0f) * (t * _length);
+                Vector3 point = origin + new Vector3(Mathf.Cos(segmentAngle), Mathf.Sin(segmentAngle), 0f) * (segmentT * length);
                 _lineRenderer.SetPosition(i, point);
             }
         }
