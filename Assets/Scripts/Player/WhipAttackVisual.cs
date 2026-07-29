@@ -65,8 +65,15 @@ namespace Adbagture.Player
         [SerializeField, Tooltip("Frame4 -> 5로 반동하며 풀어지는 시간(초)")]
         private float _recoilDuration = 0.08f;
 
+        [Header("사라짐(Fade Out)")]
+        [SerializeField, Tooltip("스윙이 끝난 뒤 라인이 즉시 지워지지 않고 서서히 사라지는 시간(초)")]
+        private float _fadeOutDuration = 0.15f;
+        [SerializeField, Tooltip("사라짐 진행도(0~1)에 따른 알파 배율 커브 - 기본은 1(완전 불투명)에서 0(투명)으로 감소")]
+        private AnimationCurve _fadeOutCurve = CreateCurve((0f, 1f), (1f, 0f));
+
         private LineRenderer _lineRenderer;
         private Coroutine _swingCoroutine;
+        private Gradient _baseGradient;
         private bool _isPaused;
 
         private static AnimationCurve CreateCurve(params (float time, float value)[] points)
@@ -90,6 +97,7 @@ namespace Adbagture.Player
             _lineRenderer = GetComponent<LineRenderer>();
             _lineRenderer.useWorldSpace = true;
             _lineRenderer.positionCount = 0;
+            _baseGradient = _lineRenderer.colorGradient;
         }
 
         public void Play(Vector3 origin, Vector2 direction, float angle)
@@ -100,6 +108,7 @@ namespace Adbagture.Player
             }
 
             _isPaused = false;
+            ApplyAlpha(1f);
             _swingCoroutine = StartCoroutine(SwingRoutine(origin, direction, angle));
         }
 
@@ -118,6 +127,7 @@ namespace Adbagture.Player
 
             _lineRenderer.positionCount = 0;
             _lineRenderer.widthMultiplier = 1f;
+            ApplyAlpha(1f);
         }
 
         [ContextMenu("Test Swing (정면 방향으로 테스트 재생)")]
@@ -212,8 +222,48 @@ namespace Adbagture.Player
                 yield return null;
             }
 
+            yield return FadeOutRoutine();
+        }
+
+        // 스윙(Frame5 반동)이 끝난 뒤 라인을 즉시 지우지 않고, 마지막으로 그려진 모양/위치는 그대로 둔 채
+        // 알파값만 _fadeOutDuration 동안 서서히 낮춰 사라지게 함
+        private IEnumerator FadeOutRoutine()
+        {
+            float fadeElapsed = 0f;
+
+            while (fadeElapsed < _fadeOutDuration)
+            {
+                if (_isPaused)
+                {
+                    yield return null;
+                    continue;
+                }
+
+                fadeElapsed += Time.deltaTime;
+                float alpha = _fadeOutCurve.Evaluate(Mathf.Clamp01(fadeElapsed / _fadeOutDuration));
+                ApplyAlpha(alpha);
+                yield return null;
+            }
+
             _lineRenderer.positionCount = 0;
             _lineRenderer.widthMultiplier = 1f;
+            ApplyAlpha(1f);
+        }
+
+        // LineRenderer의 원래 colorGradient(색상)는 유지한 채 알파 키값에만 배율을 곱해 페이드 연출
+        private void ApplyAlpha(float alphaMultiplier)
+        {
+            GradientAlphaKey[] baseAlphaKeys = _baseGradient.alphaKeys;
+            var alphaKeys = new GradientAlphaKey[baseAlphaKeys.Length];
+
+            for (int i = 0; i < baseAlphaKeys.Length; i++)
+            {
+                alphaKeys[i] = new GradientAlphaKey(baseAlphaKeys[i].alpha * alphaMultiplier, baseAlphaKeys[i].time);
+            }
+
+            var gradient = new Gradient();
+            gradient.SetKeys(_baseGradient.colorKeys, alphaKeys);
+            _lineRenderer.colorGradient = gradient;
         }
 
         // 끝(tip)은 항상 현재 스윙 각도를 그대로 따라가고, 밑동에 가까울수록 두 키프레임을 블렌딩한
