@@ -247,3 +247,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | edd31eb | 채찍 Frame3(_frame3ReverseCWeak, 역C)을 _frame3WaveAdvance로 교체 - 새 굽음 방향 대신 Frame2(S) 파동 봉우리가 채찍 끝 쪽으로 더 전진한 상태로 재정의 |
 | da665fc | 히트박스 기즈모(OnDrawGizmos)의 회전 방향이 반대로 보이던 문제 수정 - Vector3.SignedAngle로 부호 있는 회전각을 직접 계산해 DrawSolidArc에 전달 |
 | 372b10e | 히트박스 표시 기즈모 완전 제거, PlayerAttack._attackRange 기본값을 3->4로 올려 WhipAttackVisual._length(시각 연출 길이)와 맞춤 |
+| 6ae7e9c | Eraser 몬스터(EnemyEraser, MeleeEnemy 빈 구현체) 추가, Prefab_Enemy_Eraser를 EnemyWaterBottle 복제본에서 EnemyEraser 컴포넌트로 교체(물웅덩이 필드 제거) |
