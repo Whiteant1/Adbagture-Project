@@ -244,3 +244,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | a30c0cf | 공격 시 PlayerController.Stiffen()으로 잠깐 이동 불가(경직) 상태 추가, 경직시간이 공격 간격(1/AttacksPerSecond)에 비례하도록 구현 |
 | 1be5fca | 채찍 S-반대C 사이에 역C(약하게, _frame3ReverseCWeak) 프레임 추가해 4단계로 확장, PlayerAttack에 OnDrawGizmos로 히트박스 부채꼴을 옅게 표시하는 기능 추가(_showHitboxGizmo/_hitboxGizmoColor) |
 | edd31eb | 채찍 Frame3(_frame3ReverseCWeak, 역C)을 _frame3WaveAdvance로 교체 - 새 굽음 방향 대신 Frame2(S) 파동 봉우리가 채찍 끝 쪽으로 더 전진한 상태로 재정의 |
+| da665fc | 히트박스 기즈모(OnDrawGizmos)의 회전 방향이 반대로 보이던 문제 수정 - Vector3.SignedAngle로 부호 있는 회전각을 직접 계산해 DrawSolidArc에 전달 |
