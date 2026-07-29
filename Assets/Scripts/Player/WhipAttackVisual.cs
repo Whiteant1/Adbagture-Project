@@ -12,8 +12,8 @@ namespace Adbagture.Player
         private float _length = 3f;
         [SerializeField] private float _swingDuration = 0.12f;
         [SerializeField] private int _segmentCount = 10;
-        [SerializeField, Tooltip("스윙 중 끝쪽이 지나온 방향으로 처지는 정도(도) - 채찍이 휘어지는 느낌용")]
-        private float _trailBend = 25f;
+        [SerializeField, Tooltip("스윙 중 끝쪽이 지나온 방향으로 처지는 정도(도) - 값을 키울수록 채찍이 더 크게 휘어짐")]
+        private float _trailBend = 50f;
 
         private LineRenderer _lineRenderer;
         private Coroutine _swingCoroutine;
