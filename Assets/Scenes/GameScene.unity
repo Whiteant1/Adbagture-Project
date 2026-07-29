@@ -2166,7 +2166,7 @@ MonoBehaviour:
   _length: 5
   _swingDuration: 0.2
   _segmentCount: 10
-  _trailBend: 25
+  _trailBend: 50
 --- !u!120 &1360180414
 LineRenderer:
   serializedVersion: 3
