@@ -52,7 +52,7 @@ namespace Adbagture.Player
 
             if (_whipVisual != null)
             {
-                _whipVisual.Play(origin, direction, _attackRange, _attackAngle);
+                _whipVisual.Play(origin, direction, _attackAngle);
             }
 
             HitEnemiesInCone(origin, direction);
