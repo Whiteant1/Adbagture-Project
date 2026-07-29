@@ -231,3 +231,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | cd286e7 | WhipAttackVisual._length를 PlayerAttack._attackRange와 분리된 독립 필드로 변경, LineRenderer Materials 슬롯이 비어있어 시각 연출이 전혀 안 보이던 문제 수정(Default-Line 머티리얼 지정), 스윙 진행도에 따라 볼록(+1)→오목(-1)으로 부드럽게 전환되는 curveDirection 추가로 채찍 스냅 연출 강화 |
 | a6dc85b | 채찍 스윙 곡선 방향을 볼록→오목에서 오목→볼록 전환으로 수정(curveDirection 부호 반전) |
 | e7228b1 | WhipAttackVisual을 반대S→S→C→1자→잔여파동 5단계 ShapeKeyframe(AnimationCurve) 블렌딩 방식으로 재구현, 타이밍을 홀드/가속/임팩트홀드/반동 4구간으로 분리, GameScene LineRenderer의 빈 Materials 슬롯을 Default-Line으로 복구 |
+| 580aa1d | 채찍 스윙(Frame5 반동) 종료 후 라인이 즉시 지워지지 않고 FadeOutRoutine(colorGradient 알파 배율 페이드)으로 서서히 사라지도록 변경 |
