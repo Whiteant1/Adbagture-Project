@@ -6,7 +6,9 @@ namespace Adbagture.Enemy
 {
     // 리그 오브 레전드 질리언 Q(시한폭탄)처럼, 목표 지점까지 날아가 떨어진 뒤 일정 시간(퓨즈) 후 터지는 투척 폭탄.
     // 목표 지점은 던져지는 순간 고정되므로(투척 후 플레이어를 계속 쫓아가지 않음) 스킬샷처럼 회피 가능함.
-    // 폭발 판정 범위는 같은 오브젝트의 AttackAreaTelegraph(PolygonCollider2D) 모양을 그대로 사용함.
+    // 퓨즈가 다 되면 곧바로 터지지 않고, 폭발 범위를 보여주는 별도 장판(_explosionTelegraphPrefab)을
+    // 잠깐 소환해 눈에 보이게 한 뒤 그 장판 모양을 기준으로 판정("범위가 안 보인다"는 피드백 반영,
+    // MeleeEnemy가 공격 전 장판으로 예고하는 것과 동일한 관례).
     [RequireComponent(typeof(AttackAreaTelegraph))]
     public class EnemyClockBomb : MonoBehaviour
     {
@@ -14,7 +16,14 @@ namespace Adbagture.Enemy
         private float _travelDuration = 0.5f;
         [SerializeField, Tooltip("목표 지점에 도착한 뒤 터지기까지 대기하는 시간(초) - 질리언 Q의 폭탄 타이머에 해당")]
         private float _fuseDuration = 2f;
+        [SerializeField, Tooltip("폭발 범위를 눈에 보이게 표시할 장판 프리팹(Prefab_AttackTelegraph 등, MeleeEnemy._telegraphPrefab과 동일한 것 재사용 가능) - 비워두면 기존처럼 폭탄 자신의 판정 모양으로만 조용히 터짐")]
+        private AttackAreaTelegraph _explosionTelegraphPrefab;
+        [SerializeField, Tooltip("_explosionTelegraphPrefab의 스프라이트/PolygonCollider2D 원본 크기에 곱해지는 배율 - 실제 폭발 범위가 이 크기가 됨")]
+        private Vector2 _explosionAreaScale = Vector2.one;
+        [SerializeField, Tooltip("폭발 범위 장판을 보여준 뒤 실제로 판정/폭발하기까지 대기하는 시간(초) - 이 순간 동안 플레이어가 범위를 보고 피할 수 있음")]
+        private float _explosionTelegraphDuration = 0.4f;
 
+        // 착지 후 째깍거리는 스프라이트 연출 전용(자기 자신) - 실제 폭발 판정에는 더 이상 사용하지 않음
         private AttackAreaTelegraph _area;
         private Vector3 _startPosition;
         private Vector3 _targetPosition;
@@ -49,14 +58,33 @@ namespace Adbagture.Enemy
 
             yield return new WaitForSeconds(_fuseDuration);
 
-            Explode();
+            yield return TelegraphAndExplode();
         }
 
-        private void Explode()
+        // 터지기 직전에 폭발 범위를 보여주는 장판을 소환해 잠깐 노출한 뒤(플레이어가 보고 피할 시간을 줌)
+        // 그 장판의 모양을 기준으로 실제 판정을 수행. _explosionTelegraphPrefab이 비어있으면
+        // 이 단계 없이 곧바로 폭탄 자신의 판정 모양으로 터짐(하위 호환).
+        private IEnumerator TelegraphAndExplode()
+        {
+            AttackAreaTelegraph explosionTelegraph = null;
+
+            if (_explosionTelegraphPrefab != null)
+            {
+                explosionTelegraph = Instantiate(_explosionTelegraphPrefab, transform.position, Quaternion.identity);
+                explosionTelegraph.transform.localScale = new Vector3(_explosionAreaScale.x, _explosionAreaScale.y, 1f);
+                explosionTelegraph.PlayGrowthAnimation(_explosionTelegraphDuration);
+
+                yield return new WaitForSeconds(_explosionTelegraphDuration);
+            }
+
+            Explode(explosionTelegraph != null ? explosionTelegraph : _area);
+        }
+
+        private void Explode(AttackAreaTelegraph judgeArea)
         {
             PlayerController player = FindFirstObjectByType<PlayerController>();
 
-            if (player != null && _area.Contains(player.transform.position))
+            if (player != null && judgeArea.Contains(player.transform.position))
             {
                 PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
                 if (playerHealth != null)
@@ -68,6 +96,11 @@ namespace Adbagture.Enemy
             else
             {
                 Debug.Log($"{name}이(가) 폭발했지만 Player가 범위를 벗어나 빗나감");
+            }
+
+            if (judgeArea != _area)
+            {
+                Destroy(judgeArea.gameObject);
             }
 
             Destroy(gameObject);
