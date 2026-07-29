@@ -1,0 +1,711 @@
+fileFormatVersion: 2
+guid: 436d35c6bc0adf240ba76fb194e55084
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -916454428657319283
+    second: schoolclock_southjump_0
+  - first:
+      213: -7776527027849209188
+    second: schoolclock_southjump_1
+  - first:
+      213: 4455355201963624900
+    second: schoolclock_southjump_2
+  - first:
+      213: -6717847482275219258
+    second: schoolclock_southjump_3
+  - first:
+      213: 3223963371601409399
+    second: schoolclock_southjump_4
+  - first:
+      213: -5061983872907584148
+    second: schoolclock_southjump_5
+  - first:
+      213: 6904478056555412406
+    second: schoolclock_southjump_6
+  - first:
+      213: 6238983203562735007
+    second: schoolclock_southjump_7
+  - first:
+      213: -4244078870675561013
+    second: schoolclock_southjump_8
+  - first:
+      213: -1210119677154845486
+    second: schoolclock_southjump_9
+  - first:
+      213: 7870422666567897197
+    second: schoolclock_southjump_10
+  - first:
+      213: -8367161465674956824
+    second: schoolclock_southjump_11
+  - first:
+      213: 8543809645960303306
+    second: schoolclock_southjump_12
+  - first:
+      213: 4344892016992307328
+    second: schoolclock_southjump_13
+  - first:
+      213: -9174133395613806162
+    second: schoolclock_southjump_14
+  - first:
+      213: -2803555890114166974
+    second: schoolclock_southjump_15
+  - first:
+      213: -2135323042919531822
+    second: schoolclock_southjump_16
+  - first:
+      213: 5059437484644782879
+    second: schoolclock_southjump_17
+  - first:
+      213: 5549804838489435722
+    second: schoolclock_southjump_18
+  - first:
+      213: -4525022217245836183
+    second: schoolclock_southjump_19
+  - first:
+      213: -3746216773238218932
+    second: schoolclock_southjump_20
+  - first:
+      213: -5847560431480722515
+    second: schoolclock_southjump_21
+  - first:
+      213: 8933820207798846386
+    second: schoolclock_southjump_22
+  - first:
+      213: 5493769362807176210
+    second: schoolclock_southjump_23
+  - first:
+      213: 3764706628423692602
+    second: schoolclock_southjump_24
+  - first:
+      213: -5974781920539174592
+    second: schoolclock_southjump_25
+  - first:
+      213: -4230227310584835315
+    second: schoolclock_southjump_26
+  - first:
+      213: 8287811164299975061
+    second: schoolclock_southjump_27
+  - first:
+      213: 8076275826431620974
+    second: schoolclock_southjump_28
+  - first:
+      213: 3024405642056280391
+    second: schoolclock_southjump_29
+  - first:
+      213: 5583170240966000719
+    second: schoolclock_southjump_30
+  - first:
+      213: -4797958883138014145
+    second: schoolclock_southjump_31
+  - first:
+      213: -2566101401766250997
+    second: schoolclock_southjump_32
+  - first:
+      213: -257124931700668221
+    second: schoolclock_southjump_33
+  - first:
+      213: -1176962113753537829
+    second: schoolclock_southjump_34
+  - first:
+      213: 8711744272523292281
+    second: schoolclock_southjump_35
+  - first:
+      213: 9116949772047860620
+    second: schoolclock_southjump_36
+  - first:
+      213: 5726252648282812985
+    second: schoolclock_southjump_37
+  - first:
+      213: -7263564466216129155
+    second: schoolclock_southjump_38
+  - first:
+      213: 5434700111645196452
+    second: schoolclock_southjump_39
+  - first:
+      213: 284701530774811708
+    second: schoolclock_southjump_40
+  - first:
+      213: -1378318243615924265
+    second: schoolclock_southjump_41
+  - first:
+      213: 4348289082298986720
+    second: schoolclock_southjump_42
+  - first:
+      213: 6290876330798641375
+    second: schoolclock_southjump_43
+  - first:
+      213: 4847645223784531286
+    second: schoolclock_southjump_44
+  - first:
+      213: 8373854852716124874
+    second: schoolclock_southjump_45
+  - first:
+      213: 3885435652913912610
+    second: schoolclock_southjump_46
+  - first:
+      213: 3614486079854613236
+    second: schoolclock_southjump_47
+  - first:
+      213: 1029438143130814117
+    second: schoolclock_southjump_48
+  - first:
+      213: -3937206552050814298
+    second: schoolclock_southjump_49
+  - first:
+      213: -1439638704110589192
+    second: schoolclock_southjump_50
+  - first:
+      213: 5229157730125006784
+    second: schoolclock_southjump_51
+  - first:
+      213: -5291237515353366976
+    second: schoolclock_southjump_52
+  - first:
+      213: 3009277350656362184
+    second: schoolclock_southjump_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: schoolclock_southjump_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 18
+        width: 58
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d820c0f7d891843f0800000000000000
+      internalID: -916454428657319283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 18
+        width: 58
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ad2d6bed9341490800000000000000
+      internalID: -7776527027849209188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_2
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 18
+        width: 58
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c90b3163f994dd30800000000000000
+      internalID: 4455355201963624900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 18
+        width: 58
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8bbbbbe4965c2a0800000000000000
+      internalID: -6717847482275219258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_4
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 17
+        width: 58
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7753c2dea91ddbc20800000000000000
+      internalID: 3223963371601409399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_5
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 16
+        width: 58
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d5694bc7830c9b0800000000000000
+      internalID: -5061983872907584148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_6
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 14
+        width: 58
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbf6700632a1df50800000000000000
+      internalID: 6904478056555412406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_7
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 12
+        width: 58
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f954cf70b22559650800000000000000
+      internalID: 6238983203562735007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_8
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 10
+        width: 58
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc564a2d0c00a15c0800000000000000
+      internalID: -4244078870675561013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_9
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 8
+        width: 58
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc997ba09ac43fe0800000000000000
+      internalID: -1210119677154845486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_10
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 8
+        width: 54
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6056f847bb593d60800000000000000
+      internalID: 7870422666567897197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_11
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 7
+        width: 52
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef7b146afed1eb80800000000000000
+      internalID: -8367161465674956824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_12
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 5
+        width: 65
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac215002b95b19670800000000000000
+      internalID: 8543809645960303306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_21
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 11
+        width: 84
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab26fee4ca49dea0800000000000000
+      internalID: -5847560431480722515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_23
+      rect:
+        serializedVersion: 2
+        x: 1811
+        y: 4
+        width: 102
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21cbb04d02acd3c40800000000000000
+      internalID: 5493769362807176210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: schoolclock_southjump_26
+      rect:
+        serializedVersion: 2
+        x: 1934
+        y: 0
+        width: 113
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d035f697ca63b45c0800000000000000
+      internalID: -4230227310584835315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2ab7f3e77ea7fd94fb9d4c006dce1017
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      schoolclock_southjump_0: -916454428657319283
+      schoolclock_southjump_1: -7776527027849209188
+      schoolclock_southjump_10: 7870422666567897197
+      schoolclock_southjump_11: -8367161465674956824
+      schoolclock_southjump_12: 8543809645960303306
+      schoolclock_southjump_13: 4344892016992307328
+      schoolclock_southjump_14: -9174133395613806162
+      schoolclock_southjump_15: -2803555890114166974
+      schoolclock_southjump_16: -2135323042919531822
+      schoolclock_southjump_17: 5059437484644782879
+      schoolclock_southjump_18: 5549804838489435722
+      schoolclock_southjump_19: -4525022217245836183
+      schoolclock_southjump_2: 4455355201963624900
+      schoolclock_southjump_20: -3746216773238218932
+      schoolclock_southjump_21: -5847560431480722515
+      schoolclock_southjump_22: 8933820207798846386
+      schoolclock_southjump_23: 5493769362807176210
+      schoolclock_southjump_24: 3764706628423692602
+      schoolclock_southjump_25: -5974781920539174592
+      schoolclock_southjump_26: -4230227310584835315
+      schoolclock_southjump_27: 8287811164299975061
+      schoolclock_southjump_28: 8076275826431620974
+      schoolclock_southjump_29: 3024405642056280391
+      schoolclock_southjump_3: -6717847482275219258
+      schoolclock_southjump_30: 5583170240966000719
+      schoolclock_southjump_31: -4797958883138014145
+      schoolclock_southjump_32: -2566101401766250997
+      schoolclock_southjump_33: -257124931700668221
+      schoolclock_southjump_34: -1176962113753537829
+      schoolclock_southjump_35: 8711744272523292281
+      schoolclock_southjump_36: 9116949772047860620
+      schoolclock_southjump_37: 5726252648282812985
+      schoolclock_southjump_38: -7263564466216129155
+      schoolclock_southjump_39: 5434700111645196452
+      schoolclock_southjump_4: 3223963371601409399
+      schoolclock_southjump_40: 284701530774811708
+      schoolclock_southjump_41: -1378318243615924265
+      schoolclock_southjump_42: 4348289082298986720
+      schoolclock_southjump_43: 6290876330798641375
+      schoolclock_southjump_44: 4847645223784531286
+      schoolclock_southjump_45: 8373854852716124874
+      schoolclock_southjump_46: 3885435652913912610
+      schoolclock_southjump_47: 3614486079854613236
+      schoolclock_southjump_48: 1029438143130814117
+      schoolclock_southjump_49: -3937206552050814298
+      schoolclock_southjump_5: -5061983872907584148
+      schoolclock_southjump_50: -1439638704110589192
+      schoolclock_southjump_51: 5229157730125006784
+      schoolclock_southjump_52: -5291237515353366976
+      schoolclock_southjump_53: 3009277350656362184
+      schoolclock_southjump_6: 6904478056555412406
+      schoolclock_southjump_7: 6238983203562735007
+      schoolclock_southjump_8: -4244078870675561013
+      schoolclock_southjump_9: -1210119677154845486
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

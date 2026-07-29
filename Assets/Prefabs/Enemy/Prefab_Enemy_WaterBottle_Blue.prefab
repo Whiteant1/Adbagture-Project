@@ -174,7 +174,7 @@ MonoBehaviour:
   _maxHealth: 10
   _moveSpeed: 2
   _attackPower: 1
-  _dropItemData: {fileID: 11400000, guid: a067eb7e04864c498fc426865b1eee8a, type: 2}
+  _dropItemData: {fileID: 11400000, guid: cf35b1cbeea06314eb6d3df6889ba8ff, type: 2}
   _detectionRange: 6
   _attackRange: 3
   _attackAreaScale: {x: 4, y: 4}
@@ -186,6 +186,7 @@ MonoBehaviour:
   _puddleGrowthDuration: 1
   _puddleDamagePerTick: 1
   _puddleTickInterval: 1
+  _puddleDuration: 10
 --- !u!95 &211617128507890780
 Animator:
   serializedVersion: 7

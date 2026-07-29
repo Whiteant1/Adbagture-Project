@@ -1286,7 +1286,7 @@ MonoBehaviour:
   _player: {fileID: 1040371803}
   _loadingScreen: {fileID: 1313103025}
   _minLoadingDuration: 1
-  _totalFloors: 5
+  _totalFloors: 4
   _resultPanel: {fileID: 2145744617}
   _playerHealth: {fileID: 1040371815}
 --- !u!4 &1022886054
@@ -1605,7 +1605,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c4a44f367968084d983ef0d1381149a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Player.PlayerHealth
-  _maxHealth: 10
+  _maxHealth: 10000
 --- !u!1 &1185308839
 GameObject:
   m_ObjectHideFlags: 0
@@ -2221,27 +2221,36 @@ MonoBehaviour:
       m_RotationOrder: 4
     LengthMultiplier: 1
     WidthMultiplier: 1
-  _frame3ReverseCWeak:
+  _frame3WaveAdvance:
     BendCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: -0.011846279
-        value: 0.19412078
-        inSlope: -6.556154
-        outSlope: -6.556154
+        time: 0
+        value: 0.3
+        inSlope: 1.0769231
+        outSlope: 1.0769231
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
-        outWeight: 0.012303231
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 1
-        value: -0.012339941
-        inSlope: 0.33138168
-        outSlope: 0.33138168
+        time: 0.65
+        value: 1
+        inSlope: -0.8901098
+        outSlope: -0.8901098
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0.092157595
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -2.8571427
+        outSlope: -2.8571427
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
         outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2

@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 8428514367220208184}
   - component: {fileID: 8627102828387662194}
   - component: {fileID: 2529619710982458914}
-  - component: {fileID: 7637241996620833353}
   - component: {fileID: 6184789131363252736}
+  - component: {fileID: 8183468624593958618}
   m_Layer: 0
   m_Name: Prefab_Enemy_Eraser
   m_TagString: Enemy
@@ -159,28 +159,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &7637241996620833353
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7625415373699484690}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 511842a7c36729e4888bb481faf88056, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyEraser
-  _maxHealth: 10
-  _moveSpeed: 2
-  _attackPower: 1
-  _dropItemData: {fileID: 0}
-  _detectionRange: 6
-  _attackRange: 3
-  _attackAreaScale: {x: 4, y: 4}
-  _telegraphDuration: 1
-  _attackInterval: 1.5
-  _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
 --- !u!95 &6184789131363252736
 Animator:
   serializedVersion: 7
@@ -203,3 +181,25 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8183468624593958618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7625415373699484690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511842a7c36729e4888bb481faf88056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyEraser
+  _maxHealth: 10
+  _moveSpeed: 2
+  _attackPower: 1
+  _dropItemData: {fileID: 0}
+  _detectionRange: 6
+  _attackRange: 1.5
+  _attackAreaScale: {x: 1, y: 1}
+  _telegraphDuration: 0.5
+  _attackInterval: 1.5
+  _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
