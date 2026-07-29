@@ -22,6 +22,7 @@
 | Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_Enemy_Chalk | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 분필 몬스터. `EnemyChalk`(`RangedEnemy` 상속, 오버라이드 없음) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결 |
+| Prefab_Enemy_Eraser | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 지우개 몬스터. `EnemyEraser`(`MeleeEnemy` 상속, 오버라이드 없음) 부착 - 접근해서 장판 예고 후 범위 공격만 하는 가장 단순한 근접 몬스터(`WaterBottle` 등과 동일 구조, 상태이상/특수 기믹 없음). `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_telegraphPrefab`에 `Prefab_AttackTelegraph` 연결 |
 | Prefab_EnemyChalkProjectile | World Space | `Prefab_Enemy_Projectile`과 동일 스케일(0.5×0.5 unit) | `Prefab_Enemy_Projectile` 복제본. `EnemyProjectile._randomSprites`에 분필 색상별 스프라이트를 등록하면 발사할 때마다 그 중 하나를 무작위로 표시 |
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `MeleeEnemy._attackAreaScale`로 스케일 조정됨(기본값 (1,1) = 프리팹 원본 크기 그대로) | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수) 부착, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) — 아래 "몬스터 공격 범위 모양(AttackAreaTelegraph)" 항목 참고 |
 | PlayerHealthBar | Screen Space | 400 × 60 | `Canvas_ScreenSpace` 자식, 화면 좌상단 고정(Anchor/Pivot `(0, 1)`, Anchored Position `(40, -40)`). `PlayerHealthBarUI` 부착 — `HealthBarUI`(World Space, 몬스터용)와 달리 Player를 따라다니지 않고 항상 이 위치에 고정 |
@@ -67,6 +68,13 @@
 - [ ] Enemy Manager/Room의 `EnemySpawnPoint`에 `Prefab_Enemy_Chalk`을 연결해 스폰 테스트
 - [ ] Play 모드에서 분필 몬스터가 공격할 때마다(여러 번 발사해서) 투사체 스프라이트가 매번 무작위로 바뀌는지 확인
 
+## Eraser 몬스터 (EnemyEraser)
+- `EnemyEraser`(`Assets/Scripts/Enemy/EnemyEraser.cs`)는 `MeleeEnemy`를 상속만 하는 빈 구현체("가까이 다가가면 범위공격하면 끝" 요구 그대로 - 기존 `EnemyDumbbell`/`EnemyBook`과 동일 구조) - 접근(Chase) → 정지 후 장판 예고(Telegraph) → 장판 범위 안이면 피해 순으로 동작하는 `MeleeEnemy`의 기본 FSM을 그대로 사용, 상태이상이나 특수 기믹은 없음.
+- [ ] `Prefab_Enemy_Dummy`(또는 다른 근접 몬스터 프리팹)를 복제해 `Prefab_Enemy_Eraser`로 이름 변경 → `EnemyDummy` 컴포넌트가 있다면 제거, `Rigidbody2D`(Body Type: Dynamic, Gravity Scale: 0) 추가, `EnemyEraser` 컴포넌트 추가
+- [ ] `Prefab_Enemy_Eraser`의 `MeleeEnemy` Inspector → `_telegraphPrefab`에 `Prefab_AttackTelegraph` 연결 필수(비워두면 항상 빗나감), `_detectionRange`/`_attackRange`/`_attackAreaScale`/`_telegraphDuration`/`_attackInterval` 값 설정(다른 근접 몬스터 프리팹 참고)
+- [ ] `Enemy` 공통 필드(`_maxHealth`/`_moveSpeed`/`_attackPower`/`_dropItemData`) 값 설정
+- [ ] Room의 `EnemySpawnPoint`에 `Prefab_Enemy_Eraser`를 연결해 스폰 테스트
+- [ ] Play 모드에서 플레이어가 접근하면 멈춰서 장판으로 범위를 예고한 뒤, 그 범위 안에 있을 때만 피해가 들어가는지 확인
 
 ## Player 공격 - 채찍 휘두르기 (PlayerAttack / WhipAttackVisual)
 - 기존 `SwordProjectile`(직선으로 날아가는 투사체) 방식을 제거하고, 마우스 방향을 중심으로 한 부채꼴(cone) 범위를 공격 순간 즉시 판정하는 방식으로 교체됨. 스프라이트/프리팹 없이 `LineRenderer`만으로 시각 연출. 판정(사거리/각도)은 그대로 두기로 함 - 이 항목은 시각 연출 관련 설정만 다룸.
