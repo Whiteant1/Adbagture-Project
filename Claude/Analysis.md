@@ -217,4 +217,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | ccb3644 | 물웅덩이 지속시간을 "다음 공격 전까지 유지"에서 다시 고정 지속시간(_puddleDuration, 10초) 방식으로 되돌림 |
 | 49000e5 | RangedEnemy.FireAt에서 발사체 생성 부분을 LaunchAttack 가상 메서드로 분리, 시계 몬스터(EnemyClock)와 질리언 Q 스타일 투척 시한폭탄(EnemyClockBomb) 추가 |
 | 69da8b4 | EnemyProjectile에 _randomSprites 필드 추가(비어있으면 무변화, 값이 있으면 생성 시 무작위 스프라이트 선택), 분필 몬스터(EnemyChalk, RangedEnemy 빈 구현체) 추가 - 랜덤 스프라이트는 몬스터가 아닌 전용 투사체 프리팹에서 담당 |
-| (TBD) | PlayerHealth의 체력바를 World Space(HealthBarUI, 머리 위 추적)에서 Screen Space 좌상단 고정(PlayerHealthBarUI, StatusEffectBarUI와 동일한 폴링 방식)으로 변경 |
+| 3f920ad | PlayerHealth의 체력바를 World Space(HealthBarUI, 머리 위 추적)에서 Screen Space 좌상단 고정(PlayerHealthBarUI, StatusEffectBarUI와 동일한 폴링 방식)으로 변경 |
