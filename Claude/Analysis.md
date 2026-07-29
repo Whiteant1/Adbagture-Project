@@ -240,3 +240,5 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 2c70011 | 채찍 Frame4(반동) 봉우리 위치를 손잡이(t=0)에서 Frame3와 같은 t≈0.35로 옮겨 반동 구간 끝에서 1자로 펴지는 것처럼 보이던 문제 해결 |
 | 8c15b73 | 채찍 시작 방향(Frame1 준비 자세)을 오른쪽으로 추가 회전시키는 _startAngleOffset(기본 15도) 필드 추가 |
 | 3e3fa02 | 채찍 반동(Frame4) 프레임 완전 삭제(반대S->S->반대C 3단계로 축소), GameScene 실제 튜닝값(길이/세그먼트/커브 등) 반영 |
+| 8f3d47e | 채찍 방향 오프셋(_startAngleOffset)이 Frame1 준비 자세에만 적용되던 것을 baseAngle 전체에 적용하도록 수정, _swingDirectionOffset으로 리네임 |
+| a30c0cf | 공격 시 PlayerController.Stiffen()으로 잠깐 이동 불가(경직) 상태 추가, 경직시간이 공격 간격(1/AttacksPerSecond)에 비례하도록 구현 |
