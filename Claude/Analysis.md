@@ -248,3 +248,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | da665fc | 히트박스 기즈모(OnDrawGizmos)의 회전 방향이 반대로 보이던 문제 수정 - Vector3.SignedAngle로 부호 있는 회전각을 직접 계산해 DrawSolidArc에 전달 |
 | 372b10e | 히트박스 표시 기즈모 완전 제거, PlayerAttack._attackRange 기본값을 3->4로 올려 WhipAttackVisual._length(시각 연출 길이)와 맞춤 |
 | 6ae7e9c | Eraser 몬스터(EnemyEraser, MeleeEnemy 빈 구현체) 추가, Prefab_Enemy_Eraser를 EnemyWaterBottle 복제본에서 EnemyEraser 컴포넌트로 교체(물웅덩이 필드 제거) |
+| cd9ceba | Chalk/Clock/ClockBoom 몬스터 애니메이션(overrideController+idle clip)·프리팹(Prefab_Enemy_Chalk/Clock, ClockBomb, Prefab_EnemyCharkProjectile)·스프라이트(schoolclock_*) 제작 반영, Room 프리팹 5종 타일 조정, WaterBottle Blue/Yellow 프리팹 값 조정 |
