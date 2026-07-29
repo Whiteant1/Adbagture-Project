@@ -1,8 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 namespace Adbagture.Player
 {
@@ -13,16 +10,10 @@ namespace Adbagture.Player
         [SerializeField] private Transform _firePoint;
         [SerializeField] private Camera _camera;
         [SerializeField] private WhipAttackVisual _whipVisual;
-        [SerializeField, Tooltip("채찍이 닿는 최대 거리")] private float _attackRange = 3f;
+        [SerializeField, Tooltip("채찍이 닿는 최대 거리 - 채찍 시각 연출 길이(WhipAttackVisual._length)와 맞도록 조정")] private float _attackRange = 4f;
         [SerializeField, Tooltip("공격 방향을 중심으로 한 부채꼴 전체 각도(도)")] private float _attackAngle = 90f;
         [SerializeField, Tooltip("공격 시 경직(이동 불가) 시간 비율 - 실제 경직시간(초) = 이 값 / AttacksPerSecond(공격 간격에 비례, 공격속도가 빠를수록 경직도 짧아짐)")]
         private float _stiffenRatio = 0.3f;
-
-        [Header("디버그 - 히트박스 표시")]
-        [SerializeField, Tooltip("Scene/Game 뷰에 실제 피해 판정 범위(부채꼴)를 옅게 표시할지 여부(Gizmos 켜짐 상태에서만 보임, 에디터 전용)")]
-        private bool _showHitboxGizmo = true;
-        [SerializeField, Tooltip("히트박스 표시 색상 - 알파값을 낮게 두면 살짝만 보이도록 조절 가능")]
-        private Color _hitboxGizmoColor = new Color(1f, 0.15f, 0.15f, 0.2f);
 
         private PlayerCombatStats _combatStats;
         private PlayerController _playerController;
@@ -107,28 +98,5 @@ namespace Adbagture.Player
             Vector2 direction = (Vector2)mouseWorldPosition - (Vector2)transform.position;
             return direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
         }
-
-#if UNITY_EDITOR
-        // 실제 피해 판정(HitEnemiesInCone)과 동일한 사거리/각도를 Scene·Game 뷰에 옅게 표시(에디터 전용, 빌드에 포함 안 됨)
-        private void OnDrawGizmos()
-        {
-            if (!_showHitboxGizmo)
-            {
-                return;
-            }
-
-            Vector3 origin = _firePoint != null ? _firePoint.position : transform.position;
-            Vector2 direction = Application.isPlaying && _camera != null ? GetAttackDirection() : transform.right;
-            float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            float halfAngle = _attackAngle * 0.5f;
-            Vector3 startDirection = Quaternion.Euler(0f, 0f, baseAngle - halfAngle) * Vector3.right;
-            Vector3 endDirection = Quaternion.Euler(0f, 0f, baseAngle + halfAngle) * Vector3.right;
-            // DrawSolidArc의 회전 부호를 가정하지 않고, start->end 방향 사이의 실제 부호 있는 각도를 그대로 사용
-            float sweepAngle = Vector3.SignedAngle(startDirection, endDirection, Vector3.forward);
-
-            Handles.color = _hitboxGizmoColor;
-            Handles.DrawSolidArc(origin, Vector3.forward, startDirection, sweepAngle, _attackRange);
-        }
-#endif
     }
 }

@@ -1501,11 +1501,9 @@ MonoBehaviour:
   _firePoint: {fileID: 1360180411}
   _camera: {fileID: 0}
   _whipVisual: {fileID: 1360180413}
-  _attackRange: 3
+  _attackRange: 4
   _attackAngle: 90
   _stiffenRatio: 0.3
-  _showHitboxGizmo: 1
-  _hitboxGizmoColor: {r: 1, g: 0.15, b: 0.15, a: 0.2}
 --- !u!95 &1040371810
 Animator:
   serializedVersion: 7
