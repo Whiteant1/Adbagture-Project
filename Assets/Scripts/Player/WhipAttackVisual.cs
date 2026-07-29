@@ -44,8 +44,8 @@ namespace Adbagture.Player
         private ShapeKeyframe _frame2S = new ShapeKeyframe(CreateCurve((0f, 1f), (0.5f, -0.6f), (1f, 0f)));
         [SerializeField, Tooltip("3) 가속 - C자: 타격 직전 팽팽하게 당겨진 구간")]
         private ShapeKeyframe _frame3C = new ShapeKeyframe(CreateCurve((0f, 1f), (1f, 0f)));
-        [SerializeField, Tooltip("4) 타격/임팩트 - 반대C: C자와 반대 방향으로 확 꺾이며 순간 임팩트 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
-        private ShapeKeyframe _frame4ReverseC = new ShapeKeyframe(CreateCurve((0f, -1f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
+        [SerializeField, Tooltip("4) 타격/임팩트 - 반대C: C자와 반대 방향으로 확 꺾이며 순간 임팩트. 봉우리를 손잡이(반지름 0이라 안 보임)가 아닌 중간 지점(t≈0.35)에 둬서 반대 방향임이 눈에 띄게 함 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
+        private ShapeKeyframe _frame4ReverseC = new ShapeKeyframe(CreateCurve((0f, -0.4f), (0.35f, -1.3f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
         [SerializeField, Tooltip("5) 반동 - 살짝 굽혀진 형태: 타격 후 튕겨 나가는 잔여 파동 및 회수 준비")]
         private ShapeKeyframe _frame5Recoil = new ShapeKeyframe(CreateCurve((0f, -0.35f), (1f, 0f)));
 
