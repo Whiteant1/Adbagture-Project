@@ -292,7 +292,7 @@ MonoBehaviour:
   _dropItemData: {fileID: 0}
   _detectionRange: 8
   _attackRange: 5
-  _attackInterval: 1.5
+  _attackInterval: 3
   _projectilePrefab: {fileID: 0}
   _bombPrefab: {fileID: 2189544023058145533, guid: a7aac8d3e61378d43a026d82c7508c2a, type: 3}
 --- !u!95 &9157242563656951769
