@@ -65,6 +65,16 @@ namespace Adbagture.Player
         [SerializeField, Tooltip("Frame4 -> 5로 반동하며 풀어지는 시간(초)")]
         private float _recoilDuration = 0.08f;
 
+        [Header("파동 전달(Frame1->2) - 튀어나온 파동이 손잡이에서 채찍 끝으로 이동")]
+        [SerializeField, Tooltip("파동 봉우리가 출발하는 세그먼트 위치(0=손잡이, 1=채찍 끝). 0보다 살짝 작게 잡으면 봉우리가 손잡이 바깥에서 스며들듯 자연스럽게 나타남")]
+        private float _waveStartPos = -0.15f;
+        [SerializeField, Tooltip("파동 봉우리가 도착하는 세그먼트 위치. 1보다 살짝 크게 잡으면 채찍 끝을 넘어가며 자연스럽게 빠져나감")]
+        private float _waveEndPos = 1.15f;
+        [SerializeField, Tooltip("파동 봉우리의 폭(세그먼트 좌표 기준) - 값이 작을수록 뾰족하고 날카로운 파동, 클수록 완만하고 넓은 파동")]
+        private float _waveWidth = 0.28f;
+        [SerializeField, Tooltip("파동 봉우리의 세기 배율(_trailBend에 곱해짐) - Frame1/2의 기본 곡선 위에 얹어지는 추가 휘어짐")]
+        private float _waveAmplitude = 1.1f;
+
         [Header("사라짐(Fade Out)")]
         [SerializeField, Tooltip("스윙이 끝난 뒤 라인이 즉시 지워지지 않고 서서히 사라지는 시간(초)")]
         private float _fadeOutDuration = 0.15f;
@@ -167,6 +177,7 @@ namespace Adbagture.Player
                 ShapeKeyframe fromFrame;
                 ShapeKeyframe toFrame;
                 float blend;
+                float wavePos = float.NaN;
 
                 if (elapsed <= windUpEnd)
                 {
@@ -184,9 +195,12 @@ namespace Adbagture.Player
 
                     if (paced <= _frame2ArrivalRatio)
                     {
+                        // Frame1(반대S) -> Frame2(S) 구간: 정적 크로스페이드 위에, 튀어나온 파동 봉우리가
+                        // 손잡이(wavePos=_waveStartPos)에서 채찍 끝(wavePos=_waveEndPos) 쪽으로 이동하는 진행파를 얹음
                         fromFrame = _frame1ReverseS;
                         toFrame = _frame2S;
                         blend = Mathf.InverseLerp(0f, _frame2ArrivalRatio, paced);
+                        wavePos = Mathf.Lerp(_waveStartPos, _waveEndPos, blend);
                     }
                     else if (paced <= _frame3ArrivalRatio)
                     {
@@ -218,7 +232,7 @@ namespace Adbagture.Player
                     blend = localT;
                 }
 
-                DrawWhip(origin, tipAngle, fromFrame, toFrame, blend);
+                DrawWhip(origin, tipAngle, fromFrame, toFrame, blend, wavePos);
                 yield return null;
             }
 
@@ -267,8 +281,10 @@ namespace Adbagture.Player
         }
 
         // 끝(tip)은 항상 현재 스윙 각도를 그대로 따라가고, 밑동에 가까울수록 두 키프레임을 블렌딩한
-        // BendCurve 값만큼 처지게 그려 채찍이 휘어지며 딸려오는 것처럼 보이게 함
-        private void DrawWhip(Vector3 origin, float tipAngleDegrees, ShapeKeyframe from, ShapeKeyframe to, float blend)
+        // BendCurve 값만큼 처지게 그려 채찍이 휘어지며 딸려오는 것처럼 보이게 함.
+        // wavePos가 NaN이 아니면(Frame1->2 구간), 그 위치를 중심으로 한 가우시안 봉우리를 얹어
+        // "파동이 튀어나와 손잡이->채찍 끝으로 흘러가는" 움직임을 추가로 표현함
+        private void DrawWhip(Vector3 origin, float tipAngleDegrees, ShapeKeyframe from, ShapeKeyframe to, float blend, float wavePos = float.NaN)
         {
             float length = _length * Mathf.Lerp(from.LengthMultiplier, to.LengthMultiplier, blend);
             _lineRenderer.widthMultiplier = Mathf.Lerp(from.WidthMultiplier, to.WidthMultiplier, blend);
@@ -277,6 +293,13 @@ namespace Adbagture.Player
             {
                 float segmentT = (float)i / _segmentCount;
                 float bendMultiplier = Mathf.Lerp(from.BendCurve.Evaluate(segmentT), to.BendCurve.Evaluate(segmentT), blend);
+
+                if (!float.IsNaN(wavePos))
+                {
+                    float waveOffset = (segmentT - wavePos) / _waveWidth;
+                    bendMultiplier += Mathf.Exp(-waveOffset * waveOffset) * _waveAmplitude;
+                }
+
                 float bend = bendMultiplier * _trailBend;
                 float segmentAngle = (tipAngleDegrees - bend) * Mathf.Deg2Rad;
                 Vector3 point = origin + new Vector3(Mathf.Cos(segmentAngle), Mathf.Sin(segmentAngle), 0f) * (segmentT * length);
