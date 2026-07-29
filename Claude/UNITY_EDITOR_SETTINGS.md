@@ -24,6 +24,7 @@
 | Prefab_Enemy_Chalk | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 분필 몬스터. `EnemyChalk`(`RangedEnemy` 상속, 오버라이드 없음) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결 |
 | Prefab_EnemyChalkProjectile | World Space | `Prefab_Enemy_Projectile`과 동일 스케일(0.5×0.5 unit) | `Prefab_Enemy_Projectile` 복제본. `EnemyProjectile._randomSprites`에 분필 색상별 스프라이트를 등록하면 발사할 때마다 그 중 하나를 무작위로 표시 |
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `MeleeEnemy._attackAreaScale`로 스케일 조정됨(기본값 (1,1) = 프리팹 원본 크기 그대로) | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수) 부착, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) — 아래 "몬스터 공격 범위 모양(AttackAreaTelegraph)" 항목 참고 |
+| PlayerHealthBar | Screen Space | 400 × 60 | `Canvas_ScreenSpace` 자식, 화면 좌상단 고정(Anchor/Pivot `(0, 1)`, Anchored Position `(40, -40)`). `PlayerHealthBarUI` 부착 — `HealthBarUI`(World Space, 몬스터용)와 달리 Player를 따라다니지 않고 항상 이 위치에 고정 |
 | StatusEffectBar | Screen Space | 300 × 100 | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬 |
 | Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 |
 | Prefab_StatusEffectIcon/RemainingTimeText | Screen Space | 40 × 24 | 아이콘 우하단 정렬, 남은 지속시간(초)을 정수로 표시 |
@@ -86,5 +87,14 @@
 - [ ] `Prefab_Enemy_Chalk`의 `RangedEnemy` 필드(`_detectionRange`/`_attackRange`/`_attackInterval`) 및 `Enemy` 공통 필드(`_maxHealth`/`_moveSpeed`/`_attackPower`/`_dropItemData`) 값 설정(다른 원거리 몬스터 프리팹 참고)
 - [ ] Enemy Manager/Room의 `EnemySpawnPoint`에 `Prefab_Enemy_Chalk`을 연결해 스폰 테스트
 - [ ] Play 모드에서 분필 몬스터가 공격할 때마다(여러 번 발사해서) 투사체 스프라이트가 매번 무작위로 바뀌는지 확인
+
+## Player 체력바 좌상단 고정 (PlayerHealthBarUI)
+- 기존 `PlayerHealth`는 `HealthBarUI`(World Space, 몬스터 체력바와 동일한 방식)로 Player 머리 위를 따라다니는 체력바를 생성했으나, 화면 좌상단에 고정된 형태로 변경됨. `PlayerHealth`에서 `_healthBarPrefab`/`_worldSpaceCanvas`/`_healthBarOffset` 필드와 생성 코드를 제거하고, 새 `PlayerHealthBarUI`(Screen Space)가 `StatusEffectBarUI`와 동일하게 매 프레임 `PlayerHealth.CurrentHealth`/`MaxHealth`를 폴링해 `Image.fillAmount`만 갱신.
+- [ ] GameScene의 Player 오브젝트 → `PlayerHealth` Inspector에서 기존 `_healthBarPrefab`/`_worldSpaceCanvas`/`_healthBarOffset` 참조는 스크립트에서 제거됐으므로 Inspector에 더 이상 안 보임(정상, 별도 조치 불필요)
+- [ ] 기존에 Player 머리 위에 떠 있던 World Space 체력바 프리팹 인스턴스가 씬에 남아있다면 삭제(더 이상 코드가 생성하지 않으므로 중복 표시 방지)
+- [ ] `Canvas_ScreenSpace` 하위에 `PlayerHealthBar`(400×60) 생성, Anchor/Pivot `(0, 1)`(좌상단 기준), Anchored Position `(40, -40)` — 위 치트시트 표 참고
+- [ ] `PlayerHealthBar` 하위에 배경 `Image` + 체력 표시용 `Image`(Image Type: Filled, Fill Method: Horizontal) 배치
+- [ ] `PlayerHealthBar`에 `PlayerHealthBarUI` 컴포넌트 부착 → `_playerHealth`에 Player의 `PlayerHealth` 연결, `_fillImage`에 체력 표시용 `Image` 연결
+- [ ] Play 모드에서 적에게 맞아 체력이 줄어들 때 좌상단 체력바가 즉시 반영되는지, Player가 이동해도 체력바 위치가 화면에 고정된 채 그대로인지 확인
 - 공격 애니메이션은 다른 몬스터와 동일하게 `Enemy.PlayAttackAnimation()`(Animator `Attack` Trigger)이 `RangedEnemy.FireAt()` 시점에 자동 호출됨 - 실제 투척 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨
 

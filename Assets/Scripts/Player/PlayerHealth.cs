@@ -1,15 +1,11 @@
 using UnityEngine;
 using Adbagture.Common;
-using Adbagture.UI;
 
 namespace Adbagture.Player
 {
     public class PlayerHealth : MonoBehaviour, IHealthProvider
     {
         [SerializeField] private float _maxHealth = 10f;
-        [SerializeField] private HealthBarUI _healthBarPrefab;
-        [SerializeField] private Transform _worldSpaceCanvas;
-        [SerializeField] private Vector3 _healthBarOffset = new Vector3(0f, 1f, 0f);
 
         private float _currentHealth;
 
@@ -19,11 +15,6 @@ namespace Adbagture.Player
         private void Awake()
         {
             _currentHealth = _maxHealth;
-        }
-
-        private void Start()
-        {
-            HealthBarUI.Create(_healthBarPrefab, _worldSpaceCanvas, transform, this, _healthBarOffset);
         }
 
         public void TakeDamage(float amount)

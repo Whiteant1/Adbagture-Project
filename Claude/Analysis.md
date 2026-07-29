@@ -37,8 +37,9 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
   - `IHealthProvider`: `CurrentHealth`/`MaxHealth`를 노출하는 인터페이스. `Enemy`와 `PlayerHealth`가 구현하며, `HealthBarUI`가 이를 통해 체력 정보를 읽음.
 - **UI** (`Assets/Scripts/UI/HealthBarUI.cs`)
   - World Space Canvas 하위에 생성되는 체력바. `Create(...)` 정적 팩토리로 타겟 Transform과 `IHealthProvider`를 받아 `LateUpdate`에서 위치 추적 + fillAmount 갱신. 타겟이 파괴되면 자신도 함께 파괴됨.
-- **Player 체력** (`Assets/Scripts/Player/PlayerHealth.cs`)
-  - `IHealthProvider` 구현. `Start()`에서 자신의 체력바를 생성. `TakeDamage`는 0 이하로 내려가지 않게 클램프만 하고 사망 처리는 아직 없음 (게임오버 흐름은 추후 결정).
+- **Player 체력** (`Assets/Scripts/Player/PlayerHealth.cs`, `Assets/Scripts/UI/PlayerHealthBarUI.cs`)
+  - `IHealthProvider` 구현. `TakeDamage`는 0 이하로 내려가지 않게 클램프만 하고 사망 처리는 아직 없음 (게임오버 흐름은 추후 결정).
+  - 체력바는 더 이상 `HealthBarUI`(World Space, Enemy와 동일하게 머리 위를 따라다니는 방식)로 생성하지 않고, `PlayerHealthBarUI`(Screen Space, 화면 좌상단 고정)가 담당 — `PlayerHealth._healthBarPrefab`/`_worldSpaceCanvas`/`_healthBarOffset` 필드와 `Start()`의 `HealthBarUI.Create` 호출을 제거하고, `StatusEffectBarUI`와 동일한 폴링 관례(이벤트 구독 없이 `Update()`에서 매 프레임 `CurrentHealth`/`MaxHealth`를 읽어 `Image.fillAmount` 갱신)로 대체됨. `PlayerHealthBarUI`는 `PlayerHealth`를 인스펙터에서 직접 참조(구체 타입, `StatusEffectBarUI._statusEffects`와 동일하게 인터페이스가 아닌 컴포넌트 참조 — Unity가 인터페이스 필드를 직렬화하지 못하기 때문).
 - **Player 공격** (`Assets/Scripts/Player/PlayerAttack.cs`, `SwordProjectile.cs`)
   - `PlayerAttack`: New Input System의 `Player/Attack` 액션(마우스 좌클릭/터치/게임패드 버튼)이 발생하면, 마우스 스크린 좌표를 플레이어 z평면 기준 월드 좌표로 변환해 공격 방향을 계산하고 `SwordProjectile`을 생성. `_attacksPerSecond`(초당 공격 가능 횟수, 기본 1)로 공격 속도를 제한하며, `Time.time`이 `_nextAttackTime`을 넘기 전까지는 공격이 무시됨.
   - `SwordProjectile`: 지정된 방향으로 일정 속도(`_moveSpeed`)로 이동하는 투사체(검기). `Collider2D`(Trigger) + Kinematic `Rigidbody2D`로 구성되어, `OnTriggerEnter2D`에서 상대 오브젝트의 `Enemy` 컴포넌트를 찾아 `TakeDamage(float)`를 호출. 적을 맞춰도 스스로 파괴되지 않고 관통하며 계속 날아감(`_lifetime` 경과 시에만 자동 파괴). 이미 피해를 준 적은 `_hitEnemies`(`HashSet<Enemy>`)에 기록해 같은 적을 중복 히트하지 않고, 다른 적은 계속 관통하며 각각 한 번씩만 맞춤.
@@ -216,3 +217,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | ccb3644 | 물웅덩이 지속시간을 "다음 공격 전까지 유지"에서 다시 고정 지속시간(_puddleDuration, 10초) 방식으로 되돌림 |
 | 49000e5 | RangedEnemy.FireAt에서 발사체 생성 부분을 LaunchAttack 가상 메서드로 분리, 시계 몬스터(EnemyClock)와 질리언 Q 스타일 투척 시한폭탄(EnemyClockBomb) 추가 |
 | 69da8b4 | EnemyProjectile에 _randomSprites 필드 추가(비어있으면 무변화, 값이 있으면 생성 시 무작위 스프라이트 선택), 분필 몬스터(EnemyChalk, RangedEnemy 빈 구현체) 추가 - 랜덤 스프라이트는 몬스터가 아닌 전용 투사체 프리팹에서 담당 |
+| (TBD) | PlayerHealth의 체력바를 World Space(HealthBarUI, 머리 위 추적)에서 Screen Space 좌상단 고정(PlayerHealthBarUI, StatusEffectBarUI와 동일한 폴링 방식)으로 변경 |
