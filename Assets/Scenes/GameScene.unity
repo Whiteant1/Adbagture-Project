@@ -561,7 +561,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 227622142557342046, guid: 86a6ce6fbd38aaa4b8fc05d34bfe888d, type: 3}
-  m_Type: 1
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
@@ -1247,7 +1247,8 @@ MonoBehaviour:
   _loadingScreen: {fileID: 1313103025}
   _minLoadingDuration: 1
   _totalFloors: 5
-  _gameClearScreen: {fileID: 2145744612}
+  _resultPanel: {fileID: 2145744617}
+  _playerHealth: {fileID: 1040371815}
 --- !u!4 &1022886054
 Transform:
   m_ObjectHideFlags: 0
@@ -1457,9 +1458,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Player.PlayerAttack
   _attackAction: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  _swordProjectilePrefab: {fileID: 389560065298149797, guid: e8f39ff967c6c4345aaa5d9ea91038bb, type: 3}
   _firePoint: {fileID: 1360180411}
   _camera: {fileID: 0}
+  _whipVisual: {fileID: 0}
+  _attackRange: 3
+  _attackAngle: 90
 --- !u!95 &1040371810
 Animator:
   serializedVersion: 7
@@ -2463,6 +2466,7 @@ GameObject:
   - component: {fileID: 2145744615}
   - component: {fileID: 2145744614}
   - component: {fileID: 2145744616}
+  - component: {fileID: 2145744617}
   m_Layer: 5
   m_Name: Panel_GameClear
   m_TagString: Untagged
@@ -2485,10 +2489,10 @@ RectTransform:
   - {fileID: 1185308840}
   m_Father: {fileID: 92958342}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2145744614
 MonoBehaviour:
@@ -2584,6 +2588,46 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2145744617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145744612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83920bf636410cc478c1800b4d18bfab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.UI.GameResultPanelUI
+  _panelRectTransform: {fileID: 2145744613}
+  _titleText: {fileID: 1185308841}
+  _dropDistance: 1080
+  _slideDuration: 0.35
+  _slideCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &2694807532171886000
 MonoBehaviour:
   m_ObjectHideFlags: 0

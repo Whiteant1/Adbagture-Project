@@ -7,9 +7,11 @@ namespace Adbagture.Player
     public class PlayerAttack : MonoBehaviour
     {
         [SerializeField] private InputActionReference _attackAction;
-        [SerializeField] private SwordProjectile _swordProjectilePrefab;
         [SerializeField] private Transform _firePoint;
         [SerializeField] private Camera _camera;
+        [SerializeField] private WhipAttackVisual _whipVisual;
+        [SerializeField, Tooltip("채찍이 닿는 최대 거리")] private float _attackRange = 3f;
+        [SerializeField, Tooltip("공격 방향을 중심으로 한 부채꼴 전체 각도(도)")] private float _attackAngle = 90f;
 
         private PlayerCombatStats _combatStats;
         private float _nextAttackTime;
@@ -46,10 +48,38 @@ namespace Adbagture.Player
             _nextAttackTime = Time.time + 1f / _combatStats.AttacksPerSecond;
 
             Vector2 direction = GetAttackDirection();
-            Vector3 spawnPosition = _firePoint != null ? _firePoint.position : transform.position;
+            Vector3 origin = _firePoint != null ? _firePoint.position : transform.position;
 
-            SwordProjectile projectile = Instantiate(_swordProjectilePrefab, spawnPosition, Quaternion.identity);
-            projectile.Init(direction, _combatStats.RollDamage());
+            if (_whipVisual != null)
+            {
+                _whipVisual.Play(origin, direction, _attackRange, _attackAngle);
+            }
+
+            HitEnemiesInCone(origin, direction);
+        }
+
+        // 채찍 판정은 예고/투사체 없이 공격 순간 즉시 적용 - 사거리 안에서 1차로 후보를 거른 뒤
+        // 공격 방향 기준 부채꼴 각도 안에 있는 적에게만 실제로 피해를 줌
+        private void HitEnemiesInCone(Vector3 origin, Vector2 direction)
+        {
+            float damage = _combatStats.RollDamage();
+            float halfAngle = _attackAngle * 0.5f;
+            Collider2D[] candidates = Physics2D.OverlapCircleAll(origin, _attackRange);
+
+            foreach (Collider2D candidate in candidates)
+            {
+                if (!candidate.TryGetComponent(out Adbagture.Enemy.Enemy enemy))
+                {
+                    continue;
+                }
+
+                Vector2 toEnemy = (Vector2)enemy.transform.position - (Vector2)origin;
+
+                if (toEnemy.sqrMagnitude <= 0.0001f || Vector2.Angle(direction, toEnemy) <= halfAngle)
+                {
+                    enemy.TakeDamage(damage);
+                }
+            }
         }
 
         // 마우스 스크린 좌표를 플레이어가 위치한 z평면 기준 월드 좌표로 변환해 공격 방향을 계산

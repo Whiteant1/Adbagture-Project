@@ -34,8 +34,8 @@
 | Panel_Settings/SfxRow (Label+Slider) | Screen Space | 라벨 200×60 + Slider 500×40 | 좌우 배치, 세로 위치 `(0, 0)`. 라벨 "SFX Volume" |
 | Panel_Settings/ResolutionRow (Label+Dropdown) | Screen Space | 라벨 200×60 + Dropdown 400×60 | 좌우 배치, 세로 위치 `(0, -100)`. 라벨 "Resolution", `TMP_Dropdown` |
 | Panel_Settings/Button_Close | Screen Space | 200 × 70 | 패널 하단 중앙, `(0, -280)`. "Close" |
-| Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 반투명(`LoadingScreen`과 같은 관례) `Image` 배경. 기본 비활성, `DungeonGenerator._gameClearScreen`이 5층 보스 클리어 후 계단 진입 시 `SetActive(true)` |
-| Panel_GameClear/Text_Title | Screen Space | 700 × 150 | 화면 중앙 `(0, 80)`. "GAME CLEAR" |
+| Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 반투명(`LoadingScreen`과 같은 관례) `Image` 배경. 기본 비활성. 게임 클리어/게임 오버 공용 패널(`GameResultPanelUI`, 아래 항목 참고) — 텍스트만 바꿔서 재사용, 별도의 Panel_GameOver는 만들지 않음 |
+| Panel_GameClear/Text_Clear | Screen Space | 500 × 200 | 화면 중앙 `(0, 0)`. `TextMeshProUGUI`, `GameResultPanelUI._titleText`에 연결됨. 기본 텍스트 "Clear"는 `Show("GAME CLEAR")`/`Show("GAME OVER")` 호출 시 코드가 덮어씀 |
 | Panel_GameClear/Button_MainMenu | Screen Space | 300 × 80 | 화면 중앙 `(0, -80)`. "메인 메뉴로", `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결 |
 
 ## 몬스터 공격 범위 모양 (AttackAreaTelegraph)
@@ -77,5 +77,23 @@
 - [x] `PlayerHealthBar`에 `PlayerHealthBarUI` 컴포넌트 부착 → `_playerHealth`에 Player의 `PlayerHealth` 연결, `_fillImage`에 체력 표시용 `Image` 연결(GameScene 반영 완료)
 - [ ] Play 모드에서 적에게 맞아 체력이 줄어들 때 좌상단 체력바가 즉시 반영되는지, Player가 이동해도 체력바 위치가 화면에 고정된 채 그대로인지 확인
 - **주의**: `_fillImage`로 연결하는 `Image`는 반드시 Inspector에서 **Image Type을 `Filled`로, Fill Method를 `Horizontal`로** 설정해야 함. 새로 만든 `Image`는 기본값이 `Simple`이라 `fillAmount`를 코드로 아무리 정확히 계산해 넣어도 화면에는 항상 스프라이트 전체가 그대로 보이고 절대 줄어들지 않음(GameScene의 `Image_Fill`이 `Simple` + `Fill Method: Radial 360`으로 되어 있어 체력이 줄어도 반영 안 되던 문제, `Filled`/`Horizontal`로 수정 완료) — 다른 체력바/게이지 UI를 새로 만들 때도 항상 확인할 것
-- 공격 애니메이션은 다른 몬스터와 동일하게 `Enemy.PlayAttackAnimation()`(Animator `Attack` Trigger)이 `RangedEnemy.FireAt()` 시점에 자동 호출됨 - 실제 투척 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨
+
+## Player 공격 - 채찍 휘두르기 (PlayerAttack / WhipAttackVisual)
+- 기존 `SwordProjectile`(직선으로 날아가는 투사체) 방식을 제거하고, 마우스 방향을 중심으로 한 부채꼴(cone) 범위를 공격 순간 즉시 판정하는 방식으로 교체됨. 스프라이트/프리팹 없이 `LineRenderer`만으로 시각 연출.
+- `PlayerAttack.HitEnemiesInCone()`: `Physics2D.OverlapCircleAll(origin, _attackRange)`로 사거리 안의 모든 콜라이더를 1차로 거른 뒤, `Vector2.Angle(공격방향, 적방향) <= _attackAngle * 0.5f`인 적에게만 즉시 `TakeDamage` 호출. 예고/장판 없이 클릭 순간 판정이 끝남(몬스터의 `MeleeEnemy` 텔레그래프 방식과 다름).
+- `WhipAttackVisual`(`[RequireComponent(typeof(LineRenderer))]`): 판정에는 관여하지 않고 시각 연출만 담당. `Play(origin, direction, range, angle)` 호출 시 `_swingDuration`(기본 0.12초) 동안 라인이 부채꼴의 한쪽 끝에서 반대쪽 끝까지 훑고 지나가듯 스윕하며, 끝(tip)은 항상 현재 스윙 각도를 그대로 따라가고 밑동에 가까울수록 이전 각도 쪽으로 처지게 그려 채찍이 휘어지는 느낌을 냄(`_trailBend`로 휘어지는 정도 조절).
+- `SwordProjectile.cs`와 `Prefab_SwordProjectile.prefab`은 더 이상 사용되지 않음 - 스크립트는 삭제됨, 프리팹은 에디터에서 직접 삭제해도 됨(참조하는 곳 없음).
+- [ ] Player 오브젝트(또는 `FirePoint`) 하위에 빈 자식 오브젝트 `WhipVisual` 생성 → `LineRenderer` 컴포넌트 추가(Material: 기존에 쓰던 것이 없다면 `Sprites-Default` 또는 Unity 기본 `Default-Line` 지정, Width 0.15~0.3 정도, Color는 원하는 채찍 색) + `WhipAttackVisual` 컴포넌트 추가
+- [ ] `Player`의 `PlayerAttack` Inspector → `_whipVisual`에 위에서 만든 `WhipVisual` 오브젝트 연결, `_attackRange`/`_attackAngle`(기본 3 / 90도) 원하는 값으로 조정
+- [ ] Play 모드에서 마우스 방향으로 클릭 시 부채꼴 범위 안의 적만 피해를 입는지, LineRenderer가 훑고 지나가는 연출이 재생되는지 확인
+- [ ] (선택) 더 이상 쓰이지 않는 `Assets/Prefabs/Prefab_SwordProjectile.prefab`(및 `Assets/newsource`의 실험용 `PlayerAttack_Custom.cs`/`SwordProjectile_Custom.cs`, 이미 `#if false`로 비활성화됨) 정리 여부 결정
+
+## 게임 클리어 / 게임 오버 공용 패널 (GameResultPanelUI)
+- "게임 오버 패널과 클리어 패널은 글자만 다르다"는 요구에 따라 별도 패널을 만들지 않고 기존 `Panel_GameClear` 하나를 두 상황 모두에 재사용함. `DungeonGenerator.TriggerGameClear()`는 `_resultPanel.Show("GAME CLEAR")`를, `PlayerHealth.OnDied`(체력이 0이 된 순간 1회 발행)를 구독한 `DungeonGenerator.HandlePlayerDied()`는 `_resultPanel.Show("GAME OVER")`를 호출 — 텍스트 인자만 다름.
+- `GameResultPanelUI.Show(string title)`가 텍스트 반영 + `gameObject.SetActive(true)` + `Time.timeScale = 0f`(기존에 `DungeonGenerator`가 따로 하던 처리를 패널 쪽으로 옮김, 두 트리거 모두 자동으로 정지되도록) + 슬라이드 연출까지 전부 처리.
+- 인스펙터에 배치한 위치(`Panel_GameClear`의 RectTransform, 현재 화면 중앙 `(0,0)`)를 최종 정지 위치로 간주하고, `Show()` 호출 시 그 위쪽으로 `_dropDistance`(기본 1080, 패널 높이만큼 - 화면 위에 딱 걸쳐 있다가 내려오도록)만큼 즉시 이동시킨 뒤 그 자리에서 `_slideDuration`(0.35초) 동안 미끄러져 내려오는 연출 재생(`CompartmentUI`와 달리 입력 토글이 아니라 코드에서 직접 호출하는 구조라 `_toggleAction` 같은 필드가 없음 — Panel_GameClear에 `CompartmentUI`를 잘못 붙여서 `_toggleAction`이 비어있어 `NullReferenceException`이 나던 문제를 `GameResultPanelUI`로 교체해 해결).
+- [x] `Panel_GameClear`에 붙어있던 `CompartmentUI` 컴포넌트를 `GameResultPanelUI`로 교체, `_panelRectTransform`(자기 자신)/`_titleText`(`Text_Clear`) 연결, RectTransform Anchored Position을 `(0, 0)`으로 되돌림(GameScene 반영 완료)
+- [x] `DungeonGenerator`의 `_gameClearScreen`(GameObject) 필드를 `_resultPanel`(GameResultPanelUI)로, `_playerHealth` 필드를 새로 추가해 Player의 `PlayerHealth`와 연결(GameScene 반영 완료)
+- [ ] Play 모드에서: (1) 5층 보스를 클리어하면 패널이 "GAME CLEAR" 텍스트로 위에서 내려오며 게임이 멈추는지, (2) Player 체력이 0이 되면 같은 패널이 "GAME OVER" 텍스트로 내려오며 게임이 멈추는지 둘 다 확인
+- `Button_MainMenu`가 연결된 `SceneTransitionManager.LoadMainScene()`은 이미 씬 전환 전에 `Time.timeScale = 1f`로 복구하므로 별도 조치 불필요.
 

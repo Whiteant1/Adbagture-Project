@@ -5,6 +5,7 @@ using UnityEngine;
 using Adbagture.Common;
 using Adbagture.Player;
 using Adbagture.Room.Generation;
+using Adbagture.UI;
 
 namespace Adbagture.Room
 {
@@ -22,7 +23,9 @@ namespace Adbagture.Room
         [SerializeField] private float _minLoadingDuration = 1f;
         [SerializeField, Tooltip("보스를 해치우고 계단으로 나가면 게임 클리어 처리되는 마지막 층 번호")]
         private int _totalFloors = 5;
-        [SerializeField] private GameObject _gameClearScreen;
+        [SerializeField, Tooltip("게임 클리어/게임 오버 공용 결과 패널 - 텍스트만 바꿔서 재사용")]
+        private GameResultPanelUI _resultPanel;
+        [SerializeField] private PlayerHealth _playerHealth;
 
         // 게임 시작 시 1층부터 시작. Staircase가 GenerateNextDungeon()을 호출할 때마다 1씩 증가.
         public int CurrentFloor { get; private set; } = 1;
@@ -31,6 +34,22 @@ namespace Adbagture.Room
         private void Start()
         {
             StartCoroutine(GenerateWithLoadingScreen());
+        }
+
+        private void OnEnable()
+        {
+            if (_playerHealth != null)
+            {
+                _playerHealth.OnDied += HandlePlayerDied;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_playerHealth != null)
+            {
+                _playerHealth.OnDied -= HandlePlayerDied;
+            }
         }
 
         // 계단 등 외부 트리거가 다음 던전으로 넘어갈 때 호출하는 공개 진입점.
@@ -49,13 +68,18 @@ namespace Adbagture.Room
 
         private void TriggerGameClear()
         {
-            if (_gameClearScreen != null)
+            if (_resultPanel != null)
             {
-                _gameClearScreen.SetActive(true);
+                _resultPanel.Show("GAME CLEAR");
             }
+        }
 
-            // PauseController와 동일한 관례로 Time.timeScale을 0으로 내려 이동/공격 등 모든 게임플레이를 정지.
-            Time.timeScale = 0f;
+        private void HandlePlayerDied()
+        {
+            if (_resultPanel != null)
+            {
+                _resultPanel.Show("GAME OVER");
+            }
         }
 
         // Generate()가 코루틴 없이 한 프레임 안에 즉시 끝나기 때문에, 로딩화면을 켜고 같은 프레임에
