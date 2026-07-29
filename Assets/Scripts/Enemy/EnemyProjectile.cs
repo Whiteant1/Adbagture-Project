@@ -11,6 +11,8 @@ namespace Adbagture.Enemy
         [SerializeField] private float _moveSpeed = 8f;
         [SerializeField] private float _lifetime = 3f;
         [SerializeField] private float _damage = 1f;
+        [SerializeField, Tooltip("비워두면 스프라이트 고정, 값이 있으면 생성 시 이 중 하나를 무작위로 선택해 표시")]
+        private Sprite[] _randomSprites;
 
         private Vector2 _direction = Vector2.right;
 
@@ -19,6 +21,12 @@ namespace Adbagture.Enemy
             // 물리 충돌 대신 이동만 처리하므로 Kinematic으로 고정
             Rigidbody2D rigidbody2D = GetComponent<Rigidbody2D>();
             rigidbody2D.bodyType = RigidbodyType2D.Kinematic;
+
+            if (_randomSprites != null && _randomSprites.Length > 0)
+            {
+                SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+                spriteRenderer.sprite = _randomSprites[Random.Range(0, _randomSprites.Length)];
+            }
 
             Destroy(gameObject, _lifetime);
         }

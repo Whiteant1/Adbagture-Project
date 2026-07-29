@@ -21,6 +21,8 @@
 | Prefab_Enemy_Projectile | World Space | 0.5×0.5 unit (자리표시자, 아트 확정 시 조정) | `RangedEnemy`가 발사하는 투사체. `Collider2D`는 Is Trigger 체크, `Rigidbody2D`는 `EnemyProjectile.Awake()`가 런타임에 Kinematic으로 강제 전환 |
 | Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
+| Prefab_Enemy_Chalk | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 분필 몬스터. `EnemyChalk`(`RangedEnemy` 상속, 오버라이드 없음) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결 |
+| Prefab_EnemyChalkProjectile | World Space | `Prefab_Enemy_Projectile`과 동일 스케일(0.5×0.5 unit) | `Prefab_Enemy_Projectile` 복제본. `EnemyProjectile._randomSprites`에 분필 색상별 스프라이트를 등록하면 발사할 때마다 그 중 하나를 무작위로 표시 |
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `MeleeEnemy._attackAreaScale`로 스케일 조정됨(기본값 (1,1) = 프리팹 원본 크기 그대로) | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수) 부착, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) — 아래 "몬스터 공격 범위 모양(AttackAreaTelegraph)" 항목 참고 |
 | StatusEffectBar | Screen Space | 300 × 100 | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬 |
 | Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 |
@@ -73,5 +75,16 @@
 - [ ] `Prefab_EnemyClockBomb`의 스프라이트 Import Settings → `Physics Shape`으로 폭발 판정 범위 모양 확인(원형 그대로 쓰면 `Prefab_AttackTelegraph`에서 복제된 외곽선 그대로 사용 가능)
 - [ ] Enemy Manager/Room의 `EnemySpawnPoint`에 `Prefab_Enemy_Clock`을 연결해 스폰 테스트
 - [ ] Play 모드에서 시계 몬스터가 사거리 밖에서는 접근, 사거리 안에서는 멈춰서 폭탄을 던지고 후퇴(카이팅)하는지, 던져진 폭탄이 목표 지점까지 날아가 떨어진 뒤 `_fuseDuration` 후 터지는지, 터질 때 그 자리에 있으면 피해를 입고 미리 벗어나면 빗나가는지(Debug.Log로 "폭발하며 피해를 입힘"/"빗나감" 확인) 확인
+- 공격 애니메이션은 다른 몬스터와 동일하게 `Enemy.PlayAttackAnimation()`(Animator `Attack` Trigger)이 `RangedEnemy.FireAt()` 시점에 자동 호출됨 - 실제 투척 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨
+
+## 분필 몬스터 (EnemyChalk) - 발사할 때마다 랜덤 스프라이트로 바뀌는 투사체
+- `EnemyChalk`은 `RangedEnemy`의 기본 직선 투사체 공격(`LaunchAttack` 오버라이드 없음)을 그대로 사용하는 몬스터 자체(`EnemyProteinScoop`과 동일 구조). 랜덤 스프라이트 기능은 몬스터가 아니라 `EnemyProjectile._randomSprites`(신규 필드)에 있어, 다른 원거리 몬스터도 전용 투사체 프리팹만 만들면 같은 기능을 재사용 가능.
+- `EnemyProjectile.Awake()`에서 `_randomSprites`가 비어있지 않으면 그 중 하나를 무작위로 골라 `SpriteRenderer.sprite`에 반영(비워두면 기존처럼 프리팹의 스프라이트 고정 - 하위 호환, `Prefab_Enemy_Projectile`/`Prefab_Enemy_Laptop` 등 기존 프리팹은 변경 없이 그대로 동작).
+- [ ] `Prefab_Enemy_Dummy`를 복제해 `Prefab_Enemy_Chalk`으로 이름 변경 → `EnemyDummy` 컴포넌트 제거, `Rigidbody2D`(Body Type: Dynamic, Gravity Scale: 0) 추가, `EnemyChalk` 컴포넌트 추가
+- [ ] `Prefab_Enemy_Projectile`을 복제해 `Prefab_EnemyChalkProjectile`로 이름 변경 → `EnemyProjectile` Inspector의 `_randomSprites`에 분필 색상별 스프라이트를 모두 등록
+- [ ] `Prefab_Enemy_Chalk`의 `RangedEnemy` Inspector → `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결
+- [ ] `Prefab_Enemy_Chalk`의 `RangedEnemy` 필드(`_detectionRange`/`_attackRange`/`_attackInterval`) 및 `Enemy` 공통 필드(`_maxHealth`/`_moveSpeed`/`_attackPower`/`_dropItemData`) 값 설정(다른 원거리 몬스터 프리팹 참고)
+- [ ] Enemy Manager/Room의 `EnemySpawnPoint`에 `Prefab_Enemy_Chalk`을 연결해 스폰 테스트
+- [ ] Play 모드에서 분필 몬스터가 공격할 때마다(여러 번 발사해서) 투사체 스프라이트가 매번 무작위로 바뀌는지 확인
 - 공격 애니메이션은 다른 몬스터와 동일하게 `Enemy.PlayAttackAnimation()`(Animator `Attack` Trigger)이 `RangedEnemy.FireAt()` 시점에 자동 호출됨 - 실제 투척 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨
 
