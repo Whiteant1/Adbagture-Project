@@ -21,9 +21,18 @@ namespace Adbagture.Player
         private Animator _animator;
         private Vector2 _moveInput;
         private float _lastMovingTime = float.NegativeInfinity;
+        private float _stiffenEndTime = float.NegativeInfinity;
 
         // Wet 등 이동속도 디버프가 적용하는 배율(PlayerStatusEffects가 매 프레임 갱신, 기본 1)
         public float MoveSpeedMultiplier { get; set; } = 1f;
+
+        private bool IsStiffened => Time.time < _stiffenEndTime;
+
+        // 공격 등 경직(hitstun)을 유발하는 행동이 호출 - 이미 경직 중이면 더 늦게 끝나는 쪽으로만 갱신(중복 호출로 조기 해제되지 않도록)
+        public void Stiffen(float duration)
+        {
+            _stiffenEndTime = Mathf.Max(_stiffenEndTime, Time.time + duration);
+        }
 
         private void Awake()
         {
@@ -71,6 +80,11 @@ namespace Adbagture.Player
         // 타일맵 콜라이더와의 충돌 처리를 위해 물리 갱신 주기에 맞춰 이동시킴
         private void FixedUpdate()
         {
+            if (IsStiffened)
+            {
+                return;
+            }
+
             Vector2 targetPosition = _rigidbody.position + _moveInput * (_moveSpeed * MoveSpeedMultiplier * Time.fixedDeltaTime);
             _rigidbody.MovePosition(targetPosition);
         }

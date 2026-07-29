@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Adbagture.Player
 {
-    [RequireComponent(typeof(PlayerCombatStats))]
+    [RequireComponent(typeof(PlayerCombatStats), typeof(PlayerController))]
     public class PlayerAttack : MonoBehaviour
     {
         [SerializeField] private InputActionReference _attackAction;
@@ -12,13 +12,17 @@ namespace Adbagture.Player
         [SerializeField] private WhipAttackVisual _whipVisual;
         [SerializeField, Tooltip("채찍이 닿는 최대 거리")] private float _attackRange = 3f;
         [SerializeField, Tooltip("공격 방향을 중심으로 한 부채꼴 전체 각도(도)")] private float _attackAngle = 90f;
+        [SerializeField, Tooltip("공격 시 경직(이동 불가) 시간 비율 - 실제 경직시간(초) = 이 값 / AttacksPerSecond(공격 간격에 비례, 공격속도가 빠를수록 경직도 짧아짐)")]
+        private float _stiffenRatio = 0.3f;
 
         private PlayerCombatStats _combatStats;
+        private PlayerController _playerController;
         private float _nextAttackTime;
 
         private void Awake()
         {
             _combatStats = GetComponent<PlayerCombatStats>();
+            _playerController = GetComponent<PlayerController>();
 
             if (_camera == null)
             {
@@ -46,6 +50,7 @@ namespace Adbagture.Player
             }
 
             _nextAttackTime = Time.time + 1f / _combatStats.AttacksPerSecond;
+            _playerController.Stiffen(_stiffenRatio / _combatStats.AttacksPerSecond);
 
             Vector2 direction = GetAttackDirection();
             Vector3 origin = _firePoint != null ? _firePoint.position : transform.position;
