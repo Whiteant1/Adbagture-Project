@@ -120,10 +120,14 @@ namespace Adbagture.Player
             Vector3 origin = _firePoint != null ? _firePoint.position : transform.position;
             Vector2 direction = Application.isPlaying && _camera != null ? GetAttackDirection() : transform.right;
             float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            Vector3 startDirection = Quaternion.Euler(0f, 0f, baseAngle - _attackAngle * 0.5f) * Vector3.right;
+            float halfAngle = _attackAngle * 0.5f;
+            Vector3 startDirection = Quaternion.Euler(0f, 0f, baseAngle - halfAngle) * Vector3.right;
+            Vector3 endDirection = Quaternion.Euler(0f, 0f, baseAngle + halfAngle) * Vector3.right;
+            // DrawSolidArc의 회전 부호를 가정하지 않고, start->end 방향 사이의 실제 부호 있는 각도를 그대로 사용
+            float sweepAngle = Vector3.SignedAngle(startDirection, endDirection, Vector3.forward);
 
             Handles.color = _hitboxGizmoColor;
-            Handles.DrawSolidArc(origin, Vector3.forward, startDirection, _attackAngle, _attackRange);
+            Handles.DrawSolidArc(origin, Vector3.forward, startDirection, sweepAngle, _attackRange);
         }
 #endif
     }
