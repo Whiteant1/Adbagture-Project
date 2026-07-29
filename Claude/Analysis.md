@@ -243,3 +243,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 8f3d47e | 채찍 방향 오프셋(_startAngleOffset)이 Frame1 준비 자세에만 적용되던 것을 baseAngle 전체에 적용하도록 수정, _swingDirectionOffset으로 리네임 |
 | a30c0cf | 공격 시 PlayerController.Stiffen()으로 잠깐 이동 불가(경직) 상태 추가, 경직시간이 공격 간격(1/AttacksPerSecond)에 비례하도록 구현 |
 | 1be5fca | 채찍 S-반대C 사이에 역C(약하게, _frame3ReverseCWeak) 프레임 추가해 4단계로 확장, PlayerAttack에 OnDrawGizmos로 히트박스 부채꼴을 옅게 표시하는 기능 추가(_showHitboxGizmo/_hitboxGizmoColor) |
+| edd31eb | 채찍 Frame3(_frame3ReverseCWeak, 역C)을 _frame3WaveAdvance로 교체 - 새 굽음 방향 대신 Frame2(S) 파동 봉우리가 채찍 끝 쪽으로 더 전진한 상태로 재정의 |
