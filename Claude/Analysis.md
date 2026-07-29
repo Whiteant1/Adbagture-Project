@@ -250,3 +250,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 6ae7e9c | Eraser 몬스터(EnemyEraser, MeleeEnemy 빈 구현체) 추가, Prefab_Enemy_Eraser를 EnemyWaterBottle 복제본에서 EnemyEraser 컴포넌트로 교체(물웅덩이 필드 제거) |
 | cd9ceba | Chalk/Clock/ClockBoom 몬스터 애니메이션(overrideController+idle clip)·프리팹(Prefab_Enemy_Chalk/Clock, ClockBomb, Prefab_EnemyCharkProjectile)·스프라이트(schoolclock_*) 제작 반영, Room 프리팹 5종 타일 조정, WaterBottle Blue/Yellow 프리팹 값 조정 |
 | 9ca6986 | EnemyClockBomb이 터지기 직전 _explosionTelegraphPrefab을 소환해 폭발 범위를 잠깐 보여준 뒤 그 모양 기준으로 판정하도록 변경 - "폭발 범위가 안 보인다" 문제 수정 |
+| 0e4322e | MeleeEnemy.StartTelegraph()의 장판 스케일이 몬스터 자신의 스케일과 곱해지던 버그 수정(transform.lossyScale로 보정), EnemyClockBomb에 SyncAnimationToFuse() 추가로 애니메이션 재생 속도를 퓨즈 시간에 맞춤 |
