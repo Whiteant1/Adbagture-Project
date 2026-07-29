@@ -6,8 +6,8 @@ namespace Adbagture.Player
 {
     // 채찍 공격의 시각 연출 전용 컴포넌트. 실제 피해 판정(부채꼴 범위)은 PlayerAttack이 담당하고,
     // 여기서는 스프라이트/프리팹 없이 LineRenderer만으로 "휘두르는" 느낌의 연출만 그림.
-    // 반대S(준비) -> S(파동 전달) -> 반대C(가속+임팩트) 3단계 키프레임을 시간에 따라 블렌딩해서
-    // 그리는 방식. C자 단계를 따로 두지 않고 S에서 곧장 반대C로 넘어가 방향이 여러 번 뒤바뀌지
+    // 반대S(준비) -> S(파동 전달) -> 역C(약하게, 가속) -> 반대C(임팩트) 4단계 키프레임을 시간에
+    // 따라 블렌딩해서 그리는 방식. Frame3/4가 같은 방향(역C)으로만 굽어 방향이 여러 번 뒤바뀌지
     // 않고 한 번에 스냅하는 채찍 느낌을 냄. 반동(잔여 파동) 프레임 없이 임팩트 직후 곧바로 사라짐.
     // 또한 파동 봉우리 하나가 손잡이에서 채찍 끝까지 가속 구간 전체를 가로질러 계속 이동해,
     // 진짜 채찍처럼 "파동이 끝까지 도달하는 순간 임팩트가 터지는" 흐름을 표현함.
@@ -44,24 +44,28 @@ namespace Adbagture.Player
         [SerializeField, Tooltip("채찍 스윙 전체(준비 자세~임팩트까지 모든 각도)를 오른쪽(시계 방향)으로 추가 회전시키는 각도(도) - 시각 연출 전용이라 PlayerAttack의 실제 피해 판정 방향(마우스 조준)에는 영향 없음")]
         private float _swingDirectionOffset = 15f;
 
-        [Header("형태(Shape) 3단계 키프레임")]
+        [Header("형태(Shape) 4단계 키프레임")]
         [SerializeField, Tooltip("1) 준비 - 반대 S자: 힘을 모으는 예비 동작")]
         private ShapeKeyframe _frame1ReverseS = new ShapeKeyframe(CreateCurve((0f, -1f), (0.5f, 0.6f), (1f, 0f)));
         [SerializeField, Tooltip("2) 파동 전달 - S자: 손잡이에서 채찍 끝으로 힘이 이동")]
         private ShapeKeyframe _frame2S = new ShapeKeyframe(CreateCurve((0f, 1f), (0.5f, -0.6f), (1f, 0f)));
-        [SerializeField, Tooltip("3) 가속+타격/임팩트 - 반대C: S자와 반대 방향으로 확 꺾이며 순간 임팩트. 봉우리를 손잡이(반지름 0이라 안 보임)가 아닌 중간 지점(t≈0.35)에 둬서 방향이 눈에 띄게 함 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
-        private ShapeKeyframe _frame3ReverseC = new ShapeKeyframe(CreateCurve((0f, 0.4f), (0.35f, 1.3f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
+        [SerializeField, Tooltip("3) 가속 - 역C(약하게): Frame4와 같은 방향으로 굽되 절반 정도 세기로 먼저 꺾어 임팩트로 이어지는 중간 단계")]
+        private ShapeKeyframe _frame3ReverseCWeak = new ShapeKeyframe(CreateCurve((0f, 0.2f), (0.35f, 0.65f), (1f, 0f)));
+        [SerializeField, Tooltip("4) 타격/임팩트 - 반대C(역C): S자와 반대 방향으로 확 꺾이며 순간 임팩트. 봉우리를 손잡이(반지름 0이라 안 보임)가 아닌 중간 지점(t≈0.35)에 둬서 방향이 눈에 띄게 함 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
+        private ShapeKeyframe _frame4ReverseC = new ShapeKeyframe(CreateCurve((0f, 0.4f), (0.35f, 1.3f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
 
         [Header("타이밍 & 스페이싱(Timing & Spacing)")]
         [SerializeField, Tooltip("Frame1(반대S) 자세를 유지하며 힘을 모으는 홀드 시간(초)")]
         private float _windUpHoldDuration = 0.05f;
-        [SerializeField, Tooltip("Frame1 -> 2 -> 3으로 휘두르며 가속하는 시간(초)")]
+        [SerializeField, Tooltip("Frame1 -> 2 -> 3 -> 4로 휘두르며 가속하는 시간(초)")]
         private float _forwardSwingDuration = 0.10f;
-        [SerializeField, Range(0f, 1f), Tooltip("가속 구간(_forwardSwingDuration) 진행도 중 Frame2(S자)에 도달하는 시점 - 이 시점 이후로는 Frame2에서 Frame3(반대C)로 곧장 블렌딩됨")]
+        [SerializeField, Range(0f, 1f), Tooltip("가속 구간(_forwardSwingDuration) 진행도 중 Frame2(S자)에 도달하는 시점")]
         private float _frame2ArrivalRatio = 0.35f;
+        [SerializeField, Range(0f, 1f), Tooltip("가속 구간 진행도 중 Frame3(역C, 약하게)에 도달하는 시점 - 이 시점 이후로는 Frame3에서 Frame4(반대C, 임팩트)로 블렌딩됨")]
+        private float _frame3ArrivalRatio = 0.7f;
         [SerializeField, Tooltip("가속 구간의 이징 커브 - 기본값은 초반엔 느리게 시작해 후반에 빠르게 몰아붙이는 형태")]
         private AnimationCurve _accelerationCurve = CreateCurve((0f, 0f), (0.4f, 0.1f), (1f, 1f));
-        [SerializeField, Tooltip("Frame3(반대C, 임팩트) 모양을 강하게 유지하는 시간(초) - 1~2프레임 정도로 짧고 강하게. 이 시간이 끝나면 곧바로 페이드아웃 시작(반동 프레임 없음)")]
+        [SerializeField, Tooltip("Frame4(반대C, 임팩트) 모양을 강하게 유지하는 시간(초) - 1~2프레임 정도로 짧고 강하게. 이 시간이 끝나면 곧바로 페이드아웃 시작(반동 프레임 없음)")]
         private float _impactHoldDuration = 0.03f;
 
         [Header("파동 전달 - 튀어나온 파동이 가속 구간 내내 손잡이에서 채찍 끝으로 이동")]
@@ -146,7 +150,7 @@ namespace Adbagture.Player
         }
 
         // 부채꼴의 한쪽 끝에서 반대쪽 끝까지 채찍 끝이 훑고 지나가는 것처럼 라인을 스윕시키면서,
-        // 동시에 형태(Shape)도 반대S -> S -> 반대C 순서로 블렌딩함(반동 프레임 없이 임팩트 직후 페이드아웃)
+        // 동시에 형태(Shape)도 반대S -> S -> 역C(약하게) -> 반대C 순서로 블렌딩함(반동 프레임 없이 임팩트 직후 페이드아웃)
         private IEnumerator SwingRoutine(Vector3 origin, Vector2 direction, float angle)
         {
             // _swingDirectionOffset만큼 시계 방향(오른쪽)으로 스윙 전체를 회전 - 시각 연출 전용 각도라
@@ -188,9 +192,9 @@ namespace Adbagture.Player
                 }
                 else if (elapsed <= forwardEnd)
                 {
-                    // Frame1 -> 2 -> 3으로 가속하며 스윙 각도도 함께 진행. 파동 봉우리(wavePos)는
+                    // Frame1 -> 2 -> 3 -> 4로 가속하며 스윙 각도도 함께 진행. 파동 봉우리(wavePos)는
                     // 이 구간 전체(paced 0~1)에 걸쳐 손잡이->채찍 끝으로 계속 이동해, 파동이 끝에
-                    // 도달하는 시점(paced=1)이 곧 Frame3(반대C) 임팩트 시작 시점과 맞물리게 함
+                    // 도달하는 시점(paced=1)이 곧 Frame4(반대C) 임팩트 시작 시점과 맞물리게 함
                     float localT = Mathf.Clamp01((elapsed - windUpEnd) / _forwardSwingDuration);
                     float paced = _accelerationCurve.Evaluate(localT);
                     tipAngle = Mathf.Lerp(startAngle, endAngle, paced);
@@ -202,19 +206,25 @@ namespace Adbagture.Player
                         toFrame = _frame2S;
                         blend = Mathf.InverseLerp(0f, _frame2ArrivalRatio, paced);
                     }
+                    else if (paced <= _frame3ArrivalRatio)
+                    {
+                        // S에서 역C(약하게)로 - 임팩트와 같은 방향으로 먼저 살짝 꺾어 들어감
+                        fromFrame = _frame2S;
+                        toFrame = _frame3ReverseCWeak;
+                        blend = Mathf.InverseLerp(_frame2ArrivalRatio, _frame3ArrivalRatio, paced);
+                    }
                     else
                     {
-                        // C자 단계 없이 S에서 곧장 반대C로 - 방향이 여러 번 뒤바뀌지 않는 단일 스냅
-                        fromFrame = _frame2S;
-                        toFrame = _frame3ReverseC;
-                        blend = Mathf.InverseLerp(_frame2ArrivalRatio, 1f, paced);
+                        fromFrame = _frame3ReverseCWeak;
+                        toFrame = _frame4ReverseC;
+                        blend = Mathf.InverseLerp(_frame3ArrivalRatio, 1f, paced);
                     }
                 }
                 else
                 {
-                    // Frame3(반대C) 유지 - 가장 강한 임팩트 순간, 짧고 강하게. 이후 곧바로 FadeOutRoutine
+                    // Frame4(반대C) 유지 - 가장 강한 임팩트 순간, 짧고 강하게. 이후 곧바로 FadeOutRoutine
                     tipAngle = endAngle;
-                    fromFrame = toFrame = _frame3ReverseC;
+                    fromFrame = toFrame = _frame4ReverseC;
                     blend = 0f;
                 }
 
@@ -225,7 +235,7 @@ namespace Adbagture.Player
             yield return FadeOutRoutine();
         }
 
-        // 스윙(Frame3 반대C 임팩트)이 끝난 뒤 라인을 즉시 지우지 않고, 마지막으로 그려진 모양/위치는 그대로 둔 채
+        // 스윙(Frame4 반대C 임팩트)이 끝난 뒤 라인을 즉시 지우지 않고, 마지막으로 그려진 모양/위치는 그대로 둔 채
         // 알파값만 _fadeOutDuration 동안 서서히 낮춰 사라지게 함
         private IEnumerator FadeOutRoutine()
         {
