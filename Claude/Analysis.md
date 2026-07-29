@@ -222,3 +222,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 69da8b4 | EnemyProjectile에 _randomSprites 필드 추가(비어있으면 무변화, 값이 있으면 생성 시 무작위 스프라이트 선택), 분필 몬스터(EnemyChalk, RangedEnemy 빈 구현체) 추가 - 랜덤 스프라이트는 몬스터가 아닌 전용 투사체 프리팹에서 담당 |
 | 3f920ad | PlayerHealth의 체력바를 World Space(HealthBarUI, 머리 위 추적)에서 Screen Space 좌상단 고정(PlayerHealthBarUI, StatusEffectBarUI와 동일한 폴링 방식)으로 변경 |
 | 2919c7b | PlayerHealthBarUI를 폴링에서 PlayerHealth.OnHealthChanged 이벤트 구독 방식으로 변경, GameScene의 Panel_PlayerHP에 잘못 붙어있던 HealthBarUI를 PlayerHealthBarUI로 교체(_target이 null이라 Play 시작 즉시 자기 파괴되던 버그 수정), FrontPocketGridUI.Refresh() 범위 방어 코드 추가 + FrontPocketManager._capacity를 실제 슬롯 수(6)에 맞게 수정(ArgumentOutOfRangeException 수정) |
+| 028447b | CompartmentUI의 열림 위치 계산을 패널 높이 - _closedPeekHeight 방식에서 직접 지정하는 _openRiseAmount(상승폭) 변수 방식으로 단순화, 다시 토글하면 원래 위치로 복귀하는 동작은 그대로 유지 |
