@@ -2107,7 +2107,7 @@ MonoBehaviour:
   _segmentCount: 20
   _trailBend: 70
   _invertCurlDirection: 1
-  _startAngleOffset: 78000
+  _startAngleOffset: 90
   _frame1ReverseS:
     BendCurve:
       serializedVersion: 2

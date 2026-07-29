@@ -41,8 +41,8 @@ namespace Adbagture.Player
         private float _trailBend = 50f;
         [SerializeField, Tooltip("체크하면 모든 굽음(BendCurve + 파동)의 방향을 통째로 반대로 뒤집음 - 특정 공격 방향에서 C/반대C가 반대로 보이면 이 체크박스로 즉시 뒤집어서 확인 가능(코드 재수정/재빌드 불필요)")]
         private bool _invertCurlDirection = false;
-        [SerializeField, Tooltip("채찍이 시작되는 방향(Frame1 준비 자세 각도)을 오른쪽(시계 방향)으로 추가 회전시키는 각도(도) - 실제 판정/최종 조준 방향(endAngle)에는 영향 없이 준비 자세만 회전됨")]
-        private float _startAngleOffset = 15f;
+        [SerializeField, Tooltip("채찍 스윙 전체(준비 자세~임팩트까지 모든 각도)를 오른쪽(시계 방향)으로 추가 회전시키는 각도(도) - 시각 연출 전용이라 PlayerAttack의 실제 피해 판정 방향(마우스 조준)에는 영향 없음")]
+        private float _swingDirectionOffset = 15f;
 
         [Header("형태(Shape) 3단계 키프레임")]
         [SerializeField, Tooltip("1) 준비 - 반대 S자: 힘을 모으는 예비 동작")]
@@ -149,11 +149,11 @@ namespace Adbagture.Player
         // 동시에 형태(Shape)도 반대S -> S -> 반대C 순서로 블렌딩함(반동 프레임 없이 임팩트 직후 페이드아웃)
         private IEnumerator SwingRoutine(Vector3 origin, Vector2 direction, float angle)
         {
-            float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            // _swingDirectionOffset만큼 시계 방향(오른쪽)으로 스윙 전체를 회전 - 시각 연출 전용 각도라
+            // PlayerAttack이 실제 사용하는 마우스 조준 방향(direction)에는 영향 없음
+            float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - _swingDirectionOffset;
             float halfAngle = angle * 0.5f;
-            // _startAngleOffset만큼 시계 방향(오른쪽)으로 더 돌아간 지점에서 준비 자세(Frame1)를 시작 -
-            // 실제 조준/판정에 쓰이는 endAngle(및 PlayerAttack의 공격 방향)에는 영향 없음
-            float startAngle = baseAngle - halfAngle - _startAngleOffset;
+            float startAngle = baseAngle - halfAngle;
             float endAngle = baseAngle + halfAngle;
 
             float windUpEnd = _windUpHoldDuration;
