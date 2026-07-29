@@ -215,4 +215,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | cb939f0 | AttackAreaTelegraph.PlayGrowthAnimation에 스케일 애니메이션 오버로드 추가(리소스 프레임 크기가 고정이라 코드로 확대 보정), EnemyWaterBottle 물웅덩이가 _puddleScale(기본 1:3.5)로 별도 크기 지정, DamageZone 자동 소멸 타이머 제거하고 다음 공격 시 교체되도록 변경 |
 | ccb3644 | 물웅덩이 지속시간을 "다음 공격 전까지 유지"에서 다시 고정 지속시간(_puddleDuration, 10초) 방식으로 되돌림 |
 | 49000e5 | RangedEnemy.FireAt에서 발사체 생성 부분을 LaunchAttack 가상 메서드로 분리, 시계 몬스터(EnemyClock)와 질리언 Q 스타일 투척 시한폭탄(EnemyClockBomb) 추가 |
-| (TBD) | EnemyProjectile에 _randomSprites 필드 추가(비어있으면 무변화, 값이 있으면 생성 시 무작위 스프라이트 선택), 분필 몬스터(EnemyChalk, RangedEnemy 빈 구현체) 추가 - 랜덤 스프라이트는 몬스터가 아닌 전용 투사체 프리팹에서 담당 |
+| 69da8b4 | EnemyProjectile에 _randomSprites 필드 추가(비어있으면 무변화, 값이 있으면 생성 시 무작위 스프라이트 선택), 분필 몬스터(EnemyChalk, RangedEnemy 빈 구현체) 추가 - 랜덤 스프라이트는 몬스터가 아닌 전용 투사체 프리팹에서 담당 |
