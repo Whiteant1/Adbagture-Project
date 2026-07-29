@@ -96,7 +96,13 @@ namespace Adbagture.Enemy
             if (_telegraphPrefab != null)
             {
                 _activeTelegraph = Instantiate(_telegraphPrefab, transform.position, Quaternion.identity, transform);
-                _activeTelegraph.transform.localScale = new Vector3(_attackAreaScale.x, _attackAreaScale.y, 1f);
+                // 자식으로 생성돼 몬스터 자신의 스케일(예: 스프라이트 크기 조정용 2배 등)이 곱해지므로,
+                // 그만큼 나눠서 실제 월드 크기가 항상 _attackAreaScale과 정확히 일치하도록 함
+                Vector3 parentScale = transform.lossyScale;
+                _activeTelegraph.transform.localScale = new Vector3(
+                    _attackAreaScale.x / parentScale.x,
+                    _attackAreaScale.y / parentScale.y,
+                    1f);
                 _activeTelegraph.PlayGrowthAnimation(_telegraphDuration);
             }
         }

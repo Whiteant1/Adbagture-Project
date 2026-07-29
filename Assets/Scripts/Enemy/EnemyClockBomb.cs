@@ -25,6 +25,7 @@ namespace Adbagture.Enemy
 
         // 착지 후 째깍거리는 스프라이트 연출 전용(자기 자신) - 실제 폭발 판정에는 더 이상 사용하지 않음
         private AttackAreaTelegraph _area;
+        private Animator _animator;
         private Vector3 _startPosition;
         private Vector3 _targetPosition;
         private float _damage;
@@ -32,6 +33,7 @@ namespace Adbagture.Enemy
         public void Init(Vector3 targetPosition, float damage)
         {
             _area = GetComponent<AttackAreaTelegraph>();
+            _animator = GetComponent<Animator>();
             _startPosition = transform.position;
             _targetPosition = targetPosition;
             _damage = damage;
@@ -55,10 +57,29 @@ namespace Adbagture.Enemy
             // 착지 후 터지기까지 남은 퓨즈 시간 동안 _growthSprites가 있으면 시계가 째깍거리는 것처럼
             // 순서대로 보여줌(비어있으면 아무 변화 없이 그대로 대기 - 하위 호환).
             _area.PlayGrowthAnimation(_fuseDuration);
+            SyncAnimationToFuse();
 
             yield return new WaitForSeconds(_fuseDuration);
 
             yield return TelegraphAndExplode();
+        }
+
+        // 착지 시점 애니메이터의 현재 상태(째깍거리는 클립) 재생 속도를 조절해, 클립 한 바퀴 재생 시간이
+        // 정확히 _fuseDuration과 일치하도록 맞춤 - 클립 길이를 몇 초로 만들든 항상 터지는 순간과 애니메이션이
+        // 맞물리게 됨("애니메이션 타이밍과 퓨즈 터지는 타이밍을 맞춰달라"는 요청 반영).
+        private void SyncAnimationToFuse()
+        {
+            if (_animator == null || _fuseDuration <= 0f)
+            {
+                return;
+            }
+
+            float clipLength = _animator.GetCurrentAnimatorStateInfo(0).length;
+
+            if (clipLength > 0f)
+            {
+                _animator.speed = clipLength / _fuseDuration;
+            }
         }
 
         // 터지기 직전에 폭발 범위를 보여주는 장판을 소환해 잠깐 노출한 뒤(플레이어가 보고 피할 시간을 줌)

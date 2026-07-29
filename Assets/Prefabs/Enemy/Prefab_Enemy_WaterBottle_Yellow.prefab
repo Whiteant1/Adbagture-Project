@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -176,8 +176,8 @@ MonoBehaviour:
   _attackPower: 1
   _dropItemData: {fileID: 11400000, guid: 2d794a01df8c09a4eaee586996eb33f9, type: 2}
   _detectionRange: 6
-  _attackRange: 3
-  _attackAreaScale: {x: 4, y: 4}
+  _attackRange: 5
+  _attackAreaScale: {x: 9, y: 9}
   _telegraphDuration: 1
   _attackInterval: 1.5
   _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}

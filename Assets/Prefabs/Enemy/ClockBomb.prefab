@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -1907838414289178856}
   - component: {fileID: 418207975260988301}
   - component: {fileID: 2189544023058145533}
+  - component: {fileID: 5537707836826285529}
   m_Layer: 0
   m_Name: ClockBomb
   m_TagString: Untagged
@@ -188,3 +189,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyClockBomb
   _travelDuration: 0.5
   _fuseDuration: 2
+  _explosionTelegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
+  _explosionAreaScale: {x: 1, y: 1}
+  _explosionTelegraphDuration: 0.4
+--- !u!95 &5537707836826285529
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6869996804377290752}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 58aa6a0fd5d2e9f4e9237cca320e7172, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
