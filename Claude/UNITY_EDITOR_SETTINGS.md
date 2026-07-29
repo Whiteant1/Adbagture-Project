@@ -76,5 +76,6 @@
 - [x] `PlayerHealthBar` 하위에 배경 `Image` + 체력 표시용 `Image`(Image Type: Filled, Fill Method: Horizontal) 배치
 - [x] `PlayerHealthBar`에 `PlayerHealthBarUI` 컴포넌트 부착 → `_playerHealth`에 Player의 `PlayerHealth` 연결, `_fillImage`에 체력 표시용 `Image` 연결(GameScene 반영 완료)
 - [ ] Play 모드에서 적에게 맞아 체력이 줄어들 때 좌상단 체력바가 즉시 반영되는지, Player가 이동해도 체력바 위치가 화면에 고정된 채 그대로인지 확인
+- **주의**: `_fillImage`로 연결하는 `Image`는 반드시 Inspector에서 **Image Type을 `Filled`로, Fill Method를 `Horizontal`로** 설정해야 함. 새로 만든 `Image`는 기본값이 `Simple`이라 `fillAmount`를 코드로 아무리 정확히 계산해 넣어도 화면에는 항상 스프라이트 전체가 그대로 보이고 절대 줄어들지 않음(GameScene의 `Image_Fill`이 `Simple` + `Fill Method: Radial 360`으로 되어 있어 체력이 줄어도 반영 안 되던 문제, `Filled`/`Horizontal`로 수정 완료) — 다른 체력바/게이지 UI를 새로 만들 때도 항상 확인할 것
 - 공격 애니메이션은 다른 몬스터와 동일하게 `Enemy.PlayAttackAnimation()`(Animator `Attack` Trigger)이 `RangedEnemy.FireAt()` 시점에 자동 호출됨 - 실제 투척 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨
 
