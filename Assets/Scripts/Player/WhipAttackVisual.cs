@@ -41,6 +41,8 @@ namespace Adbagture.Player
         private float _trailBend = 50f;
         [SerializeField, Tooltip("체크하면 모든 굽음(BendCurve + 파동)의 방향을 통째로 반대로 뒤집음 - 특정 공격 방향에서 C/반대C가 반대로 보이면 이 체크박스로 즉시 뒤집어서 확인 가능(코드 재수정/재빌드 불필요)")]
         private bool _invertCurlDirection = false;
+        [SerializeField, Tooltip("채찍이 시작되는 방향(Frame1 준비 자세 각도)을 오른쪽(시계 방향)으로 추가 회전시키는 각도(도) - 실제 판정/최종 조준 방향(endAngle)에는 영향 없이 준비 자세만 회전됨")]
+        private float _startAngleOffset = 15f;
 
         [Header("형태(Shape) 4단계 키프레임")]
         [SerializeField, Tooltip("1) 준비 - 반대 S자: 힘을 모으는 예비 동작")]
@@ -153,7 +155,9 @@ namespace Adbagture.Player
         {
             float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             float halfAngle = angle * 0.5f;
-            float startAngle = baseAngle - halfAngle;
+            // _startAngleOffset만큼 시계 방향(오른쪽)으로 더 돌아간 지점에서 준비 자세(Frame1)를 시작 -
+            // 실제 조준/판정에 쓰이는 endAngle(및 PlayerAttack의 공격 방향)에는 영향 없음
+            float startAngle = baseAngle - halfAngle - _startAngleOffset;
             float endAngle = baseAngle + halfAngle;
 
             float windUpEnd = _windUpHoldDuration;
