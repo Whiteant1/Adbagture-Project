@@ -49,8 +49,8 @@ namespace Adbagture.Player
         private ShapeKeyframe _frame2S = new ShapeKeyframe(CreateCurve((0f, 1f), (0.5f, -0.6f), (1f, 0f)));
         [SerializeField, Tooltip("3) 가속+타격/임팩트 - 반대C: S자와 반대 방향으로 확 꺾이며 순간 임팩트. 봉우리를 손잡이(반지름 0이라 안 보임)가 아닌 중간 지점(t≈0.35)에 둬서 방향이 눈에 띄게 함 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
         private ShapeKeyframe _frame3ReverseC = new ShapeKeyframe(CreateCurve((0f, 0.4f), (0.35f, 1.3f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
-        [SerializeField, Tooltip("4) 반동 - 살짝 굽혀진 형태: 타격 후 튕겨 나가는 잔여 파동 및 회수 준비")]
-        private ShapeKeyframe _frame4Recoil = new ShapeKeyframe(CreateCurve((0f, 0.35f), (1f, 0f)));
+        [SerializeField, Tooltip("4) 반동 - 살짝 굽혀진 형태: 타격 후 튕겨 나가는 잔여 파동 및 회수 준비. 봉우리를 Frame3와 같은 중간 지점(t≈0.35)에 둬서 끝에 가서 1자처럼 곧게 펴지지 않고 굽은 채로 사라지게 함")]
+        private ShapeKeyframe _frame4Recoil = new ShapeKeyframe(CreateCurve((0f, 0.15f), (0.35f, 0.55f), (1f, 0f)));
 
         [Header("타이밍 & 스페이싱(Timing & Spacing)")]
         [SerializeField, Tooltip("Frame1(반대S) 자세를 유지하며 힘을 모으는 홀드 시간(초)")]
