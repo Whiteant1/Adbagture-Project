@@ -2163,8 +2163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ddce5b6abb80a0408d988563fbfd374, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Player.WhipAttackVisual
-  _length: 3
-  _swingDuration: 0.5
+  _length: 5
+  _swingDuration: 0.2
   _segmentCount: 10
   _trailBend: 25
 --- !u!120 &1360180414

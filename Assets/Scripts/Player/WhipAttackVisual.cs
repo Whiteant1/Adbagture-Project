@@ -50,9 +50,9 @@ namespace Adbagture.Player
                 float t = Mathf.Clamp01(elapsed / _swingDuration);
                 float tipAngle = Mathf.Lerp(baseAngle - halfAngle, baseAngle + halfAngle, t);
 
-                // 스윙 진행도(t)에 따라 +1(볼록)에서 -1(오목)로 부드럽게 부호가 바뀌어, 스윙 시작엔 한쪽으로
-                // 볼록하게 휘었다가 중반부에 곧게 펴지고 후반부엔 반대쪽으로 오목하게 휘는 채찍 스냅 느낌을 냄
-                float curveDirection = Mathf.Cos(t * Mathf.PI);
+                // 스윙 진행도(t)에 따라 -1(오목)에서 +1(볼록)로 부드럽게 부호가 바뀌어, 스윙 시작엔 한쪽으로
+                // 오목하게 휘었다가 중반부에 곧게 펴지고 후반부엔 반대쪽으로 볼록하게 휘는 채찍 스냅 느낌을 냄
+                float curveDirection = -Mathf.Cos(t * Mathf.PI);
                 DrawWhip(origin, tipAngle, curveDirection);
                 yield return null;
             }
