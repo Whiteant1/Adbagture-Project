@@ -229,3 +229,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 028447b | CompartmentUI의 열림 위치 계산을 패널 높이 - _closedPeekHeight 방식에서 직접 지정하는 _openRiseAmount(상승폭) 변수 방식으로 단순화, 다시 토글하면 원래 위치로 복귀하는 동작은 그대로 유지 |
 | 60f711a | GameScene Panel_PlayerHP/Image_Fill의 Image Type이 Simple + Fill Method Radial 360으로 되어있어 fillAmount가 반영되지 않던 문제 수정 - Filled + Horizontal로 변경(코드/이벤트 연결은 이미 정상이었음) |
 | 3c67377 | Player 공격을 SwordProjectile(직선 투사체)에서 채찍 휘두르기(부채꼴 범위 즉시 판정 + WhipAttackVisual LineRenderer 연출)로 교체, SwordProjectile.cs 삭제. PlayerHealth에 OnDied 이벤트 추가, DungeonGenerator가 이를 구독해 게임 클리어/게임 오버 공용 패널(GameResultPanelUI, 텍스트만 바꿔 재사용)을 표시하도록 변경 - Panel_GameClear에 잘못 붙어있던 CompartmentUI(_toggleAction 미할당으로 NullReferenceException)를 GameResultPanelUI로 교체 |
+| cd286e7 | WhipAttackVisual._length를 PlayerAttack._attackRange와 분리된 독립 필드로 변경, LineRenderer Materials 슬롯이 비어있어 시각 연출이 전혀 안 보이던 문제 수정(Default-Line 머티리얼 지정), 스윙 진행도에 따라 볼록(+1)→오목(-1)으로 부드럽게 전환되는 curveDirection 추가로 채찍 스냅 연출 강화 |
