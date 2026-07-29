@@ -6,15 +6,18 @@ namespace Adbagture.Player
 {
     // 채찍 공격의 시각 연출 전용 컴포넌트. 실제 피해 판정(부채꼴 범위)은 PlayerAttack이 담당하고,
     // 여기서는 스프라이트/프리팹 없이 LineRenderer만으로 "휘두르는" 느낌의 연출만 그림.
-    // 반대S(준비) -> S(파동 전달) -> C(가속) -> 반대C(임팩트) -> 잔여 파동(반동) 5단계 키프레임을
-    // 시간에 따라 블렌딩해서 그리는 방식.
+    // 반대S(준비) -> S(파동 전달) -> 반대C(가속+임팩트) -> 잔여 파동(반동) 4단계 키프레임을
+    // 시간에 따라 블렌딩해서 그리는 방식. C자 단계를 따로 두지 않고 S에서 곧장 반대C로 넘어가
+    // 방향이 여러 번 뒤바뀌지 않고 한 번에 스냅하는 채찍 느낌을 냄. 또한 파동 봉우리 하나가
+    // 손잡이에서 채찍 끝까지 가속 구간 전체를 가로질러 계속 이동해(EvaluateWave 참고),
+    // 진짜 채찍처럼 "파동이 끝까지 도달하는 순간 임팩트가 터지는" 흐름을 표현함.
     [RequireComponent(typeof(LineRenderer))]
     public class WhipAttackVisual : MonoBehaviour
     {
         [Serializable]
         public class ShapeKeyframe
         {
-            [Tooltip("세그먼트 위치(가로축 0=손잡이 ~ 1=채찍 끝)별 휘어짐 배율(세로축 -1~1) - 이 커브의 모양 자체가 반대S/S/C/반대C 등의 실루엣이 됨")]
+            [Tooltip("세그먼트 위치(가로축 0=손잡이 ~ 1=채찍 끝)별 휘어짐 배율(세로축 -1~1) - 이 커브의 모양 자체가 반대S/S/반대C 등의 실루엣이 됨")]
             public AnimationCurve BendCurve;
             [Tooltip("이 프레임에서의 길이 배율(1보다 크면 임팩트 순간 확 늘어나는 스트레치 연출)")]
             public float LengthMultiplier = 1f;
@@ -37,42 +40,38 @@ namespace Adbagture.Player
         [SerializeField, Tooltip("ShapeKeyframe.BendCurve 값에 곱해지는 전체 각도 스케일(도) - 값을 키울수록 채찍이 더 크게 휘어짐")]
         private float _trailBend = 50f;
 
-        [Header("형태(Shape) 5단계 키프레임")]
+        [Header("형태(Shape) 4단계 키프레임")]
         [SerializeField, Tooltip("1) 준비 - 반대 S자: 힘을 모으는 예비 동작")]
         private ShapeKeyframe _frame1ReverseS = new ShapeKeyframe(CreateCurve((0f, -1f), (0.5f, 0.6f), (1f, 0f)));
         [SerializeField, Tooltip("2) 파동 전달 - S자: 손잡이에서 채찍 끝으로 힘이 이동")]
         private ShapeKeyframe _frame2S = new ShapeKeyframe(CreateCurve((0f, 1f), (0.5f, -0.6f), (1f, 0f)));
-        [SerializeField, Tooltip("3) 가속 - C자: 타격 직전 팽팽하게 당겨진 구간")]
-        private ShapeKeyframe _frame3C = new ShapeKeyframe(CreateCurve((0f, 1f), (1f, 0f)));
-        [SerializeField, Tooltip("4) 타격/임팩트 - 반대C: C자와 반대 방향으로 확 꺾이며 순간 임팩트. 봉우리를 손잡이(반지름 0이라 안 보임)가 아닌 중간 지점(t≈0.35)에 둬서 반대 방향임이 눈에 띄게 함 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
-        private ShapeKeyframe _frame4ReverseC = new ShapeKeyframe(CreateCurve((0f, -0.4f), (0.35f, -1.3f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
-        [SerializeField, Tooltip("5) 반동 - 살짝 굽혀진 형태: 타격 후 튕겨 나가는 잔여 파동 및 회수 준비")]
-        private ShapeKeyframe _frame5Recoil = new ShapeKeyframe(CreateCurve((0f, -0.35f), (1f, 0f)));
+        [SerializeField, Tooltip("3) 가속+타격/임팩트 - 반대C: S자와 반대 방향으로 확 꺾이며 순간 임팩트. 봉우리를 손잡이(반지름 0이라 안 보임)가 아닌 중간 지점(t≈0.35)에 둬서 방향이 눈에 띄게 함 (늘어나는 스트레치 + 두꺼워지는 연출 포함)")]
+        private ShapeKeyframe _frame3ReverseC = new ShapeKeyframe(CreateCurve((0f, -0.4f), (0.35f, -1.3f), (1f, 0f)), lengthMultiplier: 1.15f, widthMultiplier: 1.4f);
+        [SerializeField, Tooltip("4) 반동 - 살짝 굽혀진 형태: 타격 후 튕겨 나가는 잔여 파동 및 회수 준비")]
+        private ShapeKeyframe _frame4Recoil = new ShapeKeyframe(CreateCurve((0f, -0.35f), (1f, 0f)));
 
         [Header("타이밍 & 스페이싱(Timing & Spacing)")]
         [SerializeField, Tooltip("Frame1(반대S) 자세를 유지하며 힘을 모으는 홀드 시간(초)")]
         private float _windUpHoldDuration = 0.05f;
-        [SerializeField, Tooltip("Frame1 -> 2 -> 3 -> 4로 휘두르며 가속하는 시간(초)")]
+        [SerializeField, Tooltip("Frame1 -> 2 -> 3으로 휘두르며 가속하는 시간(초)")]
         private float _forwardSwingDuration = 0.10f;
-        [SerializeField, Range(0f, 1f), Tooltip("가속 구간(_forwardSwingDuration) 진행도 중 Frame2(S자)에 도달하는 시점")]
+        [SerializeField, Range(0f, 1f), Tooltip("가속 구간(_forwardSwingDuration) 진행도 중 Frame2(S자)에 도달하는 시점 - 이 시점 이후로는 Frame2에서 Frame3(반대C)로 곧장 블렌딩됨")]
         private float _frame2ArrivalRatio = 0.35f;
-        [SerializeField, Range(0f, 1f), Tooltip("가속 구간(_forwardSwingDuration) 진행도 중 Frame3(C자)에 도달하는 시점")]
-        private float _frame3ArrivalRatio = 0.7f;
         [SerializeField, Tooltip("가속 구간의 이징 커브 - 기본값은 초반엔 느리게 시작해 후반에 빠르게 몰아붙이는 형태")]
         private AnimationCurve _accelerationCurve = CreateCurve((0f, 0f), (0.4f, 0.1f), (1f, 1f));
-        [SerializeField, Tooltip("Frame4(반대C, 임팩트) 모양을 강하게 유지하는 시간(초) - 1~2프레임 정도로 짧고 강하게")]
+        [SerializeField, Tooltip("Frame3(반대C, 임팩트) 모양을 강하게 유지하는 시간(초) - 1~2프레임 정도로 짧고 강하게")]
         private float _impactHoldDuration = 0.03f;
-        [SerializeField, Tooltip("Frame4 -> 5로 반동하며 풀어지는 시간(초)")]
+        [SerializeField, Tooltip("Frame3 -> 4로 반동하며 풀어지는 시간(초)")]
         private float _recoilDuration = 0.08f;
 
-        [Header("파동 전달(Frame1->2) - 튀어나온 파동이 손잡이에서 채찍 끝으로 이동")]
+        [Header("파동 전달 - 튀어나온 파동이 가속 구간 내내 손잡이에서 채찍 끝으로 이동")]
         [SerializeField, Tooltip("파동 봉우리가 출발하는 세그먼트 위치(0=손잡이, 1=채찍 끝). 0보다 살짝 작게 잡으면 봉우리가 손잡이 바깥에서 스며들듯 자연스럽게 나타남")]
         private float _waveStartPos = -0.15f;
-        [SerializeField, Tooltip("파동 봉우리가 도착하는 세그먼트 위치. 1보다 살짝 크게 잡으면 채찍 끝을 넘어가며 자연스럽게 빠져나감")]
+        [SerializeField, Tooltip("파동 봉우리가 도착하는 세그먼트 위치. 1보다 살짝 크게 잡으면 채찍 끝을 넘어가며 자연스럽게 빠져나감(임팩트 시점에 파동이 막 끝에 도달하는 타이밍)")]
         private float _waveEndPos = 1.15f;
         [SerializeField, Tooltip("파동 봉우리의 폭(세그먼트 좌표 기준) - 값이 작을수록 뾰족하고 날카로운 파동, 클수록 완만하고 넓은 파동")]
         private float _waveWidth = 0.28f;
-        [SerializeField, Tooltip("파동 봉우리의 세기 배율(_trailBend에 곱해짐) - Frame1/2의 기본 곡선 위에 얹어지는 추가 휘어짐")]
+        [SerializeField, Tooltip("파동 봉우리의 세기 배율(_trailBend에 곱해짐) - 기본 곡선 위에 얹어지는 추가 휘어짐")]
         private float _waveAmplitude = 1.1f;
 
         [Header("사라짐(Fade Out)")]
@@ -147,7 +146,7 @@ namespace Adbagture.Player
         }
 
         // 부채꼴의 한쪽 끝에서 반대쪽 끝까지 채찍 끝이 훑고 지나가는 것처럼 라인을 스윕시키면서,
-        // 동시에 형태(Shape)도 반대S -> S -> C -> 반대C -> 잔여파동 순서로 블렌딩함
+        // 동시에 형태(Shape)도 반대S -> S -> 반대C -> 잔여파동 순서로 블렌딩함
         private IEnumerator SwingRoutine(Vector3 origin, Vector2 direction, float angle)
         {
             float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -188,47 +187,42 @@ namespace Adbagture.Player
                 }
                 else if (elapsed <= forwardEnd)
                 {
-                    // Frame1 -> 2 -> 3 -> 4로 가속하며 스윙 각도도 함께 진행
+                    // Frame1 -> 2 -> 3으로 가속하며 스윙 각도도 함께 진행. 파동 봉우리(wavePos)는
+                    // 이 구간 전체(paced 0~1)에 걸쳐 손잡이->채찍 끝으로 계속 이동해, 파동이 끝에
+                    // 도달하는 시점(paced=1)이 곧 Frame3(반대C) 임팩트 시작 시점과 맞물리게 함
                     float localT = Mathf.Clamp01((elapsed - windUpEnd) / _forwardSwingDuration);
                     float paced = _accelerationCurve.Evaluate(localT);
                     tipAngle = Mathf.Lerp(startAngle, endAngle, paced);
+                    wavePos = Mathf.Lerp(_waveStartPos, _waveEndPos, paced);
 
                     if (paced <= _frame2ArrivalRatio)
                     {
-                        // Frame1(반대S) -> Frame2(S) 구간: 정적 크로스페이드 위에, 튀어나온 파동 봉우리가
-                        // 손잡이(wavePos=_waveStartPos)에서 채찍 끝(wavePos=_waveEndPos) 쪽으로 이동하는 진행파를 얹음
                         fromFrame = _frame1ReverseS;
                         toFrame = _frame2S;
                         blend = Mathf.InverseLerp(0f, _frame2ArrivalRatio, paced);
-                        wavePos = Mathf.Lerp(_waveStartPos, _waveEndPos, blend);
-                    }
-                    else if (paced <= _frame3ArrivalRatio)
-                    {
-                        fromFrame = _frame2S;
-                        toFrame = _frame3C;
-                        blend = Mathf.InverseLerp(_frame2ArrivalRatio, _frame3ArrivalRatio, paced);
                     }
                     else
                     {
-                        fromFrame = _frame3C;
-                        toFrame = _frame4ReverseC;
-                        blend = Mathf.InverseLerp(_frame3ArrivalRatio, 1f, paced);
+                        // C자 단계 없이 S에서 곧장 반대C로 - 방향이 여러 번 뒤바뀌지 않는 단일 스냅
+                        fromFrame = _frame2S;
+                        toFrame = _frame3ReverseC;
+                        blend = Mathf.InverseLerp(_frame2ArrivalRatio, 1f, paced);
                     }
                 }
                 else if (elapsed <= impactEnd)
                 {
-                    // Frame4(반대C) 유지 - 가장 강한 임팩트 순간, 짧고 강하게
+                    // Frame3(반대C) 유지 - 가장 강한 임팩트 순간, 짧고 강하게
                     tipAngle = endAngle;
-                    fromFrame = toFrame = _frame4ReverseC;
+                    fromFrame = toFrame = _frame3ReverseC;
                     blend = 0f;
                 }
                 else
                 {
-                    // Frame4 -> 5로 반동하며 풀어짐
+                    // Frame3 -> 4로 반동하며 풀어짐
                     float localT = Mathf.Clamp01((elapsed - impactEnd) / _recoilDuration);
                     tipAngle = endAngle;
-                    fromFrame = _frame4ReverseC;
-                    toFrame = _frame5Recoil;
+                    fromFrame = _frame3ReverseC;
+                    toFrame = _frame4Recoil;
                     blend = localT;
                 }
 
@@ -239,7 +233,7 @@ namespace Adbagture.Player
             yield return FadeOutRoutine();
         }
 
-        // 스윙(Frame5 반동)이 끝난 뒤 라인을 즉시 지우지 않고, 마지막으로 그려진 모양/위치는 그대로 둔 채
+        // 스윙(Frame4 반동)이 끝난 뒤 라인을 즉시 지우지 않고, 마지막으로 그려진 모양/위치는 그대로 둔 채
         // 알파값만 _fadeOutDuration 동안 서서히 낮춰 사라지게 함
         private IEnumerator FadeOutRoutine()
         {
@@ -282,7 +276,7 @@ namespace Adbagture.Player
 
         // 끝(tip)은 항상 현재 스윙 각도를 그대로 따라가고, 밑동에 가까울수록 두 키프레임을 블렌딩한
         // BendCurve 값만큼 처지게 그려 채찍이 휘어지며 딸려오는 것처럼 보이게 함.
-        // wavePos가 NaN이 아니면(Frame1->2 구간), 그 위치를 중심으로 한 가우시안 봉우리를 얹어
+        // wavePos가 NaN이 아니면(가속 구간 전체), 그 위치를 중심으로 한 가우시안 봉우리를 얹어
         // "파동이 튀어나와 손잡이->채찍 끝으로 흘러가는" 움직임을 추가로 표현함
         private void DrawWhip(Vector3 origin, float tipAngleDegrees, ShapeKeyframe from, ShapeKeyframe to, float blend, float wavePos = float.NaN)
         {
