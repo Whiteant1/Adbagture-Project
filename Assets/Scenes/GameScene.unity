@@ -198,7 +198,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _closedPeekHeight: 160
+  _openRiseAmount: 720
 --- !u!114 &56922136
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,7 +10,7 @@ namespace Adbagture.UI
         [SerializeField] private RectTransform _panelRectTransform;
         [SerializeField] private float _slideDuration = 0.25f;
         [SerializeField] private AnimationCurve _slideCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
-        [SerializeField] private float _closedPeekHeight = 200f;
+        [SerializeField] private float _openRiseAmount = 720f;
 
         private Vector2 _shownAnchoredPosition;
         private Vector2 _hiddenAnchoredPosition;
@@ -20,10 +20,9 @@ namespace Adbagture.UI
         private void Awake()
         {
             // 인스펙터에 배치한 위치(에디터에서 화면을 가리지 않도록 미리 내려둔 위치)를 '닫힘' 위치로 간주하고,
-            // 패널 높이에서 _closedPeekHeight만큼 뺀 만큼 위로 올린 위치를 '열림' 위치로 계산
+            // 그 자리에서 _openRiseAmount만큼 위로 올린 위치를 '열림' 위치로 함
             _hiddenAnchoredPosition = _panelRectTransform.anchoredPosition;
-            float peekHeight = Mathf.Clamp(_closedPeekHeight, 0f, _panelRectTransform.rect.height);
-            _shownAnchoredPosition = _hiddenAnchoredPosition + Vector2.up * (_panelRectTransform.rect.height - peekHeight);
+            _shownAnchoredPosition = _hiddenAnchoredPosition + Vector2.up * _openRiseAmount;
         }
 
         private void OnEnable()
