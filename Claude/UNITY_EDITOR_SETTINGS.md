@@ -7,7 +7,7 @@
 |---|---|---|---|
 | Canvas_ScreenSpace | Screen Space | 1920 × 1080 | Reference Resolution, Match 0.5 |
 | UI_Inventory | Screen Space | 1720 × 880 (기존 700에서 확장) | 하단 고정(가로 중앙, 양옆 50px 여백), 화면 아래→위 슬라이드. `CompartmentUI`(구 `InventoryUI`) 연결 완료. 씬 오브젝트 이름 자체는 리네임 안 됨(코드만 Compartment로 정리됨) |
-| FrontPocketGrid | Screen Space | 680 × 120 | UI_Inventory 상단 중앙 고정(top-anchor, 위에서 20px 아래), `_closedPeekHeight`(160)만큼 항상 peek되어 패널이 닫혀 있어도 보임. Grid Layout Group(5칸, FixedColumnCount) |
+| FrontPocketGrid | Screen Space | 680 × 120 | UI_Inventory 상단 중앙 고정(top-anchor, 위에서 20px 아래), `_closedPeekHeight`(160)만큼 항상 peek되어 패널이 닫혀 있어도 보임. Grid Layout Group(현재 6칸, FixedColumnCount) — **`FrontPocketGridUI._slotCount`를 바꾸면 `FrontPocketManager._capacity`도 반드시 같은 값으로 맞춰야 함**(둘이 다르면 `Refresh()`에서 `ArgumentOutOfRangeException` 발생, 슬롯 개수 6으로 늘렸다가 `_capacity`가 5로 남아있어 겪은 적 있음) |
 | SlotGrid | Screen Space | 820 × 540 | UI_Inventory 하단 영역 중앙(bottom-anchor, 바닥에서 80px 위) — 패널이 닫히면 peek 영역 밖이라 안 보임 |
 | Prefab_ItemSlot(구 Prefab_InventorySlot) | Screen Space | 120 × 120 | Compartment 8×4=32칸/FrontPocket 5칸 공용, Spacing 20×20. `ItemSlotUI`(구 `InventorySlotUI`) 부착, 드래그 앤 드롭으로 슬롯 간 아이템 이동/스왑 가능(Compartment ↔ FrontPocket 포함) |
 | Prefab_ItemSlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
@@ -44,27 +44,6 @@
 - [ ] `Prefab_AttackTelegraph`의 스프라이트 Import Settings → `Physics Shape` 탭에서 원 모양대로 외곽선이 잡혀 있는지 확인(현재 `PolygonCollider2D`엔 19점짜리 원형 외곽선이 이미 자동 생성되어 있음 — Unity가 스프라이트 알파 모양으로 자동 생성한 것으로 보이며, 에디터에서 `Edit Collider`로 실제 형태가 원에 가까운지 육안 확인만 필요)
 - [ ] Play 모드에서 근접 몬스터가 공격 예고 후 판정 범위 안에 있을 때만 명중(Debug.Log로 "Player를 공격함"/"빗나감" 확인)하는지 테스트
 
-### 장판이 작게 시작해서 점점 커지는 연출 (AttackAreaTelegraph._growthSprites)
-- `AttackAreaTelegraph`에 `_growthSprites`(`Sprite[]`) 필드와 `PlayGrowthAnimation(duration)` 추가됨 - `MeleeEnemy.StartTelegraph()`가 장판을 Instantiate한 직후 `_telegraphDuration`을 넘겨 자동 호출하므로 별도 코드 연결 불필요. **판정 범위(`PolygonCollider2D`)는 이 연출과 무관하게 처음부터 `_attackAreaScale`로 정해진 최종 크기로 고정됨** - 이 필드는 순수하게 보이는 스프라이트만 작은 것→큰 것 순서로 갈아끼우는 시각 연출임.
-- [ ] 장판을 쓰는 프리팹(`Prefab_AttackTelegraph`, 색상별 `Prefab_Puddle_*` 등)의 `AttackAreaTelegraph` Inspector → `_growthSprites` 배열에 작은 크기부터 큰 크기 순서로 스프라이트를 등록(비워두면 기존처럼 스프라이트가 고정된 채로 표시됨 - 하위 호환)
-- [ ] Play 모드에서 공격 예고 시작 시 작은 스프라이트로 나타났다가 `_telegraphDuration` 동안 점점 큰 스프라이트로 바뀌는지, 그리고 실제 판정(명중/빗나감)은 시각적 크기와 무관하게 `_attackAreaScale` 기준 최종 범위로 일정하게 동작하는지 확인
-
-## 물병(EnemyWaterBottle) 공격 애니메이션 + 물웅덩이 장판(DamageZone)
-- 공격 예고 장판(`AttackAreaTelegraph`, 3색 공통 `Prefab_AttackTelegraph`)은 기존처럼 판정 후 파괴되고, 그 자리에 별도의 `_puddlePrefab`(색상별로 다른 스프라이트 지정 가능)을 새로 배치해 `DamageZone`을 부착하는 방식으로 구현됨(`MeleeEnemy.HandleTelegraphAfterAttack` 가상 메서드 + `EnemyWaterBottle` 오버라이드) — 예고 장판과 물웅덩이가 서로 다른 스프라이트를 쓸 수 있음.
-- **물웅덩이 크기/커지는 연출**: 물웅덩이 크기는 더 이상 예고 장판 스케일을 물려받지 않고 `EnemyWaterBottle._puddleScale`(`Vector2`, 기본 `(1, 3.5)`)로 별도 지정 — 물웅덩이 리소스(`BottleR/Y/B_pool`)가 요청하신 대로 x:y = 1:3.5 비율로 표시됨. 리소스 프레임 자체는 크기 차이 없이 만들어져 있어도, `_puddleGrowthDuration`(기본 1초) 동안 `AttackAreaTelegraph.PlayGrowthAnimation(duration, targetScale)`(스케일 오버로드)가 `_puddlePrefab`의 `_growthSprites`를 순서대로 보여주면서 `transform.localScale`도 `_puddleScale`까지 코드로 함께 키워 실제로 커지는 것처럼 보이게 함.
-- **지속시간**: 물웅덩이는 `_puddleDuration`(기본 10초) 경과 시 `DamageZone`이 스스로 사라짐(`Destroy(gameObject, duration)`) — 몬스터가 다시 공격하는지 여부와 무관하게 고정 시간으로 동작(한때 "다음 공격 전까지 유지"로 구현했다가 다시 되돌림).
-- `Assets/Resources/Enemy/BottleR_pool.png`/`BottleY_pool.png`/`BottleB_pool.png`(이미 프로젝트에 추가된 색상별 물웅덩이 아트)를 각 물병 색상의 `_puddlePrefab`으로 연결하려면 아래 순서대로 프리팹을 만들어야 함:
-- [ ] `Prefab_AttackTelegraph`를 3번 복제해 `Prefab_Puddle_Red`/`Prefab_Puddle_Yellow`/`Prefab_Puddle_Blue`로 이름 변경(복제하면 `PolygonCollider2D`+`AttackAreaTelegraph` 컴포넌트가 이미 붙어있는 상태로 같이 복제됨) — 이미 만들어두신 `Prefab_AttackTelegraph_Red/Yellow/Blue`가 있다면 그걸 그대로 써도 됨(이름은 무관, 컴포넌트 구성만 맞으면 됨)
-- [ ] 각 복제본의 `SpriteRenderer.Sprite`를 `BottleR_pool`/`BottleY_pool`/`BottleB_pool`로 교체
-- [ ] 교체한 스프라이트의 Import Settings → `Physics Shape`이 새 웅덩이 모양대로 잡혀 있는지 확인하고 `PolygonCollider2D`의 `Edit Collider`로 필요하면 보정(웅덩이 모양이 원래 원형 장판과 다르면 자동 생성된 외곽선이 어긋날 수 있음)
-- [ ] (선택) 커지는 연출을 쓰려면 각 웅덩이 프리팹의 `AttackAreaTelegraph._growthSprites`에 작은→큰 순서로 프레임을 등록(비워두면 성장 애니메이션 없이 `_puddleScale` 크기로 바로 나타남 - 그래도 비율은 적용됨)
-- [ ] `Prefab_Enemy_WaterBottle_Red/Yellow/Blue` 각각의 `EnemyWaterBottle` Inspector → `_puddlePrefab`에 자기 색깔의 웅덩이 프리팹을 연결(비워두면 물웅덩이 없이 예고 장판만 파괴되고 끝남)
-- [ ] (선택) 같은 3개 프리팹의 `_puddleScale`(기본 `(1, 3.5)`)/`_puddleGrowthDuration`(기본 1초)/`_puddleDamagePerTick`(기본 1)/`_puddleTickInterval`(기본 1초)/`_puddleDuration`(기본 10초)을 색상별로 다르게 튜닝하고 싶으면 Inspector에서 조정
-- [ ] Play 모드에서 물병 공격 후 예고 장판이 사라진 자리에 색상에 맞는 물웅덩이가 작게 나타났다가 점점 커지는지, 그 안에 서 있으면 매 `_puddleTickInterval`마다 피해를 받는지, `_puddleDuration`(10초) 후 자연히 사라지는지 확인
-- 물병 공격 애니메이션은 이미 존재하는 `Enemy.PlayAttackAnimation()`(Animator의 `Attack` Trigger)이 `MeleeEnemy.StartTelegraph()` 시점에 자동 호출되므로 코드 연결은 이미 되어 있음 - 실제 물병 전용 공격 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨. `Prefab_Enemy_WaterBottle_Red/Yellow/Blue`는 이미 서로 다른 `Animator Controller` 애셋을 쓰고 있어(색상 틴트가 아니라 각자 별도 컨트롤러) 색상별 공격 클립을 각자의 컨트롤러에 넣어도 다른 색상에 영향 없음.
-- [ ] 물병 `Animator Controller`(색상별로 각자)에 공격 모션 State 추가하고 `Attack` Trigger로 전환되도록 연결(다른 몬스터가 이미 쓰는 관례와 동일 - `Claude/Analysis.md`의 Enemy 항목 참고)
-- [ ] Play 모드에서 각 색상 물병이 자기 색의 몸통/공격 모션/물웅덩이로 공격하는지 확인
-
 ## 시계 몬스터 (EnemyClock / EnemyClockBomb) - 질리언 Q 스타일 투척 시한폭탄
 - `EnemyClock`(`RangedEnemy` 상속)이 사거리 안에서 공격 시점이 되면 `EnemyClockBomb`을 몬스터 위치에 생성해 그 순간의 플레이어 위치(목표 지점, 이후 추적하지 않음)로 던짐. `EnemyClockBomb`이 `_travelDuration`(기본 0.5초) 동안 날아가 목표 지점에 도착한 뒤, `_fuseDuration`(기본 2초) 동안 대기하다 터져서(순간 AoE 데미지, 지속 피해 아님) 그 시점에 범위 안에 있는 플레이어에게 피해를 줌 - 범위는 `AttackAreaTelegraph`의 `PolygonCollider2D` 모양 그대로(다른 장판들과 같은 관례).
 - `Prefab_Enemy_Dummy`/`Prefab_Enemy_ProteinScoop`처럼 아직 확정 아트가 없어 자리표시자로 제작 필요. 순서:
@@ -89,12 +68,13 @@
 - [ ] Play 모드에서 분필 몬스터가 공격할 때마다(여러 번 발사해서) 투사체 스프라이트가 매번 무작위로 바뀌는지 확인
 
 ## Player 체력바 좌상단 고정 (PlayerHealthBarUI)
-- 기존 `PlayerHealth`는 `HealthBarUI`(World Space, 몬스터 체력바와 동일한 방식)로 Player 머리 위를 따라다니는 체력바를 생성했으나, 화면 좌상단에 고정된 형태로 변경됨. `PlayerHealth`에서 `_healthBarPrefab`/`_worldSpaceCanvas`/`_healthBarOffset` 필드와 생성 코드를 제거하고, 새 `PlayerHealthBarUI`(Screen Space)가 `StatusEffectBarUI`와 동일하게 매 프레임 `PlayerHealth.CurrentHealth`/`MaxHealth`를 폴링해 `Image.fillAmount`만 갱신.
-- [ ] GameScene의 Player 오브젝트 → `PlayerHealth` Inspector에서 기존 `_healthBarPrefab`/`_worldSpaceCanvas`/`_healthBarOffset` 참조는 스크립트에서 제거됐으므로 Inspector에 더 이상 안 보임(정상, 별도 조치 불필요)
-- [ ] 기존에 Player 머리 위에 떠 있던 World Space 체력바 프리팹 인스턴스가 씬에 남아있다면 삭제(더 이상 코드가 생성하지 않으므로 중복 표시 방지)
-- [ ] `Canvas_ScreenSpace` 하위에 `PlayerHealthBar`(400×60) 생성, Anchor/Pivot `(0, 1)`(좌상단 기준), Anchored Position `(40, -40)` — 위 치트시트 표 참고
-- [ ] `PlayerHealthBar` 하위에 배경 `Image` + 체력 표시용 `Image`(Image Type: Filled, Fill Method: Horizontal) 배치
-- [ ] `PlayerHealthBar`에 `PlayerHealthBarUI` 컴포넌트 부착 → `_playerHealth`에 Player의 `PlayerHealth` 연결, `_fillImage`에 체력 표시용 `Image` 연결
+- 기존 `PlayerHealth`는 `HealthBarUI`(World Space, 몬스터 체력바와 동일한 방식)로 Player 머리 위를 따라다니는 체력바를 생성했으나, 화면 좌상단에 고정된 형태로 변경됨. `PlayerHealth`에서 `_healthBarPrefab`/`_worldSpaceCanvas`/`_healthBarOffset` 필드와 생성 코드를 제거함.
+- 처음엔 `StatusEffectBarUI`처럼 매 프레임 폴링했으나, `CompartmentManager`/`FrontPocketManager`와 같은 이벤트 구독 방식으로 변경 — `PlayerHealth.OnHealthChanged`(`event Action`, `TakeDamage`/`Heal`에서 값이 바뀔 때만 발행)를 `PlayerHealthBarUI.OnEnable`/`OnDisable`에서 구독/해제, `Image.fillAmount`는 값이 바뀔 때만 갱신됨.
+- **주의**: `Panel_PlayerHP` 같은 Screen Space 오브젝트에는 반드시 `PlayerHealthBarUI`를 붙여야 함. `HealthBarUI`(몬스터용 World Space 컴포넌트)를 잘못 붙이면 `_target`이 `Create()` 정적 팩토리로만 채워지는데 씬에 직접 배치한 인스턴스는 `_target`이 계속 `null`이라 `LateUpdate()`가 Play 시작 즉시 자기 자신을 `Destroy`함(체력바 전체가 게임 시작하자마자 사라지는 버그의 원인이었음, GameScene 반영 완료).
+- [x] GameScene의 Player 오브젝트 → `PlayerHealth` Inspector에서 기존 `_healthBarPrefab`/`_worldSpaceCanvas`/`_healthBarOffset` 참조는 스크립트에서 제거됐으므로 Inspector에 더 이상 안 보임(정상, 별도 조치 불필요)
+- [x] `Canvas_ScreenSpace` 하위에 `PlayerHealthBar`(400×60) 생성, Anchor/Pivot `(0, 1)`(좌상단 기준), Anchored Position `(40, -40)` — 위 치트시트 표 참고
+- [x] `PlayerHealthBar` 하위에 배경 `Image` + 체력 표시용 `Image`(Image Type: Filled, Fill Method: Horizontal) 배치
+- [x] `PlayerHealthBar`에 `PlayerHealthBarUI` 컴포넌트 부착 → `_playerHealth`에 Player의 `PlayerHealth` 연결, `_fillImage`에 체력 표시용 `Image` 연결(GameScene 반영 완료)
 - [ ] Play 모드에서 적에게 맞아 체력이 줄어들 때 좌상단 체력바가 즉시 반영되는지, Player가 이동해도 체력바 위치가 화면에 고정된 채 그대로인지 확인
 - 공격 애니메이션은 다른 몬스터와 동일하게 `Enemy.PlayAttackAnimation()`(Animator `Attack` Trigger)이 `RangedEnemy.FireAt()` 시점에 자동 호출됨 - 실제 투척 모션(클립/Animator Controller 상태)만 에디터에서 제작하면 됨
 

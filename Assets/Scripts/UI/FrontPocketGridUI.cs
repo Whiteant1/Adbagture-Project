@@ -46,7 +46,9 @@ namespace Adbagture.UI
 
             for (int i = 0; i < _slots.Length; i++)
             {
-                ItemStack stack = stacks[i];
+                // FrontPocketGridUI._slotCount와 FrontPocketManager._capacity는 인스펙터에서 각자 설정되므로
+                // 값이 어긋나면(예: UI 슬롯 수 > 매니저 용량) 범위를 벗어날 수 있어 안전하게 처리
+                ItemStack stack = i < stacks.Count ? stacks[i] : null;
 
                 if (stack != null)
                 {
