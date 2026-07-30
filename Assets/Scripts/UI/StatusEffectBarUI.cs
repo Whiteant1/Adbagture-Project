@@ -65,11 +65,14 @@ namespace Adbagture.UI
                 {
                     if (!_activeIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
                     {
+                        // 캐싱을 가장 먼저 해야 함 - 이후 Set* 호출 중 하나가 예외를 던지면(예: 인스펙터에
+                        // 아직 연결 안 된 필드) 캐싱 전에 멈춰서 다음 프레임에 또 Instantiate가 반복 실행되며
+                        // 아이콘이 무한정 복제되는 문제가 있었음.
                         icon = Instantiate(_iconPrefab, _iconParent);
+                        _activeIcons[entry.Type] = icon;
                         icon.SetIcon(entry.Icon);
                         icon.SetTooltip(entry.DisplayName, entry.Description);
                         icon.HideStackCount();
-                        _activeIcons[entry.Type] = icon;
                     }
 
                     icon.SetRemainingTime(remaining);
@@ -92,10 +95,10 @@ namespace Adbagture.UI
                     if (!_activeBuffIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
                     {
                         icon = Instantiate(_iconPrefab, _iconParent);
+                        _activeBuffIcons[entry.Type] = icon;
                         icon.SetIcon(entry.Icon);
                         icon.SetTooltip(entry.DisplayName, entry.Description);
                         icon.HideRemainingTime();
-                        _activeBuffIcons[entry.Type] = icon;
                     }
 
                     icon.SetStackCount(stackCount);
@@ -117,10 +120,10 @@ namespace Adbagture.UI
                     if (!_activeTimedBuffIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
                     {
                         icon = Instantiate(_iconPrefab, _iconParent);
+                        _activeTimedBuffIcons[entry.Type] = icon;
                         icon.SetIcon(entry.Icon);
                         icon.SetTooltip(entry.DisplayName, entry.Description);
                         icon.HideStackCount();
-                        _activeTimedBuffIcons[entry.Type] = icon;
                     }
 
                     icon.SetRemainingTime(remaining);

@@ -14,7 +14,7 @@
 | Panel_ItemTooltip/Text_Name | Screen Space | 300 × 40 | 상단, 굵게/강조 스타일. `ItemTooltipUI._nameText`에 연결 |
 | Panel_ItemTooltip/Text_Description | Screen Space | 300 × 80 | `Text_Name` 아래, 여러 줄 표시 가능(Wrapping 켬). `ItemTooltipUI._descriptionText`에 연결 - 설명이 없는 아이템은 코드가 이 오브젝트를 자동으로 비활성화함 |
 | Prefab_ItemSlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
-| Prefab_ItemSlot/CooldownOverlay(신규) | Screen Space | 120 × 120(아이콘 Image와 동일 크기, 정중앙 겹침) | 쿨타임형 아이템(축구공/시계/지우개) 사용 중 아이콘을 어둡게 덮는 방사형 오버레이. `Image` 컴포넌트, Color 검정 반투명(예: `(0, 0, 0, 0.7)`), **Image Type: Filled / Fill Method: Radial 360 / Fill Origin: Top / Clockwise 체크** 필수 - `ItemSlotUI._cooldownOverlayImage`에 연결. 코드가 매 프레임 `fillAmount = 남은쿨타임/전체쿨타임`(1=완전히 어두움 → 0=완전히 밝음)을 갱신해 시계방향으로 밝아지는 연출을 만듦 - 아래 "아이템 쿨타임 오버레이(축구공/시계/지우개)" 항목 참고 |
+| Prefab_ItemSlot/CooldownOverlay(신규) | Screen Space | 100 × 100(Image_Icon과 동일 크기, 정중앙 겹침) | 쿨타임형 아이템(축구공/시계/지우개) 사용 중 아이콘을 어둡게 덮는 방사형 오버레이. `Image` 컴포넌트(기본 비활성), Color 검정 반투명 `(0, 0, 0, 0.7)`, Image Type: Filled / Fill Method: Radial 360 / Fill Origin: Top / Clockwise 체크 - `ItemSlotUI._cooldownOverlayImage`에 연결까지 프리팹에 이미 반영 완료(자동 생성). 코드가 매 프레임 `fillAmount = 남은쿨타임/전체쿨타임`(1=완전히 어두움 → 0=완전히 밝음)을 갱신해 시계방향으로 밝아지는 연출을 만듦 - 아래 "아이템 쿨타임 오버레이(축구공/시계/지우개)" 항목 참고 |
 | Room 프리팹 (DungeonGenerator) | World Space | 방마다 아트에 맞게 제작 | 그리드 셀 간격(`DungeonGenerator._settings.RoomSpacing`, Room Generation Settings 안의 `Room Spacing`) 26 unit 기준(방과 방 사이 4칸 간격), N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
 | Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤. 두 짝(`Door_1`/`Door_2`)으로 나뉜 스프라이트 구조 — `Door._spriteRenderers`(배열)에 둘 다 연결해야 열렸을 때 함께 숨겨짐, 아래 "Door 스프라이트 숨김" 항목 참고 |
 | LoadingScreen | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 단색 `Image`. 씬 시작 시 기본 활성 상태 |
@@ -37,7 +37,7 @@
 | StatusEffectBar | Screen Space | 300 × 100(아이템 버프 아이콘도 같이 뜨므로 개수가 늘면 폭 확장 검토) | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬(디버프 + 아이템 버프 아이콘이 같은 줄에 함께 표시됨) - 아래 "아이템 버프 아이콘" 항목 참고 |
 | Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 + 스택 카운트 텍스트 |
 | Prefab_StatusEffectIcon/RemainingTimeText | Screen Space | 40 × 24 | 아이콘 우하단 정렬, 남은 지속시간(초)을 정수로 표시 |
-| Prefab_StatusEffectIcon/StackCountText(신규) | Screen Space | 40 × 24 | 아이콘 좌하단 정렬(RemainingTimeText와 겹치지 않게 반대쪽), 분필/가위/책처럼 여러 번 먹을수록 누적되는 영구 버프의 누적 횟수를 "x2", "x3"처럼 표시. `StatusEffectIconUI._stackCountText`에 연결 - 아래 "영구 버프 스택 카운트 표시" 항목 참고 |
+| Prefab_StatusEffectIcon/StackCountText(신규) | Screen Space | 40 × 24 | 아이콘 좌상단 정렬(RemainingTimeText와 겹치지 않게 반대쪽), 분필/가위/책처럼 여러 번 먹을수록 누적되는 영구 버프의 누적 횟수를 "x2", "x3"처럼 표시. `StatusEffectIconUI._stackCountText`에 연결까지 프리팹에 이미 반영 완료(자동 생성) - 아래 "영구 버프 스택 카운트 표시" 항목 참고 |
 | Panel_Settings | Screen Space | 900 × 700 | `MainScene`의 `Canvas` 자식, 화면 중앙(Anchor/Pivot `(0.5, 0.5)`, Anchored Position `(0, 0)`). `SettingsPanelUI` 부착, 기본 비활성(`Button_Option` 클릭 시 열림) |
 | Panel_Settings/Text_Title | Screen Space | 700 × 100 | 패널 상단 중앙, `(0, 270)`, "Settings" |
 | Panel_Settings/BgmRow (Label+Slider) | Screen Space | 라벨 200×60 + Slider 500×40 | 좌우 배치, 세로 위치 `(0, 100)`. 라벨 "BGM Volume" |
@@ -85,7 +85,7 @@
 `BuffType`에 `MaxHealth`(기존 `CritChance` 자리 그대로 두고 맨 뒤에 추가 - 씬에 저장된 기존 값들의 정수
 인덱스가 깨지지 않도록)가 추가돼 책도 이제 이 배열로 아이콘이 뜸(`GameScene`에 이미 반영됨).
 
-- [ ] **(필수)** `Prefab_StatusEffectIcon`에 `StackCountText`(`TextMeshProUGUI`) 자식 오브젝트를 새로 만들어 `StatusEffectIconUI._stackCountText`에 연결(비워두면 `NullReferenceException` 발생) - 크기/배치는 위 "공통 UI 규격 치트시트"의 `Prefab_StatusEffectIcon/StackCountText` 행 참고
+- [x] `Prefab_StatusEffectIcon`에 `StackCountText`(`TextMeshProUGUI`) 자식 오브젝트 추가 및 `StatusEffectIconUI._stackCountText` 연결 완료(프리팹 파일에 직접 반영, 별도 작업 불필요) - **이 필드가 비어있던 상태에서 실제로 `NullReferenceException`이 발생했고, `StatusEffectBarUI.Update()`의 아이콘 캐싱 순서 버그와 겹쳐 아이콘이 매 프레임 무한 복제되는 문제로 이어졌던 것을 확인, 함께 수정함**(아래 "버그: 상태이상 아이콘 무한 복제" 항목 참고)
 - [ ] 다른 아이콘 종류(디버프/시간제한 버프/보호막)는 코드가 알아서 `HideStackCount()`를 호출해 텍스트를 숨기므로 별도 설정 불필요
 
 ## 아이템 쿨타임 오버레이(축구공/시계/지우개) (신규)
@@ -95,10 +95,22 @@
 매 프레임 폴링해 `Image.fillAmount` 갱신, 코드 반영 완료). 쿨타임이 없는 아이템(물통/분필/책/가위)은
 오버레이가 항상 꺼져 있어 기존 모습 그대로 보임.
 
-- [ ] **(필수)** `Prefab_ItemSlot`에 `CooldownOverlay`(`Image`) 자식 오브젝트를 새로 만들어 아이콘 `Image`와 정확히 같은 크기/위치로 겹쳐놓고, **Image Type을 Filled로, Fill Method를 Radial 360으로, Fill Origin을 Top으로, Clockwise를 체크**한 뒤 `ItemSlotUI._cooldownOverlayImage`에 연결 - 크기/색상은 위 "공통 UI 규격 치트시트"의 `Prefab_ItemSlot/CooldownOverlay` 행 참고
-- [ ] `CooldownOverlay`는 `CountText`보다 위(자식 목록에서 아래쪽 = 렌더링 순서상 위)에 배치해 개수 텍스트가 오버레이에 가려지지 않도록 함
-- [ ] 이 필드를 비워두면(`null`) 코드가 자동으로 오버레이 갱신을 건너뛰므로 예외는 안 나지만 쿨타임 연출이 안 보임 - 반드시 연결 필요
-- [ ] Compartment/FrontPocket 양쪽 그리드가 같은 `Prefab_ItemSlot`을 공유하므로 프리팹 하나만 고치면 양쪽 모두 적용됨(별도 작업 불필요)
+- [x] `Prefab_ItemSlot`에 `CooldownOverlay`(`Image`, 기본 비활성) 자식 오브젝트 추가 완료 - Image_Icon과 동일 크기로 겹쳐놓고 `CountText`보다 먼저(= 렌더링 순서상 아래) 배치해 개수 텍스트가 가려지지 않도록 함, Type: Filled / Fill Method: Radial 360 / Fill Origin: Top / Clockwise 설정 및 `ItemSlotUI._cooldownOverlayImage` 연결까지 프리팹 파일에 직접 반영(별도 작업 불필요)
+- [ ] 색상/투명도(현재 검정 `(0,0,0,0.7)`)가 마음에 안 들면 `CooldownOverlay`의 `Image.Color`만 취향껏 조정
+- [x] Compartment/FrontPocket 양쪽 그리드가 같은 `Prefab_ItemSlot`을 공유하므로 프리팹 하나만 고치면 양쪽 모두 적용됨(별도 작업 불필요)
+
+## 버그: 상태이상 아이콘 무한 복제 (수정됨)
+`Prefab_StatusEffectIcon`에 `StackCountText`가 아직 연결 안 된 상태로 플레이하면 `StatusEffectIconUI.HideStackCount()`가
+`NullReferenceException`을 던지는데, `StatusEffectBarUI.Update()`가 새 아이콘을 `Instantiate`한 직후 딕셔너리에
+캐싱하기 **전에** 이 예외를 던지는 호출을 먼저 하고 있었음 - 그래서 캐싱 줄까지 도달하지 못하고, 다음 프레임에
+같은 조건으로 또 `Instantiate`가 실행되며 아이콘이 매 프레임 하나씩 끝없이 늘어나는 버그로 이어졌음
+("Prefab_StatusEffectIcon이 계속 복제되는데" 리포트로 발견). `StatusEffectBarUI`의 세 `Instantiate` 지점 모두
+"Instantiate → 딕셔너리 캐싱 → 나머지 Set* 호출" 순서로 재정렬해 수정 - 이제 `Set*` 호출 중 하나가 예외를
+던지더라도 아이콘은 이미 캐싱된 상태라 다음 프레임에 재사용될 뿐 다시 생성되지 않음.
+
+- [ ] 씬을 플레이했다가 중단해 이미 복제된 아이콘이 쌓여있다면(Hierarchy에서 `StatusEffectBar` 하위에
+      `Prefab_StatusEffectIcon(Clone)`이 여러 개 보이는 경우) 플레이 모드는 런타임 생성 오브젝트라 씬 에셋에는
+      저장되지 않으므로 플레이를 중단하기만 하면 자동으로 사라짐 - 별도 정리 불필요
 
 ## 아이템 툴팁 (신규)
 아이템 슬롯(Compartment/FrontPocket 공용, `Prefab_ItemSlot`)에 마우스를 올리면 이름/설명을 보여주는 툴팁.
