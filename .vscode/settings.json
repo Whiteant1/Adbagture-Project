@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Adbagture-Project.slnx"
+    "dotnet.defaultSolution": "Adbagture.slnx"
 }
