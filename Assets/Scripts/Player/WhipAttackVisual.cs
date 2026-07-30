@@ -114,7 +114,9 @@ namespace Adbagture.Player
             _baseGradient = _lineRenderer.colorGradient;
         }
 
-        public void Play(Vector3 origin, Vector2 direction, float angle)
+        // onImpact: Frame4(반대C, 타격 순간)에 진입하는 시점에 정확히 한 번 호출됨(PlayerAttack이
+        // 실제 피해 판정을 클릭 즉시가 아니라 채찍이 다 휘둘러진 임팩트 타이밍에 맞추기 위해 사용).
+        public void Play(Vector3 origin, Vector2 direction, float angle, Action onImpact = null)
         {
             if (_swingCoroutine != null)
             {
@@ -123,7 +125,7 @@ namespace Adbagture.Player
 
             _isPaused = false;
             ApplyAlpha(1f);
-            _swingCoroutine = StartCoroutine(SwingRoutine(origin, direction, angle));
+            _swingCoroutine = StartCoroutine(SwingRoutine(origin, direction, angle, onImpact));
         }
 
         // 테스트/툴링용: 외부(에디터 스크립트, 임시 입력 등)에서 재생을 멈추거나 이어갈 때 사용
@@ -152,7 +154,7 @@ namespace Adbagture.Player
 
         // 부채꼴의 한쪽 끝에서 반대쪽 끝까지 채찍 끝이 훑고 지나가는 것처럼 라인을 스윕시키면서,
         // 동시에 형태(Shape)도 반대S -> S -> 파동 전진 -> 반대C 순서로 블렌딩함(반동 프레임 없이 임팩트 직후 페이드아웃)
-        private IEnumerator SwingRoutine(Vector3 origin, Vector2 direction, float angle)
+        private IEnumerator SwingRoutine(Vector3 origin, Vector2 direction, float angle, Action onImpact)
         {
             // _swingDirectionOffset만큼 시계 방향(오른쪽)으로 스윙 전체를 회전 - 시각 연출 전용 각도라
             // PlayerAttack이 실제 사용하는 마우스 조준 방향(direction)에는 영향 없음
@@ -167,6 +169,7 @@ namespace Adbagture.Player
 
             _lineRenderer.positionCount = _segmentCount + 1;
             float elapsed = 0f;
+            bool impactTriggered = false;
 
             while (elapsed < impactEnd)
             {
@@ -227,10 +230,24 @@ namespace Adbagture.Player
                     tipAngle = endAngle;
                     fromFrame = toFrame = _frame4ReverseC;
                     blend = 0f;
+
+                    // 스윙(가속 구간)이 막 끝나고 임팩트 홀드로 넘어오는 첫 프레임에만 정확히 한 번 호출
+                    if (!impactTriggered)
+                    {
+                        impactTriggered = true;
+                        onImpact?.Invoke();
+                    }
                 }
 
                 DrawWhip(origin, tipAngle, fromFrame, toFrame, blend, wavePos);
                 yield return null;
+            }
+
+            // _impactHoldDuration이 0으로 설정된 경우 등, 루프 안에서 임팩트 프레임을 한 번도 못 그리고
+            // 끝날 수 있어 안전망으로 한 번 더 확인(중복 호출은 impactTriggered로 방지됨).
+            if (!impactTriggered)
+            {
+                onImpact?.Invoke();
             }
 
             yield return FadeOutRoutine();
