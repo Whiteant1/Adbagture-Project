@@ -96,6 +96,14 @@ Eraser/Clock/SoccerBall/Bag(현재 보스로 쓰이는 4종)는 `Enemy._isBoss`�
 - [ ] `Boss Health Bar Offset`(`_bossHealthBarOffset`, 기본 (0,3,0))이 보스 스프라이트 크기보다 충분히 위인지 확인 - 보스는 대부분 일반 몬스터보다 스프라이트/스케일이 훨씬 커서(예: Eraser 6×6 world unit) 기존 일반 몬스터용 오프셋(1)만 쓰면 체력바가 보스 자신의 스프라이트에 가려 화면에 안 보임(실제 발견된 버그) - 보스마다 크기가 다르면 이 값을 공통으로 맞추기보다 가장 큰 보스 기준으로 넉넉하게 잡을 것
 - [ ] 새로 만드는 보스 몬스터가 있으면 해당 `Enemy` 파생 컴포넌트의 `Is Boss` 체크박스를 켜야 이 체력바가 적용됨(현재 Eraser/Clock/SoccerBall/Bag 4종 프리팹은 이미 체크되어 있음)
 
+## 원거리 몬스터 사거리 판정 반응속도 (수정)
+`RangedEnemy`(Clock/ProteinScoop/Laptop/Chalk/Book/Bag 등 모든 원거리 몬스터)의 사거리 경계에서
+Chase↔Retreat가 너무 예민하게(매 틱) 뒤바뀌던 문제를 완화하는 `Range Decision Interval`(신규,
+기본 0.3초) 필드가 추가됨 - 기본값으로도 개선되지만, 특정 몬스터가 여전히 너무 예민하거나
+반대로 너무 굼떠 보이면 해당 프리팹에서 개별 조정 가능(값을 키울수록 반응이 느려짐).
+
+- [ ] 필요하면 원거리 몬스터 프리팹별로 `Range Decision Interval` 값 조정(기본 0.3초로 전부 동일하게 적용됨)
+
 ## Prefab_Enemy_Book - 근접에서 원거리로 변경 (수정)
 Book의 베이스 클래스가 `MeleeEnemy`에서 `RangedEnemy`로 바뀌면서 인스펙터 필드 구성이 통째로 달라짐
 (옛 `_attackAreaScale`/`_telegraphDuration`/`_telegraphPrefab`은 사라지고 `_projectilePrefab` 등으로 교체).
