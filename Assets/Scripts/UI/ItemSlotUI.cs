@@ -10,24 +10,54 @@ namespace Adbagture.UI
     {
         [SerializeField] private Image _iconImage;
         [SerializeField] private TextMeshProUGUI _countText;
+        [SerializeField, Tooltip("쿨타임형 아이템(축구공/시계/지우개) 사용 시 아이콘 위에 방사형으로 어둡게 덮이는 오버레이 - Image Type: Filled/Radial 360/Clockwise 설정 필요")]
+        private Image _cooldownOverlayImage;
 
         private IItemContainer _container;
         private int _index;
         private Image _dragGhost;
+        private ItemData _currentItem;
 
-        public void SetItem(Sprite icon, int count)
+        public void SetItem(ItemData item, int count)
         {
-            bool hasItem = icon != null && count > 0;
+            bool hasItem = item != null && item.ItemIcon != null && count > 0;
 
-            _iconImage.sprite = icon;
+            _currentItem = hasItem ? item : null;
+
+            _iconImage.sprite = hasItem ? item.ItemIcon : null;
             _iconImage.enabled = hasItem;
             _countText.text = hasItem ? count.ToString() : string.Empty;
             _countText.enabled = hasItem;
+
+            if (!hasItem && _cooldownOverlayImage != null)
+            {
+                _cooldownOverlayImage.enabled = false;
+            }
         }
 
         public void Clear()
         {
             SetItem(null, 0);
+        }
+
+        // 쿨타임형 아이템은 슬롯이 바뀌지 않는 프레임에도 매 프레임 남은 쿨타임이 줄어들어야 하므로
+        // OnFrontPocketChanged/OnCompartmentChanged 이벤트 폴링(Refresh)과 별개로 직접 매 프레임 갱신.
+        private void Update()
+        {
+            if (_currentItem == null || _cooldownOverlayImage == null)
+            {
+                return;
+            }
+
+            float duration = _currentItem.GetCooldownDuration();
+            float remaining = duration > 0f ? _currentItem.GetCooldownRemaining() : 0f;
+
+            _cooldownOverlayImage.enabled = remaining > 0f;
+
+            if (remaining > 0f)
+            {
+                _cooldownOverlayImage.fillAmount = remaining / duration;
+            }
         }
 
         // Grid UI가 슬롯을 생성할 때 자신이 어느 컨테이너의 몇 번째 칸인지 주입

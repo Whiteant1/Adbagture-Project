@@ -22,6 +22,20 @@ namespace Adbagture.Item
         // 하므로 false로 오버라이드.
         public virtual bool IsConsumedOnUse => true;
 
+        // 재사용 쿨타임의 총 길이(초). 쿨타임 개념이 없는 아이템은 기본값 0(ItemSlotUI가 이 값이 0 이하면
+        // 쿨타임 오버레이를 표시하지 않음) - 쿨타임형 아이템(축구공/시계/지우개)만 오버라이드.
+        public virtual float GetCooldownDuration()
+        {
+            return 0f;
+        }
+
+        // 지금 시점 기준 남은 쿨타임(초). ItemSlotUI가 GetCooldownDuration()과 함께 매 프레임 폴링해
+        // 슬롯 아이콘의 방사형(시계방향) 쿨타임 오버레이 진행도를 계산하는 데 사용.
+        public virtual float GetCooldownRemaining()
+        {
+            return 0f;
+        }
+
         // 앞주머니 단축키로 사용했을 때의 동작. 반환값은 실제로 효과가 적용됐는지 여부 - 쿨타임 중이라
         // 발동에 실패한 경우 등은 false를 반환해야 FrontPocketManager.UseSlot이 아이템을 소비하지 않음.
         // 기본은 로그만 남기고 항상 성공(true) 처리, 아이템별로 오버라이드해서 실제 효과 구현.

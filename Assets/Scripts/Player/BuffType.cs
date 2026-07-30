@@ -9,6 +9,8 @@ namespace Adbagture.Player
         AttackSpeed,
         CritChance,
         AttackRange,
-        MoveSpeed
+        MoveSpeed,
+        // 기존 값들의 정수 인덱스가 씬(GameScene.unity)에 직렬화되어 있어 순서를 바꾸지 않고 끝에 추가함
+        MaxHealth
     }
 }

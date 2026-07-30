@@ -13,6 +13,8 @@ namespace Adbagture.Player
 
         private float _permanentAttackPowerBonus;
         private float _permanentAttackSpeedBonus;
+        private int _attackPowerStackCount;
+        private int _attackSpeedStackCount;
 
         // ZipperTangle 등 공격속도 디버프가 적용하는 배율(PlayerStatusEffects가 매 프레임 갱신, 기본 1)
         public float AttackSpeedMultiplier { get; set; } = 1f;
@@ -26,24 +28,32 @@ namespace Adbagture.Player
         public void AddPermanentAttackPower(float amount)
         {
             _permanentAttackPowerBonus += amount;
-            Debug.Log($"공격력 영구 증가 +{amount} (총 {_permanentAttackPowerBonus})");
+            _attackPowerStackCount++;
+            Debug.Log($"공격력 영구 증가 +{amount} (총 {_permanentAttackPowerBonus}, {_attackPowerStackCount}회 누적)");
         }
 
         // 가위(AttackSpeedBuffItemData)가 호출 - 영구 적용, 방을 나가도 초기화되지 않음.
         public void AddPermanentAttackSpeed(float amount)
         {
             _permanentAttackSpeedBonus += amount;
-            Debug.Log($"공격속도 영구 증가 +{amount} (총 {_permanentAttackSpeedBonus})");
+            _attackSpeedStackCount++;
+            Debug.Log($"공격속도 영구 증가 +{amount} (총 {_permanentAttackSpeedBonus}, {_attackSpeedStackCount}회 누적)");
         }
 
         // StatusEffectBarUI가 영구 버프를 얻었는지 폴링해 아이콘 표시 여부를 판단할 때 사용.
         public bool HasBuff(BuffType type)
         {
+            return GetBuffStackCount(type) > 0;
+        }
+
+        // StatusEffectBarUI가 아이콘에 표시할 누적 횟수(스택 카운트)를 폴링할 때 사용.
+        public int GetBuffStackCount(BuffType type)
+        {
             return type switch
             {
-                BuffType.AttackPower => _permanentAttackPowerBonus > 0f,
-                BuffType.AttackSpeed => _permanentAttackSpeedBonus > 0f,
-                _ => false
+                BuffType.AttackPower => _attackPowerStackCount,
+                BuffType.AttackSpeed => _attackSpeedStackCount,
+                _ => 0
             };
         }
 

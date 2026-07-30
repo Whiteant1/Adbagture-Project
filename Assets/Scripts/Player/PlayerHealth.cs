@@ -10,12 +10,16 @@ namespace Adbagture.Player
 
         private float _currentHealth;
         private bool _hasShield;
+        private int _maxHealthBuffStackCount;
 
         public float CurrentHealth => _currentHealth;
         public float MaxHealth => _maxHealth;
 
         // StatusEffectBarUI가 보호막 아이콘 표시 여부를 폴링하는 데 사용
         public bool HasShield => _hasShield;
+
+        // StatusEffectBarUI가 최대 체력 버프 아이콘의 누적 횟수(스택 카운트)를 폴링하는 데 사용
+        public int MaxHealthBuffStackCount => _maxHealthBuffStackCount;
 
         // CompartmentManager/FrontPocketManager와 동일한 이벤트 구독 관례 - UI가 매 프레임 폴링하지 않고
         // 체력이 실제로 변할 때만 갱신하도록 함
@@ -69,7 +73,8 @@ namespace Adbagture.Player
         {
             _maxHealth += amount;
             _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
-            Debug.Log($"최대 체력 영구 증가 +{amount} (현재 {_currentHealth}/{_maxHealth})");
+            _maxHealthBuffStackCount++;
+            Debug.Log($"최대 체력 영구 증가 +{amount} (현재 {_currentHealth}/{_maxHealth}, {_maxHealthBuffStackCount}회 누적)");
             OnHealthChanged?.Invoke();
         }
 

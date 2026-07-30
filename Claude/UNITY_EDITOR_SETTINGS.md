@@ -14,6 +14,7 @@
 | Panel_ItemTooltip/Text_Name | Screen Space | 300 × 40 | 상단, 굵게/강조 스타일. `ItemTooltipUI._nameText`에 연결 |
 | Panel_ItemTooltip/Text_Description | Screen Space | 300 × 80 | `Text_Name` 아래, 여러 줄 표시 가능(Wrapping 켬). `ItemTooltipUI._descriptionText`에 연결 - 설명이 없는 아이템은 코드가 이 오브젝트를 자동으로 비활성화함 |
 | Prefab_ItemSlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
+| Prefab_ItemSlot/CooldownOverlay(신규) | Screen Space | 120 × 120(아이콘 Image와 동일 크기, 정중앙 겹침) | 쿨타임형 아이템(축구공/시계/지우개) 사용 중 아이콘을 어둡게 덮는 방사형 오버레이. `Image` 컴포넌트, Color 검정 반투명(예: `(0, 0, 0, 0.7)`), **Image Type: Filled / Fill Method: Radial 360 / Fill Origin: Top / Clockwise 체크** 필수 - `ItemSlotUI._cooldownOverlayImage`에 연결. 코드가 매 프레임 `fillAmount = 남은쿨타임/전체쿨타임`(1=완전히 어두움 → 0=완전히 밝음)을 갱신해 시계방향으로 밝아지는 연출을 만듦 - 아래 "아이템 쿨타임 오버레이(축구공/시계/지우개)" 항목 참고 |
 | Room 프리팹 (DungeonGenerator) | World Space | 방마다 아트에 맞게 제작 | 그리드 셀 간격(`DungeonGenerator._settings.RoomSpacing`, Room Generation Settings 안의 `Room Spacing`) 26 unit 기준(방과 방 사이 4칸 간격), N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
 | Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤. 두 짝(`Door_1`/`Door_2`)으로 나뉜 스프라이트 구조 — `Door._spriteRenderers`(배열)에 둘 다 연결해야 열렸을 때 함께 숨겨짐, 아래 "Door 스프라이트 숨김" 항목 참고 |
 | LoadingScreen | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 단색 `Image`. 씬 시작 시 기본 활성 상태 |
@@ -34,8 +35,9 @@
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `MeleeEnemy._attackAreaScale`로 스케일 조정됨(기본값 (1,1) = 프리팹 원본 크기 그대로) | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수) 부착, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) — 아래 "몬스터 공격 범위 모양(AttackAreaTelegraph)" 항목 참고 |
 | PlayerHealthBar | Screen Space | 400 × 60 | `Canvas_ScreenSpace` 자식, 화면 좌상단 고정(Anchor/Pivot `(0, 1)`, Anchored Position `(40, -40)`). `PlayerHealthBarUI` 부착 — `HealthBarUI`(World Space, 몬스터용)와 달리 Player를 따라다니지 않고 항상 이 위치에 고정. 체력바 위/안에 수치 텍스트(`TextMeshProUGUI`, 예: 250×30) 배치해 `_healthText`에 연결 — 아래 "Player 체력바 수치 표시" 항목 참고 |
 | StatusEffectBar | Screen Space | 300 × 100(아이템 버프 아이콘도 같이 뜨므로 개수가 늘면 폭 확장 검토) | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬(디버프 + 아이템 버프 아이콘이 같은 줄에 함께 표시됨) - 아래 "아이템 버프 아이콘" 항목 참고 |
-| Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 |
+| Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 + 스택 카운트 텍스트 |
 | Prefab_StatusEffectIcon/RemainingTimeText | Screen Space | 40 × 24 | 아이콘 우하단 정렬, 남은 지속시간(초)을 정수로 표시 |
+| Prefab_StatusEffectIcon/StackCountText(신규) | Screen Space | 40 × 24 | 아이콘 좌하단 정렬(RemainingTimeText와 겹치지 않게 반대쪽), 분필/가위/책처럼 여러 번 먹을수록 누적되는 영구 버프의 누적 횟수를 "x2", "x3"처럼 표시. `StatusEffectIconUI._stackCountText`에 연결 - 아래 "영구 버프 스택 카운트 표시" 항목 참고 |
 | Panel_Settings | Screen Space | 900 × 700 | `MainScene`의 `Canvas` 자식, 화면 중앙(Anchor/Pivot `(0.5, 0.5)`, Anchored Position `(0, 0)`). `SettingsPanelUI` 부착, 기본 비활성(`Button_Option` 클릭 시 열림) |
 | Panel_Settings/Text_Title | Screen Space | 700 × 100 | 패널 상단 중앙, `(0, 270)`, "Settings" |
 | Panel_Settings/BgmRow (Label+Slider) | Screen Space | 라벨 200×60 + Slider 500×40 | 좌우 배치, 세로 위치 `(0, 100)`. 라벨 "BGM Volume" |
@@ -51,9 +53,9 @@
 아이콘과 완전히 같은 영역(`StatusEffectBar`)에 같은 방식으로 아이콘이 뜨도록 확장됨(코드 반영 완료).
 
 - [ ] 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Combat Stats`(`_combatStats`)에 Player의 `PlayerCombatStats` 컴포넌트 연결(기존 `Status Effects` 필드 바로 아래에 새로 생김)
-- [ ] `Buff Icon Entries`(`_buffIconEntries`) 배열에 3개 등록: `AttackPower`→아령 관련 아이콘, `AttackSpeed`→책/노트북 관련 아이콘, `CritChance`→가위 관련 아이콘(기존 `Icon Entries`와 나란히 있는 별도 배열, 헷갈리지 않게 주의)
+- [x] `Buff Icon Entries`(`_buffIconEntries`) 배열: `AttackPower`→분필 아이콘, `AttackSpeed`→가위 아이콘, `MaxHealth`→책 아이콘(GameScene에 이미 반영). **`CritChance` 항목은 삭제됨**(어떤 아이템도 치명타 확률을 주지 않아 죽은 항목이었음 - 아래 "영구 버프 스택 카운트 표시" 항목 참고)
 - [ ] 버프 아이콘은 초 단위 카운트다운이 없고(방을 클리어해야 사라짐) 잔여시간 텍스트가 자동으로 숨겨지므로 별도 설정 불필요
-- [ ] `Icon Entries`/`Buff Icon Entries` 배열의 각 항목(총 6개: 디버프 3 + 버프 3)에 `Display Name`/`Description` 채워넣기 - 아이템 툴팁처럼 마우스를 올리면 표시됨(비워두면 아무것도 안 뜸, 아이콘은 그대로 보임)
+- [ ] `Icon Entries`/`Buff Icon Entries` 배열의 각 항목에 `Display Name`/`Description` 채워넣기 - 아이템 툴팁처럼 마우스를 올리면 표시됨(비워두면 아무것도 안 뜸, 아이콘은 그대로 보임)
 - [ ] `Prefab_StatusEffectIcon`의 아이콘 `Image`(또는 슬롯 배경)에 `Raycast Target`이 켜져 있는지 확인 - 꺼져 있으면 마우스 호버 이벤트 자체가 안 잡혀 툴팁이 안 뜸(`Prefab_ItemSlot`과 동일한 요구사항)
 
 ## 지속시간 아이템 버프 아이콘(축구공/시계) (신규)
@@ -61,8 +63,8 @@
 실제 초 단위로 풀리는 지속시간 버프라서, 디버프 아이콘과 동일하게 카운트다운이 함께 표시되도록 별도 배열로
 추가함(`BuffType`에 `AttackRange`/`MoveSpeed` 추가, `PlayerItemBuffs.GetRemainingDuration` 신규, 코드 반영 완료).
 
-- [ ] **(필수)** 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Item Buffs`(`_itemBuffs`)에 Player의 `PlayerItemBuffs` 컴포넌트 연결(새로 생긴 필드, 비워두면 이 두 아이콘이 영원히 안 뜸)
-- [ ] **(필수)** `Timed Buff Icon Entries`(`_timedBuffIconEntries`) 배열에 2개 등록: `AttackRange`→축구공 아이콘, `MoveSpeed`→시계 아이콘(기존 `Buff Icon Entries`와는 별개의 배열이니 헷갈리지 않게 주의)
+- [x] 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Item Buffs`(`_itemBuffs`)에 Player의 `PlayerItemBuffs` 컴포넌트 연결(씬 파일에 이미 존재하는 fileID 참조라 코드로 직접 연결, GameScene 반영 완료)
+- [x] `Timed Buff Icon Entries`(`_timedBuffIconEntries`) 배열에 `AttackRange`→축구공 아이콘, `MoveSpeed`→시계 아이콘 등록 완료(GameScene 반영). ※ 이 배열에 `AttackPower`(분필)/`AttackSpeed`(가위) 타입 항목도 섞여 들어가 있는데, 이 둘은 시간제한 버프가 아니라서(`PlayerItemBuffs.GetRemainingDuration`이 처리 못 함) 절대 활성화되지 않는 죽은 항목임 - 정리하려면 배열에서 제거해도 되고 방치해도 동작엔 문제 없음
 - [ ] 두 항목 모두 `Display Name`/`Description`을 채워넣으면 마우스 호버 시 툴팁으로 표시됨(SoccerBall.asset/Clock.asset의 `_displayName`/`_description`과 같은 문구 사용 권장)
 - [ ] 이 아이콘들은 `Icon Entries`(디버프)와 동일하게 카운트다운 텍스트가 자동으로 표시되므로 별도 설정 불필요(`Buff Icon Entries`처럼 숨겨지지 않음)
 
@@ -71,9 +73,32 @@
 아이콘으로 표시되도록 추가함 - 지속시간이 아니라 "피격 1회로 소모"되는 방식이라 축구공/시계처럼 카운트다운은
 없고, 아령/책/가위(영구 버프)와 동일하게 켜짐/꺼짐(bool)만 표시됨(코드 반영 완료).
 
-- [ ] **(필수)** 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Player Health`(`_playerHealth`)에 Player의 `PlayerHealth` 컴포넌트 연결(새로 생긴 필드, 비워두면 이 아이콘이 영원히 안 뜸)
-- [ ] **(필수)** `Shield Icon Entry`(`_shieldIconEntry`)에 아이콘 1개 등록(배열이 아니라 단일 항목 - `Buff Icon Entries`/`Timed Buff Icon Entries`와 별개 필드) - Eraser.asset의 아이콘/이름/설명과 같은 문구 사용 권장
+- [x] 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Player Health`(`_playerHealth`)에 Player의 `PlayerHealth` 컴포넌트 연결(씬 파일에 이미 존재하는 fileID 참조라 코드로 직접 연결, GameScene 반영 완료)
+- [x] `Shield Icon Entry`(`_shieldIconEntry`)에 Eraser.asset과 동일한 아이콘/이름/설명 등록 완료(GameScene 반영)
 - [ ] 카운트다운 텍스트는 자동으로 숨겨지므로(`HideRemainingTime`) 별도 설정 불필요
+
+## 영구 버프 스택 카운트 표시 (신규)
+분필(공격력)/가위(공격속도)/책(최대체력)은 여러 개를 먹으면 효과가 계속 누적되는 스택형 영구 버프인데,
+기존엔 아이콘이 켜짐/꺼짐만 표시하고 몇 번 먹었는지는 안 보였음 - 이제 `StatusEffectIconUI`에 스택 카운트
+텍스트("x2", "x3"...)가 추가되어 몇 번 누적됐는지 함께 표시됨(`PlayerCombatStats.GetBuffStackCount`,
+`PlayerHealth.MaxHealthBuffStackCount` 신규, 코드 반영 완료). 1회만 먹었을 때는 "x1"을 굳이 안 띄우고 숨김.
+`BuffType`에 `MaxHealth`(기존 `CritChance` 자리 그대로 두고 맨 뒤에 추가 - 씬에 저장된 기존 값들의 정수
+인덱스가 깨지지 않도록)가 추가돼 책도 이제 이 배열로 아이콘이 뜸(`GameScene`에 이미 반영됨).
+
+- [ ] **(필수)** `Prefab_StatusEffectIcon`에 `StackCountText`(`TextMeshProUGUI`) 자식 오브젝트를 새로 만들어 `StatusEffectIconUI._stackCountText`에 연결(비워두면 `NullReferenceException` 발생) - 크기/배치는 위 "공통 UI 규격 치트시트"의 `Prefab_StatusEffectIcon/StackCountText` 행 참고
+- [ ] 다른 아이콘 종류(디버프/시간제한 버프/보호막)는 코드가 알아서 `HideStackCount()`를 호출해 텍스트를 숨기므로 별도 설정 불필요
+
+## 아이템 쿨타임 오버레이(축구공/시계/지우개) (신규)
+쿨타임형 아이템(사용해도 소비되지 않는 축구공/시계/지우개, 위 "재사용형 아이템" 항목 참고)을 사용하면
+앞주머니/메인 인벤토리 슬롯의 아이콘이 어두워지고, 쿨타임이 돌아갈수록 시계방향으로 밝아지는 방사형
+오버레이가 표시되도록 함(`ItemData.GetCooldownDuration`/`GetCooldownRemaining` 신규 훅, `ItemSlotUI`가
+매 프레임 폴링해 `Image.fillAmount` 갱신, 코드 반영 완료). 쿨타임이 없는 아이템(물통/분필/책/가위)은
+오버레이가 항상 꺼져 있어 기존 모습 그대로 보임.
+
+- [ ] **(필수)** `Prefab_ItemSlot`에 `CooldownOverlay`(`Image`) 자식 오브젝트를 새로 만들어 아이콘 `Image`와 정확히 같은 크기/위치로 겹쳐놓고, **Image Type을 Filled로, Fill Method를 Radial 360으로, Fill Origin을 Top으로, Clockwise를 체크**한 뒤 `ItemSlotUI._cooldownOverlayImage`에 연결 - 크기/색상은 위 "공통 UI 규격 치트시트"의 `Prefab_ItemSlot/CooldownOverlay` 행 참고
+- [ ] `CooldownOverlay`는 `CountText`보다 위(자식 목록에서 아래쪽 = 렌더링 순서상 위)에 배치해 개수 텍스트가 오버레이에 가려지지 않도록 함
+- [ ] 이 필드를 비워두면(`null`) 코드가 자동으로 오버레이 갱신을 건너뛰므로 예외는 안 나지만 쿨타임 연출이 안 보임 - 반드시 연결 필요
+- [ ] Compartment/FrontPocket 양쪽 그리드가 같은 `Prefab_ItemSlot`을 공유하므로 프리팹 하나만 고치면 양쪽 모두 적용됨(별도 작업 불필요)
 
 ## 아이템 툴팁 (신규)
 아이템 슬롯(Compartment/FrontPocket 공용, `Prefab_ItemSlot`)에 마우스를 올리면 이름/설명을 보여주는 툴팁.

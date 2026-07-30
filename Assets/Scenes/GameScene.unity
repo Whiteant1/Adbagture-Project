@@ -1668,7 +1668,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.UI.StatusEffectBarUI
   _statusEffects: {fileID: 1040371814}
   _combatStats: {fileID: 1040371813}
-  _itemBuffs: {fileID: 0}
+  _itemBuffs: {fileID: 1040371816}
+  _playerHealth: {fileID: 1040371815}
   _iconPrefab: {fileID: 5291090864145441192, guid: ca75d2fb5c1fafc4380e6e4e85ed347b, type: 3}
   _iconParent: {fileID: 917645032}
   _iconEntries:
@@ -1693,19 +1694,35 @@ MonoBehaviour:
     Icon: {fileID: -7794204318517758686, guid: e611bcb1b9ab8a342b914c8d9ffcbe33, type: 3}
     DisplayName: "\uACF5\uACA9\uC18D\uB3C4 \uC99D\uAC00"
     Description: 
-  - Type: 2
-    Icon: {fileID: -7794204318517758686, guid: e611bcb1b9ab8a342b914c8d9ffcbe33, type: 3}
-    DisplayName: "\uCE58\uBA85\uD0C0\uD655\uB960 \uC99D\uAC00"
-    Description: 
+  - Type: 5
+    Icon: {fileID: -6241895079290320083, guid: 077a0d0bd43737e4690a78e786fc5b1c, type: 3}
+    DisplayName: "\uCD5C\uB300\uCCB4\uB825 \uC99D\uAC00"
+    Description:
   _timedBuffIconEntries:
   - Type: 3
     Icon: {fileID: 3350920741088538909, guid: 013a89f396c985b4bac07c72770b26f1, type: 3}
-    DisplayName: "\uC0AC\uAC70\uB9AC \uC99D\uAC00"
+    DisplayName: "\uCD95\uAD6C\uACF5"
     Description: "\uC0AC\uAC70\uB9AC +20%"
+  - Type: 4
+    Icon: {fileID: 3954574223110615365, guid: a16b0eb34f73fde4cbd0663aa7308d8b, type: 3}
+    DisplayName: "\uC2DC\uACC4"
+    Description: "\uC774\uB3D9 \uC18D\uB3C4 +30%"
+  - Type: 0
+    Icon: {fileID: -1144956463951300222, guid: b45f40990a23c104ebe16f50e0320044, type: 3}
+    DisplayName: "\uBD84\uD544"
+    Description: "\uACF5\uACA9\uB825 \uC18C\uB7C9 \uC99D\uAC00"
+  - Type: 0
+    Icon: {fileID: 3954574223110615365, guid: a16b0eb34f73fde4cbd0663aa7308d8b, type: 3}
+    DisplayName: "\uAC00\uC704"
+    Description: "\uACF5\uACA9 \uC18D\uB3C4 \uC18C\uB7C9 \uC99D\uAC00"
   - Type: 4
     Icon: {fileID: 3954574223110615365, guid: a16b0eb34f73fde4cbd0663aa7308d8b, type: 3}
     DisplayName: "\uC774\uB3D9\uC18D\uB3C4 \uC99D\uAC00"
     Description: "\uC774\uB3D9 \uC18D\uB3C4 +30%"
+  _shieldIconEntry:
+    Icon: {fileID: 3912569919821189808, guid: 9bdee6c9102df574f9f6ac12108647fe, type: 3}
+    DisplayName: "지우개"
+    Description: "1회 무효화 보호막 생성\n(쿨타임 30초)"
 --- !u!114 &917645036
 MonoBehaviour:
   m_ObjectHideFlags: 0

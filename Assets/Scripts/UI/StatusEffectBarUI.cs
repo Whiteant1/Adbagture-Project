@@ -43,7 +43,7 @@ namespace Adbagture.UI
         [SerializeField] private StatusEffectIconUI _iconPrefab;
         [SerializeField] private Transform _iconParent;
         [SerializeField] private IconEntry[] _iconEntries;
-        [SerializeField, Tooltip("아이템으로 얻는 '다음 방 한정' 버프(아령/책·노트북/가위)도 디버프와 같은 영역에 아이콘으로 표시")]
+        [SerializeField, Tooltip("영구 스택형 버프(분필/가위/책)도 디버프와 같은 영역에 아이콘으로 표시 - 여러 번 먹을수록 누적 횟수(x2, x3...)가 함께 표시됨")]
         private BuffIconEntry[] _buffIconEntries;
         [SerializeField, Tooltip("지속시간이 있는 아이템 버프(축구공/시계)도 디버프와 같은 영역에 카운트다운과 함께 아이콘으로 표시")]
         private BuffIconEntry[] _timedBuffIconEntries;
@@ -68,6 +68,7 @@ namespace Adbagture.UI
                         icon = Instantiate(_iconPrefab, _iconParent);
                         icon.SetIcon(entry.Icon);
                         icon.SetTooltip(entry.DisplayName, entry.Description);
+                        icon.HideStackCount();
                         _activeIcons[entry.Type] = icon;
                     }
 
@@ -82,18 +83,22 @@ namespace Adbagture.UI
 
             foreach (BuffIconEntry entry in _buffIconEntries)
             {
-                // "다음 방 한정" 버프는 초 단위 카운트다운이 아니라 방 클리어 시점에 한 번에 풀리므로
-                // 남은 시간 대신 걸려있는지 여부(bool)만으로 아이콘 표시를 판단.
-                if (_combatStats.HasBuff(entry.Type))
+                // 분필/가위/책은 초 단위 카운트다운이 없는 영구 버프지만, 여러 번 먹을수록 계속 누적되는
+                // 스택형이라 켜짐/꺼짐(bool) 대신 누적 횟수(스택 카운트)로 아이콘 표시 여부를 판단.
+                int stackCount = GetPermanentBuffStackCount(entry.Type);
+
+                if (stackCount > 0)
                 {
-                    if (!_activeBuffIcons.ContainsKey(entry.Type))
+                    if (!_activeBuffIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
                     {
-                        StatusEffectIconUI icon = Instantiate(_iconPrefab, _iconParent);
+                        icon = Instantiate(_iconPrefab, _iconParent);
                         icon.SetIcon(entry.Icon);
                         icon.SetTooltip(entry.DisplayName, entry.Description);
                         icon.HideRemainingTime();
                         _activeBuffIcons[entry.Type] = icon;
                     }
+
+                    icon.SetStackCount(stackCount);
                 }
                 else if (_activeBuffIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
                 {
@@ -114,6 +119,7 @@ namespace Adbagture.UI
                         icon = Instantiate(_iconPrefab, _iconParent);
                         icon.SetIcon(entry.Icon);
                         icon.SetTooltip(entry.DisplayName, entry.Description);
+                        icon.HideStackCount();
                         _activeTimedBuffIcons[entry.Type] = icon;
                     }
 
@@ -135,6 +141,7 @@ namespace Adbagture.UI
                     _activeShieldIcon.SetIcon(_shieldIconEntry.Icon);
                     _activeShieldIcon.SetTooltip(_shieldIconEntry.DisplayName, _shieldIconEntry.Description);
                     _activeShieldIcon.HideRemainingTime();
+                    _activeShieldIcon.HideStackCount();
                 }
             }
             else if (_activeShieldIcon != null)
@@ -142,6 +149,18 @@ namespace Adbagture.UI
                 Destroy(_activeShieldIcon.gameObject);
                 _activeShieldIcon = null;
             }
+        }
+
+        // 영구 스택형 버프의 누적 횟수 조회. MaxHealth는 PlayerCombatStats가 아니라 PlayerHealth가
+        // 관리하는 값이라 여기서 소스를 분기함.
+        private int GetPermanentBuffStackCount(BuffType type)
+        {
+            if (type == BuffType.MaxHealth)
+            {
+                return _playerHealth.MaxHealthBuffStackCount;
+            }
+
+            return _combatStats.GetBuffStackCount(type);
         }
     }
 }

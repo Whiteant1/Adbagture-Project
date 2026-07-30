@@ -11,6 +11,7 @@ namespace Adbagture.UI
     {
         [SerializeField] private Image _iconImage;
         [SerializeField] private TextMeshProUGUI _remainingTimeText;
+        [SerializeField] private TextMeshProUGUI _stackCountText;
 
         private string _displayName;
         private string _description;
@@ -37,6 +38,25 @@ namespace Adbagture.UI
         public void HideRemainingTime()
         {
             _remainingTimeText.gameObject.SetActive(false);
+        }
+
+        // 분필/가위/책처럼 여러 번 먹을수록 계속 누적되는(스택형) 영구 버프의 누적 횟수 표시.
+        // 1회 이하(아직 스택되지 않음)면 굳이 "x1"을 보여줄 필요가 없어 숨김.
+        public void SetStackCount(int count)
+        {
+            bool show = count > 1;
+            _stackCountText.gameObject.SetActive(show);
+
+            if (show)
+            {
+                _stackCountText.text = $"x{count}";
+            }
+        }
+
+        // 스택 카운트 개념이 없는 아이콘(디버프/시간제한 버프/보호막)에서 사용
+        public void HideStackCount()
+        {
+            _stackCountText.gameObject.SetActive(false);
         }
 
         public void OnPointerEnter(PointerEventData eventData)

@@ -52,7 +52,7 @@ namespace Adbagture.UI
 
                 if (stack != null)
                 {
-                    _slots[i].SetItem(stack.Item.ItemIcon, stack.Count);
+                    _slots[i].SetItem(stack.Item, stack.Count);
                 }
                 else
                 {

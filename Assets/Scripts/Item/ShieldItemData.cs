@@ -16,6 +16,16 @@ namespace Adbagture.Item
         // 쿨타임으로 재사용을 제한하는 아이템이라 소모되지 않고 계속 슬롯에 남아있어야 함
         public override bool IsConsumedOnUse => false;
 
+        public override float GetCooldownDuration()
+        {
+            return _cooldown;
+        }
+
+        public override float GetCooldownRemaining()
+        {
+            return Mathf.Max(0f, _nextUsableTime - Time.time);
+        }
+
         public override bool Use(PlayerController player)
         {
             if (Time.time < _nextUsableTime)
