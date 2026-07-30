@@ -94,7 +94,7 @@ namespace Adbagture.Enemy
             if (_telegraphPrefab != null)
             {
                 Transform parent = GetTelegraphParent();
-                _activeTelegraph = Instantiate(_telegraphPrefab, GetTelegraphSpawnPosition(), Quaternion.identity, parent);
+                _activeTelegraph = Instantiate(_telegraphPrefab, GetTelegraphSpawnPosition(), GetTelegraphRotation(), parent);
 
                 if (parent != null)
                 {
@@ -128,6 +128,14 @@ namespace Adbagture.Enemy
         protected virtual Transform GetTelegraphParent()
         {
             return transform;
+        }
+
+        // 장판의 회전(월드 기준). 기본은 무회전(원형처럼 방향이 의미 없는 모양 전용). 부채꼴처럼 방향성이
+        // 있는 모양은 공격 시작 시점의 플레이어 방향으로 회전시키도록 오버라이드(예: EnemyScissors) -
+        // 그웬 Q처럼 시전 시점에 고정되고 이후 플레이어를 따라 돌지 않는 스킬샷형 판정이 됨.
+        protected virtual Quaternion GetTelegraphRotation()
+        {
+            return Quaternion.identity;
         }
 
         // 장판이 노출되는 동안(State.Telegraph) 매 FixedUpdate 틱마다 호출됨. 기본은 제자리에 멈춰

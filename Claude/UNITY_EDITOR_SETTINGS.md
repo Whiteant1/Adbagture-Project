@@ -96,6 +96,14 @@ Eraser/Clock/SoccerBall/Bag(현재 보스로 쓰이는 4종)는 `Enemy._isBoss`�
 - [ ] `Boss Health Bar Offset`(`_bossHealthBarOffset`, 기본 (0,3,0))이 보스 스프라이트 크기보다 충분히 위인지 확인 - 보스는 대부분 일반 몬스터보다 스프라이트/스케일이 훨씬 커서(예: Eraser 6×6 world unit) 기존 일반 몬스터용 오프셋(1)만 쓰면 체력바가 보스 자신의 스프라이트에 가려 화면에 안 보임(실제 발견된 버그) - 보스마다 크기가 다르면 이 값을 공통으로 맞추기보다 가장 큰 보스 기준으로 넉넉하게 잡을 것
 - [ ] 새로 만드는 보스 몬스터가 있으면 해당 `Enemy` 파생 컴포넌트의 `Is Boss` 체크박스를 켜야 이 체력바가 적용됨(현재 Eraser/Clock/SoccerBall/Bag 4종 프리팹은 이미 체크되어 있음)
 
+## Prefab_Enemy_Scissors - 원형에서 부채꼴 공격으로 변경 (수정)
+Scissors의 공격 범위가 원형에서 그웬(LoL) Q처럼 플레이어를 향한 부채꼴로 바뀜(코드 반영 완료,
+`EnemyScissors.GetTelegraphRotation()`). 장판 프리팹 자체를 부채꼴 모양으로 새로 만들어야 함.
+
+- [ ] Scissors 전용 부채꼴 장판 프리팹 제작 - 스프라이트와 `Collider2D`(Polygon 권장) 모두 부채꼴 모양으로, **기준(0도) 방향이 반드시 위쪽(+Y)을 향하도록** 그릴 것(다른 Room 프리팹의 문 방향과 동일한 관례 - 코드가 이 기준으로 실제 플레이어 방향만큼 회전시킴). 좌우 대칭이어야 회전 시 어색하지 않음
+- [ ] `EnemyScissors`의 `Attack Range`/`Telegraph Prefab`(위 새 부채꼴 프리팹)/`Attack Area Scale`(부채꼴 크기·비율) 연결 및 조정 - 부채꼴이 넓을수록(각도) 스프라이트 자체를 넓게 그려야 함(코드에는 별도 각도 파라미터가 없고 스프라이트/Collider2D 모양 자체가 곧 판정 범위)
+- [ ] 회전축 확인 - 몬스터 자신의 자식으로 생성되므로 몬스터 프리팹 자체가 회전돼 있으면(현재는 없음) 부채꼴 방향이 그만큼 같이 틀어짐
+
 ## 원거리 몬스터 사거리 판정 반응속도 (수정)
 `RangedEnemy`(Clock/ProteinScoop/Laptop/Chalk/Book/Bag 등 모든 원거리 몬스터)의 사거리 경계에서
 Chase↔Retreat가 너무 예민하게(매 틱) 뒤바뀌던 문제를 완화하는 `Range Decision Interval`(신규,

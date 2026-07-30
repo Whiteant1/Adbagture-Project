@@ -1691,7 +1691,7 @@ MonoBehaviour:
   _floor1BossRoomPrefab: {fileID: -1652953833212045388, guid: 60a60c5e3bb77cd4f94ad2563fdaac43, type: 3}
   _floor2BossRoomPrefab: {fileID: -1652953833212045388, guid: f01437b7e3557994bbc14f5c85a0b0fe, type: 3}
   _floor3BossRoomPrefab: {fileID: -1652953833212045388, guid: c60230e3fa76e1349a729f2d34937a84, type: 3}
-  _floor4BossRoomPrefab: {fileID: -1652953833212045388, guid: 13bc3bceddae1ca479bc369cd10aad22, type: 3}
+  _floor4BossRoomPrefab: {fileID: -1652953833212045388, guid: badb7075e6793794f85f923afa5f77a1, type: 3}
   _tentRoomPrefab: {fileID: -1652953833212045388, guid: d2612455a0bd4314e940ad5d8fe33087, type: 3}
   _doorPrefab: {fileID: 42019730190984351, guid: 7cb9abbe46dcfc340b920ecf4ed89ae7, type: 3}
   _player: {fileID: 1040371803}
@@ -3047,7 +3047,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -53.5, y: 43.6}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1950373525
