@@ -22,7 +22,8 @@
 | Prefab_Enemy_Clock | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit, 자리표시자) | 시계 몬스터. `EnemyClock`(`RangedEnemy` 상속) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_bombPrefab`에 `Prefab_EnemyClockBomb` 연결 |
 | Prefab_EnemyClockBomb | World Space | 기본 1×1 unit(자리표시자) | `EnemyClock`이 목표 지점에 투척하는 시한폭탄. `AttackAreaTelegraph`(자기 자신, 째깍거리는 스프라이트 연출 전용) + `EnemyClockBomb` 부착. **`_explosionTelegraphPrefab`에 `Prefab_AttackTelegraph` 연결 필수**(비워두면 폭발 범위가 안 보이던 기존 문제 재발) - 퓨즈가 다 되면 이 프리팹을 잠깐 소환해 `_explosionAreaScale`만큼 스케일된 폭발 범위를 보여준 뒤(`_explosionTelegraphDuration`) 그 모양 기준으로 판정 |
 | Prefab_Enemy_Projectile | World Space | 0.5×0.5 unit (자리표시자, 아트 확정 시 조정) | `RangedEnemy`가 발사하는 투사체. `Collider2D`는 Is Trigger 체크, `Rigidbody2D`는 `EnemyProjectile.Awake()`가 런타임에 Kinematic으로 강제 전환 |
-| Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
+| Prefab_Enemy_Dumbbell/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/은색) |
+| Prefab_Enemy_Book | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속(구 `MeleeEnemy`, 근접→원거리 변경됨)으로 교체됨, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) - 아래 "Prefab_Enemy_Book - 근접에서 원거리로 변경" 항목 참고 |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_Enemy_Chalk | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 분필 몬스터. `EnemyChalk`(`RangedEnemy` 상속, 오버라이드 없음) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결 |
 | Prefab_HealthBar_Boss(신규 제작 필요) | World Space | `Prefab_HealthBar`(300×30)와 동일 구조/크기 | `Prefab_HealthBar`를 복제해 `Image_bg`/`Image_bg2`/`Image_fill`의 스프라이트만 보스 전용으로 교체 - 구조(RectTransform 크기, `HealthBarUI._fillImage` 연결)는 원본과 동일하게 유지. `EnemyManager._bossHealthBarPrefab`에 연결 - 아래 "보스 전용 체력바" 항목 참고 |
@@ -94,6 +95,15 @@ Eraser/Clock/SoccerBall/Bag(현재 보스로 쓰이는 4종)는 `Enemy._isBoss`�
 - [ ] `EnemyManager` 컴포넌트(씬에 배치된 인스턴스)의 `Boss Health Bar Prefab`(`_bossHealthBarPrefab`)에 `Prefab_HealthBar_Boss` 연결 - 비워두면 보스도 일반 체력바로 표시됨(하위 호환, 강제 아님)
 - [ ] `Boss Health Bar Offset`(`_bossHealthBarOffset`, 기본 (0,3,0))이 보스 스프라이트 크기보다 충분히 위인지 확인 - 보스는 대부분 일반 몬스터보다 스프라이트/스케일이 훨씬 커서(예: Eraser 6×6 world unit) 기존 일반 몬스터용 오프셋(1)만 쓰면 체력바가 보스 자신의 스프라이트에 가려 화면에 안 보임(실제 발견된 버그) - 보스마다 크기가 다르면 이 값을 공통으로 맞추기보다 가장 큰 보스 기준으로 넉넉하게 잡을 것
 - [ ] 새로 만드는 보스 몬스터가 있으면 해당 `Enemy` 파생 컴포넌트의 `Is Boss` 체크박스를 켜야 이 체력바가 적용됨(현재 Eraser/Clock/SoccerBall/Bag 4종 프리팹은 이미 체크되어 있음)
+
+## Prefab_Enemy_Book - 근접에서 원거리로 변경 (수정)
+Book의 베이스 클래스가 `MeleeEnemy`에서 `RangedEnemy`로 바뀌면서 인스펙터 필드 구성이 통째로 달라짐
+(옛 `_attackAreaScale`/`_telegraphDuration`/`_telegraphPrefab`은 사라지고 `_projectilePrefab` 등으로 교체).
+
+- [ ] `Projectile Prefab`(`_projectilePrefab`)에 투사체 프리팹 연결 필수 - **비워두면 공격해도 아무것도 발사되지 않음**(`Prefab_Enemy_Projectile` 재사용 가능, 다른 원거리 몬스터와 동일)
+- [ ] `Attack Range`(현재 5)/`Detection Range`(6)/`Attack Interval`(1.5)는 임시값이니 밸런스에 맞게 조정
+- [ ] `Roll Speed Multiplier`(기본 3)/`Roll Duration`(기본 0.3초) - 공격 직후 얼마나 빠르게, 얼마나 오래 뒤로 구를지 조정
+- [ ] Book 전용 애니메이션(구르는 모션 등)이 필요하면 Animator Controller를 새로 만들어 연결 - 지금은 Animator 컴포넌트 자체가 없어서 `Attack` 트리거는 조용히 무시됨(다른 몬스터처럼 Animator를 추가하면 자동으로 재생됨)
 
 ## Prefab_Enemy_Eraser - 점프 슬램 공격으로 변경 (수정)
 Eraser의 공격이 제자리 장판(기본 `MeleeEnemy` 동작)에서 "플레이어 위치로 장판을 그리고 그 위로 뛰어드는" 점프
