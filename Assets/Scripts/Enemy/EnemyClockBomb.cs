@@ -65,11 +65,24 @@ namespace Adbagture.Enemy
         }
 
         // 착지 시점 애니메이터의 현재 상태(째깍거리는 클립) 재생 속도를 조절해, 클립 한 바퀴 재생 시간이
-        // 정확히 _fuseDuration과 일치하도록 맞춤 - 클립 길이를 몇 초로 만들든 항상 터지는 순간과 애니메이션이
-        // 맞물리게 됨("애니메이션 타이밍과 퓨즈 터지는 타이밍을 맞춰달라"는 요청 반영).
+        // 실제로 터지는 순간과 정확히 일치하도록 맞춤. 실제 폭발(Explode 호출)은 _fuseDuration이 끝난
+        // 뒤에도 곧바로 일어나지 않고 TelegraphAndExplode()가 _explosionTelegraphDuration만큼 더 기다렸다가
+        // 발생하므로, 애니메이션 총 재생 시간은 _fuseDuration만이 아니라 그 합(_fuseDuration +
+        // _explosionTelegraphDuration)에 맞춰야 함 - _fuseDuration만 기준으로 삼으면 시계가 다 째깍거린
+        // 뒤에도 폭발 범위 장판이 노출되는 동안(_explosionTelegraphDuration) 아무 일도 안 일어나는 것처럼
+        // 보여 애니메이션과 실제 폭발 타이밍이 어긋나 보이던 문제가 있었음.
         private void SyncAnimationToFuse()
         {
-            if (_animator == null || _fuseDuration <= 0f)
+            if (_animator == null)
+            {
+                return;
+            }
+
+            // _explosionTelegraphPrefab이 비어있으면 TelegraphAndExplode()가 대기 없이 곧바로 터뜨리므로,
+            // 그 경우엔 _explosionTelegraphDuration을 더하지 않아야 실제 타이밍과 어긋나지 않는다.
+            float totalDuration = _fuseDuration + (_explosionTelegraphPrefab != null ? _explosionTelegraphDuration : 0f);
+
+            if (totalDuration <= 0f)
             {
                 return;
             }
@@ -78,7 +91,7 @@ namespace Adbagture.Enemy
 
             if (clipLength > 0f)
             {
-                _animator.speed = clipLength / _fuseDuration;
+                _animator.speed = clipLength / totalDuration;
             }
         }
 
