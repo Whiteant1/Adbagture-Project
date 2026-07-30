@@ -1281,7 +1281,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 30, y: 5}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &622513527
 MonoBehaviour:
@@ -2478,6 +2478,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.UI.PlayerHealthBarUI
   _playerHealth: {fileID: 1040371815}
   _fillImage: {fileID: 236789151}
+  _healthText: {fileID: 622513527}
 --- !u!1 &1307782898
 GameObject:
   m_ObjectHideFlags: 0
