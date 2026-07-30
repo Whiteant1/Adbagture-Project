@@ -172,10 +172,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyChalk
   _maxHealth: 10
   _moveSpeed: 2
-  _attackPower: 1
+  _attackPower: 5
   _dropItemData: {fileID: 11400000, guid: c5ab80a0d4670c2065fea1df52f30490, type: 2}
+  _dropChance: 0.3
   _isBoss: 0
   _detectionRange: 13
   _attackRange: 5
   _attackInterval: 1.5
+  _rangeDecisionInterval: 0.3
   _projectilePrefab: {fileID: 389560065298149701, guid: 8ff7592616f5aef4cba30a9355d2f4eb, type: 3}
