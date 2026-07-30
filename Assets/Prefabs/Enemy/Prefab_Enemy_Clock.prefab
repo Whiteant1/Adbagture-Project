@@ -287,8 +287,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyClock
   _maxHealth: 150
-  _moveSpeed: 2
-  _attackPower: 1
+  _moveSpeed: 0
+  _attackPower: 15
   _dropItemData: {fileID: 0}
   _isBoss: 1
   _detectionRange: 8
