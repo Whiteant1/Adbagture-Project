@@ -116,7 +116,8 @@ namespace Adbagture.Item
             OnFrontPocketChanged?.Invoke();
         }
 
-        // 숫자키(1~5)에 매핑된 슬롯을 사용. 소비/장착 등 구체적인 동작은 ItemData.Use(player)가 담당(현재는 훅만 있고 미구현)
+        // 숫자키(1~5)에 매핑된 슬롯을 사용. 효과 적용(ItemData.Use)은 아이템별 구현이 담당하고,
+        // 적용 후에는 이 메서드가 스택을 1개 소비 - 개수가 0이 되면 슬롯을 비움(RemoveRandomItem과 동일한 관례).
         public void UseSlot(int index, PlayerController player)
         {
             ItemStack[] stacks = GetStacks();
@@ -127,6 +128,14 @@ namespace Adbagture.Item
             }
 
             stacks[index].Item.Use(player);
+
+            stacks[index].Count--;
+            if (stacks[index].Count <= 0)
+            {
+                stacks[index] = null;
+            }
+
+            OnFrontPocketChanged?.Invoke();
         }
     }
 }
