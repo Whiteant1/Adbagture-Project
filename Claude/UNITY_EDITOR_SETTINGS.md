@@ -86,8 +86,8 @@ Scissors의 공격 범위가 원형에서 그웬(LoL) Q처럼 플레이어를 �
 
 ### 부채꼴 스프라이트 회전축(Pivot) (신규)
 스프라이트 기본 Pivot이 Center(도형 정중앙)라 회전 시 시전 위치가 아니라 도형 한가운데를 축으로 돌고
-있었음 - 픽셀 분석으로 각 스프라이트의 꼭짓점 위치를 추정해 Custom Pivot으로 직접 설정함(60도:
-`(0.09, 0.56)`, 90도: `(0.03, 0.97)`, `.meta` 파일에 반영 완료).
+있었음 - 두 스프라이트 모두 꼭짓점이 오른쪽 위라는 확인에 따라 Custom Pivot을 `(0.97, 1)`로 통일
+(`.meta` 파일에 반영 완료, 처음엔 픽셀 분석으로 왼쪽 위/왼쪽 중간으로 잘못 추정했다가 정정됨).
 
 - [ ] **(필수)** Sprite Editor로 두 스프라이트를 열어(Assets/Resources에서 선택 → Inspector → Sprite Editor) 초록 피벗 핸들이 실제 꼭짓점(뾰족한 지점) 위에 정확히 있는지 육안으로 확인 - 픽셀 분석 기반 추정치라 오차가 있을 수 있음, 어긋나 있으면 핸들을 드래그해서 미세 조정
 - [ ] **(필수, 중요)** `Prefab_AttackTelegraph 1.prefab`의 `PolygonCollider2D`(`m_Points`)는 예전 Pivot(Center) 기준으로 만들어진 좌표라서, Pivot을 옮긴 지금은 시각적 스프라이트와 실제 판정 범위(Collider)가 서로 어긋나 있을 가능성이 높음 - Sprite Editor에서 "Generate Physics Shape"를 다시 실행하거나, `PolygonCollider2D`의 "Edit Collider"로 점들을 새 스프라이트 모양에 맞게 다시 그려야 함
