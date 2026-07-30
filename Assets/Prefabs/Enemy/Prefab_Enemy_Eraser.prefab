@@ -193,8 +193,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 511842a7c36729e4888bb481faf88056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyEraser
-  _maxHealth: 10
-  _moveSpeed: 2
+  _maxHealth: 400
+  _moveSpeed: 1
   _attackPower: 1
   _dropItemData: {fileID: 0}
   _detectionRange: 6
