@@ -9,7 +9,10 @@
 | UI_Inventory | Screen Space | 1720 × 880 (기존 700에서 확장) | 하단 고정(가로 중앙, 양옆 50px 여백), 화면 아래→위 슬라이드. `CompartmentUI`(구 `InventoryUI`) 연결 완료. 씬 오브젝트 이름 자체는 리네임 안 됨(코드만 Compartment로 정리됨) |
 | FrontPocketGrid | Screen Space | 680 × 120 | UI_Inventory 상단 중앙 고정(top-anchor, 위에서 20px 아래), `CompartmentUI._openRiseAmount`(720)만큼만 올라가므로 패널이 닫혀 있어도 항상 peek되어 보임. Grid Layout Group(현재 6칸, FixedColumnCount) — **`FrontPocketGridUI._slotCount`를 바꾸면 `FrontPocketManager._capacity`도 반드시 같은 값으로 맞춰야 함**(둘이 다르면 `Refresh()`에서 `ArgumentOutOfRangeException` 발생, 슬롯 개수 6으로 늘렸다가 `_capacity`가 5로 남아있어 겪은 적 있음) |
 | SlotGrid | Screen Space | 820 × 540 | UI_Inventory 하단 영역 중앙(bottom-anchor, 바닥에서 80px 위) — 패널이 닫히면 peek 영역 밖이라 안 보임 |
-| Prefab_ItemSlot(구 Prefab_InventorySlot) | Screen Space | 120 × 120 | Compartment 8×4=32칸/FrontPocket 5칸 공용, Spacing 20×20. `ItemSlotUI`(구 `InventorySlotUI`) 부착, 드래그 앤 드롭으로 슬롯 간 아이템 이동/스왑 가능(Compartment ↔ FrontPocket 포함) |
+| Prefab_ItemSlot(구 Prefab_InventorySlot) | Screen Space | 120 × 120 | Compartment 8×4=32칸/FrontPocket 5칸 공용, Spacing 20×20. `ItemSlotUI`(구 `InventorySlotUI`) 부착, 드래그 앤 드롭으로 슬롯 간 아이템 이동/스왑 가능(Compartment ↔ FrontPocket 포함), 마우스 호버 시 `ItemTooltipUI` 툴팁 표시(아래 "아이템 툴팁" 항목 참고) |
+| Panel_ItemTooltip | Screen Space | 320 × 120(가변, `Content Size Fitter`로 텍스트 길이에 따라 세로 자동 조정 권장) | `Canvas_ScreenSpace` 직속 자식(다른 Panel들과 동일 위치), `ItemTooltipUI` + `CanvasGroup` 부착. 커서를 따라다니므로 위치는 코드가 매 프레임 갱신 - 아래 "아이템 툴팁" 항목 참고 |
+| Panel_ItemTooltip/Text_Name | Screen Space | 300 × 40 | 상단, 굵게/강조 스타일. `ItemTooltipUI._nameText`에 연결 |
+| Panel_ItemTooltip/Text_Description | Screen Space | 300 × 80 | `Text_Name` 아래, 여러 줄 표시 가능(Wrapping 켬). `ItemTooltipUI._descriptionText`에 연결 - 설명이 없는 아이템은 코드가 이 오브젝트를 자동으로 비활성화함 |
 | Prefab_ItemSlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
 | Room 프리팹 (DungeonGenerator) | World Space | 방마다 아트에 맞게 제작 | 그리드 셀 간격(`DungeonGenerator._settings.RoomSpacing`, Room Generation Settings 안의 `Room Spacing`) 26 unit 기준(방과 방 사이 4칸 간격), N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
 | Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤. 두 짝(`Door_1`/`Door_2`)으로 나뉜 스프라이트 구조 — `Door._spriteRenderers`(배열)에 둘 다 연결해야 열렸을 때 함께 숨겨짐, 아래 "Door 스프라이트 숨김" 항목 참고 |
@@ -29,7 +32,7 @@
 | Prefab_EnemyChalkProjectile | World Space | `Prefab_Enemy_Projectile`과 동일 스케일(0.5×0.5 unit) | `Prefab_Enemy_Projectile` 복제본. `EnemyProjectile._randomSprites`에 분필 색상별 스프라이트를 등록하면 발사할 때마다 그 중 하나를 무작위로 표시 |
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `MeleeEnemy._attackAreaScale`로 스케일 조정됨(기본값 (1,1) = 프리팹 원본 크기 그대로) | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수) 부착, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) — 아래 "몬스터 공격 범위 모양(AttackAreaTelegraph)" 항목 참고 |
 | PlayerHealthBar | Screen Space | 400 × 60 | `Canvas_ScreenSpace` 자식, 화면 좌상단 고정(Anchor/Pivot `(0, 1)`, Anchored Position `(40, -40)`). `PlayerHealthBarUI` 부착 — `HealthBarUI`(World Space, 몬스터용)와 달리 Player를 따라다니지 않고 항상 이 위치에 고정 |
-| StatusEffectBar | Screen Space | 300 × 100 | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬 |
+| StatusEffectBar | Screen Space | 300 × 100(아이템 버프 아이콘도 같이 뜨므로 개수가 늘면 폭 확장 검토) | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬(디버프 + 아이템 버프 아이콘이 같은 줄에 함께 표시됨) - 아래 "아이템 버프 아이콘" 항목 참고 |
 | Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 |
 | Prefab_StatusEffectIcon/RemainingTimeText | Screen Space | 40 × 24 | 아이콘 우하단 정렬, 남은 지속시간(초)을 정수로 표시 |
 | Panel_Settings | Screen Space | 900 × 700 | `MainScene`의 `Canvas` 자식, 화면 중앙(Anchor/Pivot `(0.5, 0.5)`, Anchored Position `(0, 0)`). `SettingsPanelUI` 부착, 기본 비활성(`Button_Option` 클릭 시 열림) |
@@ -41,6 +44,24 @@
 | Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 반투명(`LoadingScreen`과 같은 관례) `Image` 배경. 기본 비활성. 게임 클리어/게임 오버 공용 패널(`GameResultPanelUI`, 아래 항목 참고) — 텍스트만 바꿔서 재사용, 별도의 Panel_GameOver는 만들지 않음 |
 | Panel_GameClear/Text_Clear | Screen Space | 500 × 200 | 화면 중앙 `(0, 0)`. `TextMeshProUGUI`, `GameResultPanelUI._titleText`에 연결됨. 기본 텍스트 "Clear"는 `Show("GAME CLEAR")`/`Show("GAME OVER")` 호출 시 코드가 덮어씀 |
 | Panel_GameClear/Button_MainMenu | Screen Space | 300 × 80 | 화면 중앙 `(0, -80)`. "메인 메뉴로", `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결 |
+
+## 아이템 버프 아이콘 (신규)
+"다음 방 한정" 버프 아이템(아령=공격력/책·노트북=공속/가위=치명타확률)을 사용하면, 기존 디버프(Wet/ZipperTangle/Torn)
+아이콘과 완전히 같은 영역(`StatusEffectBar`)에 같은 방식으로 아이콘이 뜨도록 확장됨(코드 반영 완료).
+
+- [ ] 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Combat Stats`(`_combatStats`)에 Player의 `PlayerCombatStats` 컴포넌트 연결(기존 `Status Effects` 필드 바로 아래에 새로 생김)
+- [ ] `Buff Icon Entries`(`_buffIconEntries`) 배열에 3개 등록: `AttackPower`→아령 관련 아이콘, `AttackSpeed`→책/노트북 관련 아이콘, `CritChance`→가위 관련 아이콘(기존 `Icon Entries`와 나란히 있는 별도 배열, 헷갈리지 않게 주의)
+- [ ] 버프 아이콘은 초 단위 카운트다운이 없고(방을 클리어해야 사라짐) 잔여시간 텍스트가 자동으로 숨겨지므로 별도 설정 불필요
+
+## 아이템 툴팁 (신규)
+아이템 슬롯(Compartment/FrontPocket 공용, `Prefab_ItemSlot`)에 마우스를 올리면 이름/설명을 보여주는 툴팁.
+텍스트는 `ItemData` 에셋(SO) 자체에 직접 적어넣는 방식.
+
+- [ ] `Canvas_ScreenSpace` 하위에 `Panel_ItemTooltip`(위 치트시트 표 크기 참고) 생성 - 배경 `Image`(반투명 어두운 색 권장) + 자식으로 `Text_Name`/`Text_Description`(둘 다 `TextMeshProUGUI`) 배치
+- [ ] `Panel_ItemTooltip`에 `ItemTooltipUI` 컴포넌트와 `CanvasGroup` 컴포넌트 부착(`CanvasGroup`은 `[RequireComponent]`로 자동 추가됨)
+- [ ] `ItemTooltipUI._nameText`에 `Text_Name`, `_descriptionText`에 `Text_Description` 연결
+- [ ] `Panel_ItemTooltip`은 항상 활성(Active) 상태로 유지할 것 - `ItemTooltipUI`가 Singleton이라 `SetActive(false)`로 꺼두면 다른 스크립트가 `Instance`를 찾지 못함(내부적으로 `CanvasGroup.alpha`로만 표시/숨김을 제어하므로 GameObject 자체를 끌 필요 없음)
+- [ ] 기존에 만들어둔 `ItemData` 에셋들(`HealItemData`/`AttackPowerBuffItemData` 등 인스턴스)에 `Display Name`/`Description` 필드를 채워넣을 것 - 비워두면 툴팁에 에셋 파일명이 그대로 노출됨(예: "HealItemData_Red" 같은 개발용 이름)
 
 ## Prefab_Enemy_SoccerBall - 축구공 몬스터 (신규)
 다른 몬스터(MeleeEnemy/RangedEnemy 상속)와 달리 플레이어를 추적하지 않고 무작위 배회 + 구르기/점프 스킬을 쓰는

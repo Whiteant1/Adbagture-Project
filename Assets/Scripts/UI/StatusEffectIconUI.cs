@@ -17,7 +17,14 @@ namespace Adbagture.UI
 
         public void SetRemainingTime(float seconds)
         {
+            _remainingTimeText.gameObject.SetActive(true);
             _remainingTimeText.text = Mathf.CeilToInt(seconds).ToString();
+        }
+
+        // "다음 방 한정" 버프처럼 초 단위 카운트다운이 없는 경우(방을 클리어해야 사라짐) 시간 텍스트를 숨김.
+        public void HideRemainingTime()
+        {
+            _remainingTimeText.gameObject.SetActive(false);
         }
     }
 }

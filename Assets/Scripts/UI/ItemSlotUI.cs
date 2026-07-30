@@ -6,7 +6,7 @@ using Adbagture.Item;
 
 namespace Adbagture.UI
 {
-    public class ItemSlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+    public class ItemSlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerEnterHandler, IPointerMoveHandler, IPointerExitHandler
     {
         [SerializeField] private Image _iconImage;
         [SerializeField] private TextMeshProUGUI _countText;
@@ -43,6 +43,8 @@ namespace Adbagture.UI
             {
                 return;
             }
+
+            ItemTooltipUI.Instance?.Hide();
 
             Canvas canvas = GetComponentInParent<Canvas>();
             GameObject ghostObject = new GameObject("DragGhost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -106,6 +108,38 @@ namespace Adbagture.UI
 
             source._container.SetSlot(source._index, targetStack);
             _container.SetSlot(_index, sourceStack);
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            ShowTooltip(eventData);
+        }
+
+        public void OnPointerMove(PointerEventData eventData)
+        {
+            ShowTooltip(eventData);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            ItemTooltipUI.Instance?.Hide();
+        }
+
+        private void ShowTooltip(PointerEventData eventData)
+        {
+            if (ItemTooltipUI.Instance == null)
+            {
+                return;
+            }
+
+            ItemStack stack = _container?.Stacks[_index];
+            if (stack == null)
+            {
+                ItemTooltipUI.Instance.Hide();
+                return;
+            }
+
+            ItemTooltipUI.Instance.Show(stack.Item.DisplayName, stack.Item.Description, eventData.position);
         }
 
         private void UpdateGhostPosition(PointerEventData eventData)
