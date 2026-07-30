@@ -275,3 +275,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | c4ae4bc | ItemData에 _displayName/_description 필드 추가(아이템 SO에 직접 툴팁 문구 작성 가능), ItemTooltipUI(Singleton, CanvasGroup 기반 표시/숨김) 신규 추가, ItemSlotUI에 IPointerEnter/Move/ExitHandler 구현해 아이템 슬롯 호버 시 이름/설명 툴팁 표시 |
 | 654c736 | Prefab_BossHealthBar의 Image_bg2(체력바 트랙 배경) RectTransform이 실수로 SizeDelta {2,30}으로 찌그러져 자식 Image_fill의 계산된 너비가 음수가 되며 렌더링이 사라지던 문제 수정(Image_bg 테두리만 보이고 fill이 안 보이던 원인) - 원래 값 기준(너비 304)으로 복구 |
 | 3f36071 | BuffType(AttackPower/AttackSpeed/CritChance) 추가, PlayerCombatStats.HasBuff로 "다음 방 한정" 버프 여부 조회 가능하게 함, StatusEffectBarUI가 같은 아이콘 영역에서 디버프와 아이템 버프 아이콘을 함께 생성/제거하도록 확장, StatusEffectIconUI.HideRemainingTime() 추가(버프는 카운트다운 없음) |
+| 185ef48 | FrontPocketManager.UseSlot이 Item.Use(player) 호출 후 스택을 1개 소비하도록 변경(개수 0이면 슬롯 비움) - 이전엔 효과만 적용되고 아이템이 소비되지 않던 문제 수정 |
