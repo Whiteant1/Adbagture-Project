@@ -174,7 +174,8 @@ MonoBehaviour:
   _moveSpeed: 2
   _attackPower: 1
   _dropItemData: {fileID: 0}
-  _detectionRange: 8
+  _isBoss: 0
+  _detectionRange: 13
   _attackRange: 5
   _attackInterval: 1.5
   _projectilePrefab: {fileID: 389560065298149701, guid: 8ff7592616f5aef4cba30a9355d2f4eb, type: 3}
