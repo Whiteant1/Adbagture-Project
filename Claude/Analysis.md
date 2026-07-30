@@ -286,3 +286,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 24c09ec | EnemyBook을 MeleeEnemy에서 RangedEnemy 상속으로 변경(근접→원거리), LaunchAttack에서 공격 직후 _moveSpeed를 잠깐 부스트해 기존 Retreat 상태가 빠르게 뒤로 구르는 것처럼 보이게 함. Prefab_Enemy_Book을 새 필드 구성에 맞게 갱신 |
 | dbf7f3e | RangedEnemy에 _rangeDecisionInterval(기본 0.3초) 추가 - 사거리 안/밖 판정을 매 틱 대신 이 주기마다만 갱신해 사거리 경계에서 Chase/Retreat가 프레임마다 뒤바뀌던 반응을 완화. Book 전용 Animator Controller 및 연필 투사체 프리팹 추가 |
 | 0f28f06 | MeleeEnemy에 GetTelegraphRotation() 훅 추가, EnemyScissors가 이를 오버라이드해 원형 공격을 플레이어 방향 부채꼴(그웬 Q 스타일, 시전 시점 고정)로 변경 |
+| b48276d | Prefab_Room_BossFinal(4층 고정 레이아웃)에 다른 방 복제로 딸려온 불필요한 EnemySpawnPoint 3개(Eraser/Clock 등) 제거 - "공격 시 다른 방(플레이어 스폰 위치)으로 순간이동한다"는 버그의 원인. 남은 스폰 포인트를 실제 최종 보스(Bag)로 연결, 문 소켓 South 기준 정정, 과대한 배경 스프라이트/콜라이더(20x20) 정리 |
