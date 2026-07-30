@@ -119,5 +119,6 @@ Eraser의 공격이 제자리 장판(기본 `MeleeEnemy` 동작)에서 "플레�
 - [ ] `Floor 2 Boss Room Prefab`(`_floor2BossRoomPrefab`)에 2층용 보스방 프리팹 연결(당장은 1층과 동일한 프리팹을 써도 됨)
 - [ ] `Floor 3 Boss Room Prefab`(`_floor3BossRoomPrefab`)에 3층용 보스방 프리팹 연결
 - [ ] `Floor 4 Boss Room Prefab`(`_floor4BossRoomPrefab`)에 4층(마지막 층) 전용의 아주 큰 보스방 프리팹 연결 - 이 층은 `RoomGraphGenerator`를 거치지 않고 시작 방 + 이 보스방 하나만 고정 스폰되므로, 프리팹 크기/문 소켓 위치가 다른 보스방과 달라도 무방함(문 소켓은 South 한쪽만 있으면 됨 - 위 "Room 프리팹 (DungeonGenerator)" 항목의 소켓 좌표 규격 참고)
+- [ ] **4층은 회전 보정을 적용하지 않음**(신규) - 다른 방들은 문을 North 기준으로 그려두면 코드가 실제 연결 방향에 맞춰 자동으로 회전시키지만, 4층(시작 방+보스방 고정 레이아웃)은 항상 회전 0으로만 배치됨. 그래서 `_startRoomPrefabs`의 DeadEnd 프리팹(문이 North=위쪽)은 그대로 재사용 가능하지만, `_floor4BossRoomPrefab`은 **문이 처음부터 South(아래쪽)를 보도록 직접 그려야 함**(North로 그려두면 자동 회전이 없어 문이 위쪽으로 뒤집힌 채 나옴)
 - [ ] `Total Floors`(`_totalFloors`)가 4로 설정돼 있는지 확인(기본값 변경됨 - 기존 5층 구성이었던 씬이라면 값이 5로 남아있을 수 있으므로 직접 확인)
 
