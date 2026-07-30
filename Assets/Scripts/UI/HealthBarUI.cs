@@ -10,7 +10,7 @@ namespace Adbagture.UI
 
         private Transform _target;
         private IHealthProvider _healthProvider;
-        private Vector3 _offset;
+        [SerializeField]private Vector3 _offset;
 
         public static HealthBarUI Create(HealthBarUI prefab, Transform canvasParent, Transform target, IHealthProvider healthProvider, Vector3 offset)
         {

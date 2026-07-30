@@ -69,7 +69,17 @@ Eraser/Clock/SoccerBall/Bag(현재 보스로 쓰이는 4종)는 `Enemy._isBoss`�
 - [ ] `Prefab_HealthBar`(`Assets/Prefabs/Prefab_HealthBar.prefab`)를 복제해 `Prefab_HealthBar_Boss` 생성
 - [ ] 복제본의 `Image_bg`/`Image_bg2`/`Image_fill`(3개 자식 Image) 스프라이트를 보스 전용 아트로 교체(구조·`RectTransform` 크기·`HealthBarUI._fillImage` 연결은 그대로 유지 - 셋 다 손대지 않아도 원본 그대로 상속됨)
 - [ ] `EnemyManager` 컴포넌트(씬에 배치된 인스턴스)의 `Boss Health Bar Prefab`(`_bossHealthBarPrefab`)에 `Prefab_HealthBar_Boss` 연결 - 비워두면 보스도 일반 체력바로 표시됨(하위 호환, 강제 아님)
+- [ ] `Boss Health Bar Offset`(`_bossHealthBarOffset`, 기본 (0,3,0))이 보스 스프라이트 크기보다 충분히 위인지 확인 - 보스는 대부분 일반 몬스터보다 스프라이트/스케일이 훨씬 커서(예: Eraser 6×6 world unit) 기존 일반 몬스터용 오프셋(1)만 쓰면 체력바가 보스 자신의 스프라이트에 가려 화면에 안 보임(실제 발견된 버그) - 보스마다 크기가 다르면 이 값을 공통으로 맞추기보다 가장 큰 보스 기준으로 넉넉하게 잡을 것
 - [ ] 새로 만드는 보스 몬스터가 있으면 해당 `Enemy` 파생 컴포넌트의 `Is Boss` 체크박스를 켜야 이 체력바가 적용됨(현재 Eraser/Clock/SoccerBall/Bag 4종 프리팹은 이미 체크되어 있음)
+
+## Prefab_Enemy_Eraser - 점프 슬램 공격으로 변경 (수정)
+Eraser의 공격이 제자리 장판(기본 `MeleeEnemy` 동작)에서 "플레이어 위치로 장판을 그리고 그 위로 뛰어드는" 점프
+슬램으로 바뀜(코드 반영 완료, `EnemyEraser.cs`). 공격 시작 시점의 플레이어 위치를 목표로 고정하고 `_telegraphDuration`
+동안 그 자리로 이동하며, 도착과 동시에 장판 판정.
+
+- [ ] `_attackRange`(현재 1.5, 접근을 멈추고 공격을 시작하는 거리)를 점프 거리로 재해석해 조정 필요 - 지금 값 그대로면 아주 가까운 거리에서만 살짝 도약하는 것처럼 보임. 더 멀리서부터 뛰어들게 하려면 값을 키울 것
+- [ ] `_telegraphDuration`(현재 0.5초, 장판 노출 + 도약 이동에 걸리는 시간)을 도약 거리에 맞게 조정 - 너무 짧으면 순간이동처럼 보이고 너무 길면 플레이어가 쉽게 피함
+- [ ] `_attackAreaScale`/`_telegraphPrefab`은 기존 그대로 재사용 가능(장판 자체 크기/모양 설정은 변경 없음)
 
 ## Prefab_Enemy_Bag - 최종 보스(가방) (신규)
 `Prefab_Enemy_Bag`에 있던 임시 `EnemyEraser` 컴포넌트를 `EnemyBag`(`RangedEnemy` 상속)으로 코드에서 교체해뒀음.

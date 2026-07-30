@@ -2502,6 +2502,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyManager
   _enemyPrefab: {fileID: 5968700864355890080, guid: ac9fbaa94cb6c9b4da8c6c8db68f7ab2, type: 3}
   _healthBarPrefab: {fileID: 4145312954925737525, guid: f4e2cee80ab2ec14fb01922e62fad034, type: 3}
+  _bossHealthBarPrefab: {fileID: 4145312954925737525, guid: ada1fbe16c39fd547b6c829dc62a6da7, type: 3}
   _worldSpaceCanvas: {fileID: 1975302589}
   _healthBarOffset: {x: 0, y: 1, z: 0}
   _testSpawnPosition: {x: 0, y: 0, z: 0}

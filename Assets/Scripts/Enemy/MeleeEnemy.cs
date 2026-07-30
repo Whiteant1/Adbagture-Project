@@ -18,12 +18,12 @@ namespace Adbagture.Enemy
         private float _attackRange = 1.5f;
         [SerializeField, Tooltip("_telegraphPrefab의 스프라이트/Collider2D 모양에 곱해지는 크기 배율(기본 1,1 = 프리팹에 그려진 원본 크기 그대로)")]
         private Vector2 _attackAreaScale = Vector2.one;
-        [SerializeField] private float _telegraphDuration = 0.5f;
+        [SerializeField] protected float _telegraphDuration = 0.5f;
         [SerializeField] private float _attackInterval = 1.5f;
         [SerializeField, Tooltip("공격 전 정지 시 표시하고 실제 데미지 판정 모양으로도 쓰이는 장판. 스프라이트 모양이 곧 공격 범위이므로 반드시 지정해야 함(비워두면 항상 빗나감)")]
         private AttackAreaTelegraph _telegraphPrefab;
 
-        private Rigidbody2D _rigidbody;
+        protected Rigidbody2D _rigidbody;
         private State _state = State.Idle;
         private float _nextAttackTime;
         private float _telegraphEndTime;
@@ -69,9 +69,7 @@ namespace Adbagture.Enemy
                     break;
 
                 case State.Telegraph:
-                    // 빨간 장판으로 공격 범위를 예고하는 동안은 제자리에 멈춰 있어야 함.
-                    // Dynamic Rigidbody2D라 플레이어/다른 몬스터와 부딪히면 속도가 남아 밀려날 수 있어 매 틱 강제로 0으로 고정.
-                    _rigidbody.linearVelocity = Vector2.zero;
+                    OnTelegraphTick();
 
                     if (Time.time >= _telegraphEndTime)
                     {
@@ -95,16 +93,49 @@ namespace Adbagture.Enemy
 
             if (_telegraphPrefab != null)
             {
-                _activeTelegraph = Instantiate(_telegraphPrefab, transform.position, Quaternion.identity, transform);
-                // 자식으로 생성돼 몬스터 자신의 스케일(예: 스프라이트 크기 조정용 2배 등)이 곱해지므로,
-                // 그만큼 나눠서 실제 월드 크기가 항상 _attackAreaScale과 정확히 일치하도록 함
-                Vector3 parentScale = transform.lossyScale;
-                _activeTelegraph.transform.localScale = new Vector3(
-                    _attackAreaScale.x / parentScale.x,
-                    _attackAreaScale.y / parentScale.y,
-                    1f);
+                Transform parent = GetTelegraphParent();
+                _activeTelegraph = Instantiate(_telegraphPrefab, GetTelegraphSpawnPosition(), Quaternion.identity, parent);
+
+                if (parent != null)
+                {
+                    // 몬스터 자신의 자식으로 생성되면 몬스터 스케일(예: 스프라이트 크기 조정용 2배 등)이 곱해지므로,
+                    // 그만큼 나눠서 실제 월드 크기가 항상 _attackAreaScale과 정확히 일치하도록 함
+                    Vector3 parentScale = parent.lossyScale;
+                    _activeTelegraph.transform.localScale = new Vector3(
+                        _attackAreaScale.x / parentScale.x,
+                        _attackAreaScale.y / parentScale.y,
+                        1f);
+                }
+                else
+                {
+                    // 부모 없이 월드에 바로 생성되면(예: 플레이어 위치를 노리는 스킬샷형 공격) 보정 없이 그대로 적용
+                    _activeTelegraph.transform.localScale = new Vector3(_attackAreaScale.x, _attackAreaScale.y, 1f);
+                }
+
                 _activeTelegraph.PlayGrowthAnimation(_telegraphDuration);
             }
+        }
+
+        // 장판이 생성될 위치. 기본은 몬스터 자기 자신의 위치(제자리 공격). 플레이어 위치를 노리는 스킬샷형
+        // 공격(예: 점프 슬램)이 필요한 몬스터는 이 메서드를 오버라이드해서 공격 시작 시점의 목표 위치를 반환.
+        protected virtual Vector3 GetTelegraphSpawnPosition()
+        {
+            return transform.position;
+        }
+
+        // 장판의 부모 Transform. 기본은 몬스터 자신(제자리에서 함께 스케일/위치가 맞물림). 플레이어 위치처럼
+        // 몬스터와 무관한 고정 좌표에 생성해야 하는 경우 null을 반환하도록 오버라이드(월드에 바로 생성됨).
+        protected virtual Transform GetTelegraphParent()
+        {
+            return transform;
+        }
+
+        // 장판이 노출되는 동안(State.Telegraph) 매 FixedUpdate 틱마다 호출됨. 기본은 제자리에 멈춰
+        // 있어야 하므로 속도를 0으로 고정(Dynamic Rigidbody2D라 충돌로 밀려날 수 있어 매 틱 강제).
+        // 목표 지점으로 뛰어들며 공격하는 몬스터는 이 메서드를 오버라이드해서 이동을 대신 구현.
+        protected virtual void OnTelegraphTick()
+        {
+            _rigidbody.linearVelocity = Vector2.zero;
         }
 
         private void ExecuteAttack()
