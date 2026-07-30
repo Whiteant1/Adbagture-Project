@@ -24,10 +24,18 @@ namespace Adbagture.Enemy
         public Enemy SpawnEnemy(Enemy prefab, Vector3 position)
         {
             Enemy enemy = Instantiate(prefab, position, Quaternion.identity);
-            HealthBarUI healthBarPrefab = enemy.IsBoss && _bossHealthBarPrefab != null ? _bossHealthBarPrefab : _healthBarPrefab;
-            Vector3 offset = enemy.IsBoss ? _bossHealthBarOffset : _healthBarOffset;
-            HealthBarUI.Create(healthBarPrefab, _worldSpaceCanvas, enemy.transform, enemy, offset);
+            CreateHealthBar(enemy, enemy.IsBoss);
             return enemy;
+        }
+
+        // 이미 Instantiate된 Enemy에 체력바만 붙일 때 사용(예: EnemyBag이 직접 소환하는 몬스터 - 원본
+        // 프리팹의 Enemy.IsBoss 값과 무관하게 항상 일반 체력바를 쓰고 싶은 경우). useBossBar를 호출부가
+        // 명시적으로 정해서 스폰 파이프라인(Instantiate)과 체력바 종류 선택을 분리할 수 있게 함.
+        public void CreateHealthBar(Enemy enemy, bool useBossBar)
+        {
+            HealthBarUI healthBarPrefab = useBossBar && _bossHealthBarPrefab != null ? _bossHealthBarPrefab : _healthBarPrefab;
+            Vector3 offset = useBossBar ? _bossHealthBarOffset : _healthBarOffset;
+            HealthBarUI.Create(healthBarPrefab, _worldSpaceCanvas, enemy.transform, enemy, offset);
         }
 
         [ContextMenu("Spawn Enemy")]

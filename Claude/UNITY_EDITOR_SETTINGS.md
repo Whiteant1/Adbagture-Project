@@ -136,7 +136,8 @@ Eraser의 공격이 제자리 장판(기본 `MeleeEnemy` 동작)에서 "플레�
 
 - [ ] `EnemyBag._summonPrefabs`(배열)에 소환할 다른 보스 몬스터 프리팹들을 등록 - `Prefab_Enemy_SoccerBall`/`Prefab_Enemy_Clock`/`Prefab_Enemy_Eraser` 등(현재 비어있음 - 채우지 않으면 공격해도 아무 일도 안 일어남)
 - [ ] `_maxHealth`(50)/`_attackPower`(2)/`_detectionRange`(8)/`_attackRange`(6)/`_attackInterval`(3) 등은 임시 기본값이니 최종 보스 난이도에 맞게 조정(특히 `_attackRange`를 크게 잡을수록 "원거리로 도망다니는" 느낌이 강해짐 - `RangedEnemy`는 사거리 안이고 쿨타임이 끝났을 때만 공격하고, 쿨타임 중엔 사거리 바깥쪽으로 후퇴함)
-- [ ] `_summonSpawnRadius`(자신 주변 소환 반경)/`_maxActiveSummons`(동시 소환수 제한)/`_summonDamagePerTick`·`_summonTickInterval`(소환수 체력 감소 속도) 밸런스 조정
+- [ ] `_summonSpawnRadius`(자신 주변 소환 반경)/`_maxActiveSummons`(동시 소환수 제한)/`_summonDamagePercentPerTick`(초당 최대 체력 대비 감소 비율, 기본 0.03=3%)·`_summonTickInterval`(감소 틱 간격, 기본 1초) 밸런스 조정 - 3%/초 기준 소환수 생존 시간은 최대 약 33초
+- [ ] 소환수는 이제 항상 체력바가 뜸(신규, `EnemyManager.CreateHealthBar` 재사용) - 소환 원본이 보스 프리팹이라도 일반 몬스터용 체력바로 표시되므로 별도 설정 불필요, 확인만 해볼 것
 - [ ] `_projectilePrefab`(RangedEnemy 공용 필드)은 `EnemyBag`이 `LaunchAttack`을 완전히 대체해서 사용하지 않음 - 비워둬도 무방(연결해도 무시됨, `EnemyClock`과 동일한 패턴)
 - [ ] 소환되는 보스 프리팹들의 `_dropItemData` 등은 원래 층 보스와 동일하게 유지할지 확인(소환수도 처치 시 동일한 아이템을 드롭함)
 

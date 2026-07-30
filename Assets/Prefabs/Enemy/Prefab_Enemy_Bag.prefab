@@ -302,7 +302,7 @@ MonoBehaviour:
   - {fileID: 6612811200207599103, guid: 5d7307c31e578244fb1192643c533ac4, type: 3}
   _summonSpawnRadius: 3
   _maxActiveSummons: 3
-  _summonDamagePerTick: 1
+  _summonDamagePercentPerTick: 0.03
   _summonTickInterval: 1
 --- !u!95 &718048089249049382
 Animator:

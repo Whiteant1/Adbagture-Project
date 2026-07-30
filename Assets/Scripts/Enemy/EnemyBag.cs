@@ -15,8 +15,8 @@ namespace Adbagture.Enemy
         private float _summonSpawnRadius = 3f;
         [SerializeField, Tooltip("동시에 살아있을 수 있는 소환수 최대 개수 - 이미 가득 찼으면 이번 공격은 소환 없이 지나감")]
         private int _maxActiveSummons = 3;
-        [SerializeField, Tooltip("소환된 몬스터가 틱마다 잃는 체력")]
-        private float _summonDamagePerTick = 1f;
+        [SerializeField, Range(0f, 1f), Tooltip("소환된 몬스터가 틱마다 잃는 체력 - 각자의 최대 체력에 대한 비율(기본 0.03 = 3%). 몬스터마다 최대 체력이 달라도 항상 같은 비율로 깎여 생존 시간이 비슷해짐(3%/초 기준 최대 약 30초)")]
+        private float _summonDamagePercentPerTick = 0.03f;
         [SerializeField, Tooltip("소환된 몬스터의 체력 감소 틱 간격(초)")]
         private float _summonTickInterval = 1f;
 
@@ -35,7 +35,9 @@ namespace Adbagture.Enemy
             Vector3 spawnPosition = transform.position + (Vector3)(Random.insideUnitCircle * _summonSpawnRadius);
 
             Enemy summon = Instantiate(prefab, spawnPosition, Quaternion.identity);
-            summon.gameObject.AddComponent<SummonedEnemyDecay>().Init(_summonDamagePerTick, _summonTickInterval);
+            // 소환수는 원본 프리팹이 보스로 쓰이는 몬스터(Enemy.IsBoss)여도 항상 일반 몬스터용 체력바로 표시.
+            EnemyManager.Instance.CreateHealthBar(summon, useBossBar: false);
+            summon.gameObject.AddComponent<SummonedEnemyDecay>().Init(summon.MaxHealth * _summonDamagePercentPerTick, _summonTickInterval);
             _activeSummons.Add(summon);
 
             Debug.Log($"{name}이(가) {summon.name}을(를) 소환함(시간이 지나면 스스로 체력이 감소함)");
