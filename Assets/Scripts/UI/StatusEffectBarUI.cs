@@ -5,9 +5,9 @@ using Adbagture.Player;
 
 namespace Adbagture.UI
 {
-    // 인벤토리 패널 위쪽에 고정 배치되어 Player의 활성 상태이상을 아이콘으로 표시.
-    // HealthBarUI와 동일하게 매 프레임 폴링 방식으로 갱신(이벤트 구독 없음) - PlayerStatusEffects는
-    // 상태이상 종류가 3개로 고정돼 있어 폴링으로도 비용 부담이 없음.
+    // 인벤토리 패널 위쪽에 고정 배치되어 Player의 활성 상태이상(디버프)과 "다음 방 한정" 아이템 버프를
+    // 같은 아이콘 영역(_iconParent)에 함께 표시. HealthBarUI와 동일하게 매 프레임 폴링 방식으로 갱신
+    // (이벤트 구독 없음) - 종류가 소수로 고정돼 있어 폴링으로도 비용 부담이 없음.
     public class StatusEffectBarUI : MonoBehaviour
     {
         [Serializable]
@@ -15,14 +15,29 @@ namespace Adbagture.UI
         {
             public StatusEffectType Type;
             public Sprite Icon;
+            public string DisplayName;
+            [TextArea] public string Description;
+        }
+
+        [Serializable]
+        private struct BuffIconEntry
+        {
+            public BuffType Type;
+            public Sprite Icon;
+            public string DisplayName;
+            [TextArea] public string Description;
         }
 
         [SerializeField] private PlayerStatusEffects _statusEffects;
+        [SerializeField] private PlayerCombatStats _combatStats;
         [SerializeField] private StatusEffectIconUI _iconPrefab;
         [SerializeField] private Transform _iconParent;
         [SerializeField] private IconEntry[] _iconEntries;
+        [SerializeField, Tooltip("아이템으로 얻는 '다음 방 한정' 버프(아령/책·노트북/가위)도 디버프와 같은 영역에 아이콘으로 표시")]
+        private BuffIconEntry[] _buffIconEntries;
 
         private readonly Dictionary<StatusEffectType, StatusEffectIconUI> _activeIcons = new Dictionary<StatusEffectType, StatusEffectIconUI>();
+        private readonly Dictionary<BuffType, StatusEffectIconUI> _activeBuffIcons = new Dictionary<BuffType, StatusEffectIconUI>();
 
         private void Update()
         {
@@ -36,6 +51,7 @@ namespace Adbagture.UI
                     {
                         icon = Instantiate(_iconPrefab, _iconParent);
                         icon.SetIcon(entry.Icon);
+                        icon.SetTooltip(entry.DisplayName, entry.Description);
                         _activeIcons[entry.Type] = icon;
                     }
 
@@ -45,6 +61,28 @@ namespace Adbagture.UI
                 {
                     Destroy(icon.gameObject);
                     _activeIcons.Remove(entry.Type);
+                }
+            }
+
+            foreach (BuffIconEntry entry in _buffIconEntries)
+            {
+                // "다음 방 한정" 버프는 초 단위 카운트다운이 아니라 방 클리어 시점에 한 번에 풀리므로
+                // 남은 시간 대신 걸려있는지 여부(bool)만으로 아이콘 표시를 판단.
+                if (_combatStats.HasBuff(entry.Type))
+                {
+                    if (!_activeBuffIcons.ContainsKey(entry.Type))
+                    {
+                        StatusEffectIconUI icon = Instantiate(_iconPrefab, _iconParent);
+                        icon.SetIcon(entry.Icon);
+                        icon.SetTooltip(entry.DisplayName, entry.Description);
+                        icon.HideRemainingTime();
+                        _activeBuffIcons[entry.Type] = icon;
+                    }
+                }
+                else if (_activeBuffIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
+                {
+                    Destroy(icon.gameObject);
+                    _activeBuffIcons.Remove(entry.Type);
                 }
             }
         }

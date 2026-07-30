@@ -123,6 +123,10 @@ namespace Adbagture.Room
             Dictionary<Vector2Int, RoomController> rooms = new Dictionary<Vector2Int, RoomController>();
             Dictionary<Vector2Int, List<Door>> doorsByRoom = new Dictionary<Vector2Int, List<Door>>();
             Vector2Int startRoomPosition = Vector2Int.zero;
+            // 마지막 층(4층)은 시작 방 문이 항상 북쪽, 보스 방 문이 항상 남쪽으로 고정된 프리팹을 그대로
+            // 쓰므로(BuildFinalFloorGraph 참고) 회전 보정이 필요 없음 - 절차적 생성처럼 연결 방향에 맞춰
+            // 프리팹을 돌리는 대신 항상 원본 방향(회전 0) 그대로 배치한다.
+            bool isFinalFloor = CurrentFloor >= _totalFloors;
 
             foreach (KeyValuePair<Vector2Int, RoomNode> entry in graph)
             {
@@ -134,6 +138,11 @@ namespace Adbagture.Room
                 if (!RoomShapeUtility.TryClassify(entry.Value.Connections, out RoomShape shape, out int rotationDegrees))
                 {
                     throw new InvalidOperationException($"({entry.Key.x}, {entry.Key.y}) 방의 연결 패턴을 알려진 룸 셰이프로 분류할 수 없습니다.");
+                }
+
+                if (isFinalFloor)
+                {
+                    rotationDegrees = 0;
                 }
 
                 RoomController prefab = GetPrefab(entry.Value.Type, shape);
