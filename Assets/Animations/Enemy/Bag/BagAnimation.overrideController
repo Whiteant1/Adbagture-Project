@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BagAnimation
+  m_Controller: {fileID: 9100000, guid: 52973b5ec9354724b82118736799dc8e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 82e8d1b510c798b498f1209781cd61ee, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b228ecb38fca36b47b259654febe30bc, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d4287bbbd3df116468c77c3afec85aa5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e0611f4c63ecbab45a69a34ca2b0a510, type: 2}
