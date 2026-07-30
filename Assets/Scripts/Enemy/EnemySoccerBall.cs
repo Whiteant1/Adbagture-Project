@@ -194,6 +194,7 @@ namespace Adbagture.Enemy
                     if (playerHealth != null)
                     {
                         playerHealth.TakeDamage(_attackPower);
+                        playerHealth.GetComponent<PlayerStatusEffects>()?.ApplyStatusEffect(StatusEffectType.ZipperTangle);
                         Debug.Log($"{name}이(가) 착지하며 Player에게 {_attackPower} 피해를 입힘");
                     }
                 }
@@ -244,6 +245,7 @@ namespace Adbagture.Enemy
 
             float damage = _state == State.Roll ? _attackPower * _rollDamageMultiplier : _attackPower;
             playerHealth.TakeDamage(damage);
+            playerHealth.GetComponent<PlayerStatusEffects>()?.ApplyStatusEffect(StatusEffectType.ZipperTangle);
             _nextContactDamageTime = Time.time + _contactDamageInterval;
             Debug.Log($"{name}이(가) Player와 충돌해 {damage} 피해를 입힘{(_state == State.Roll ? " (구르기 중 가중)" : string.Empty)}");
         }

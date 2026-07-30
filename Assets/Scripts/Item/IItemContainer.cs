@@ -10,5 +10,9 @@ namespace Adbagture.Item
 
         // index 위치의 슬롯을 stack으로 덮어씀(비우려면 null 전달)
         void SetSlot(int index, ItemStack stack);
+
+        // 지퍼 엉킴(ZipperTangle) 상태이상 등으로 잠겨서 넣거나 뺄 수 없는 슬롯인지 여부.
+        // FrontPocketManager처럼 잠금 개념이 없는 컨테이너는 항상 false를 반환하면 됨.
+        bool IsSlotLocked(int index);
     }
 }

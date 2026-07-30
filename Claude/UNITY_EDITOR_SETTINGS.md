@@ -15,6 +15,7 @@
 | Panel_ItemTooltip/Text_Description | Screen Space | 300 × 80 | `Text_Name` 아래, 여러 줄 표시 가능(Wrapping 켬). `ItemTooltipUI._descriptionText`에 연결 - 설명이 없는 아이템은 코드가 이 오브젝트를 자동으로 비활성화함 |
 | Prefab_ItemSlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
 | Prefab_ItemSlot/CooldownOverlay(신규) | Screen Space | 100 × 100(Image_Icon과 동일 크기, 정중앙 겹침) | 쿨타임형 아이템(축구공/시계/지우개) 사용 중 아이콘을 어둡게 덮는 방사형 오버레이. `Image` 컴포넌트(기본 비활성), Color 검정 반투명 `(0, 0, 0, 0.7)`, Image Type: Filled / Fill Method: Radial 360 / Fill Origin: Top / Clockwise 체크 - `ItemSlotUI._cooldownOverlayImage`에 연결까지 프리팹에 이미 반영 완료(자동 생성). 코드가 매 프레임 `fillAmount = 남은쿨타임/전체쿨타임`(1=완전히 어두움 → 0=완전히 밝음)을 갱신해 시계방향으로 밝아지는 연출을 만듦 - 아래 "아이템 쿨타임 오버레이(축구공/시계/지우개)" 항목 참고 |
+| Prefab_ItemSlot/LockedOverlay(신규) | Screen Space | 120 × 120(슬롯 전체 크기, 정중앙 겹침) | 지퍼 엉킴(ZipperTangle) 상태이상으로 잠긴 Compartment 슬롯을 완전히 덮는 오버레이. `Image` 컴포넌트(기본 비활성, Simple 타입), Color 기본 `(0.15, 0.1, 0.25, 0.75)` - `ItemSlotUI._lockedOverlayImage`에 연결까지 프리팹에 이미 반영 완료(자동 생성). 색/투명도는 취향껏 조정 가능 - 아래 "지퍼 엉킴 - 인벤토리 슬롯 잠금" 항목 참고 |
 | Room 프리팹 (DungeonGenerator) | World Space | 방마다 아트에 맞게 제작 | 그리드 셀 간격(`DungeonGenerator._settings.RoomSpacing`, Room Generation Settings 안의 `Room Spacing`) 26 unit 기준(방과 방 사이 4칸 간격), N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
 | Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤. 두 짝(`Door_1`/`Door_2`)으로 나뉜 스프라이트 구조 — `Door._spriteRenderers`(배열)에 둘 다 연결해야 열렸을 때 함께 숨겨짐, 아래 "Door 스프라이트 숨김" 항목 참고 |
 | LoadingScreen | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 단색 `Image`. 씬 시작 시 기본 활성 상태 |
@@ -44,8 +45,8 @@
 | Panel_Settings/SfxRow (Label+Slider) | Screen Space | 라벨 200×60 + Slider 500×40 | 좌우 배치, 세로 위치 `(0, 0)`. 라벨 "SFX Volume" |
 | Panel_Settings/ResolutionRow (Label+Dropdown) | Screen Space | 라벨 200×60 + Dropdown 400×60 | 좌우 배치, 세로 위치 `(0, -100)`. 라벨 "Resolution", `TMP_Dropdown` |
 | Panel_Settings/Button_Close | Screen Space | 200 × 70 | 패널 하단 중앙, `(0, -280)`. "Close" |
-| Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 반투명(`LoadingScreen`과 같은 관례) `Image` 배경. 기본 비활성. 게임 클리어/게임 오버 공용 패널(`GameResultPanelUI`, 아래 항목 참고) — 텍스트만 바꿔서 재사용, 별도의 Panel_GameOver는 만들지 않음 |
-| Panel_GameClear/Text_Clear | Screen Space | 500 × 200 | 화면 중앙 `(0, 0)`. `TextMeshProUGUI`, `GameResultPanelUI._titleText`에 연결됨. 기본 텍스트 "Clear"는 `Show("GAME CLEAR")`/`Show("GAME OVER")` 호출 시 코드가 덮어씀 |
+| Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 배경 `Image`(`GameResultPanelUI._backgroundImage`, GameScene에 이미 연결됨 - 기본은 `LoadingScreen`과 같은 검정 반투명, `ClearBackground`/`GameOverBackground` 스프라이트가 채워져 있으면 상황에 맞게 갈아끼워짐, 신규). 기본 비활성. 게임 클리어/게임 오버 공용 패널(`GameResultPanelUI`, 아래 항목 참고) — 텍스트/배경만 바꿔서 재사용, 별도의 Panel_GameOver는 만들지 않음 |
+| Panel_GameClear/Text_Clear | Screen Space | 500 × 200 | 화면 중앙 `(0, 0)`. `TextMeshProUGUI`, `GameResultPanelUI._titleText`에 연결됨. 기본 텍스트 "Clear"는 `ShowClear()`/`ShowGameOver()` 호출 시 코드가 덮어씀 |
 | Panel_GameClear/Button_MainMenu | Screen Space | 300 × 80 | 화면 중앙 `(0, -80)`. "메인 메뉴로", `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결 |
 
 ## Prefab_Enemy_SoccerBall - 축구공 몬스터 (신규)
@@ -69,8 +70,46 @@
 
 ## Prefab_Enemy_Scissors - 원형에서 부채꼴 공격으로 변경 (수정)
 Scissors의 공격 범위가 원형에서 그웬(LoL) Q처럼 플레이어를 향한 부채꼴로 바뀜(코드 반영 완료,
-`EnemyScissors.GetTelegraphRotation()`). 장판 프리팹 자체를 부채꼴 모양으로 새로 만들어야 함.
+`EnemyScissors.GetTelegraphRotation()`). 부채꼴 스프라이트(`Fan-shaped_Indicator_60degree.png`/`90degree.png`,
+`Assets/Resources/`)와 전용 장판 프리팹(`Prefab_AttackTelegraph 1.prefab`, `Prefab_Enemy_Scissors._telegraphPrefab`에
+이미 연결됨)까지 준비 완료.
 
-- [ ] Scissors 전용 부채꼴 장판 프리팹 제작 - 스프라이트와 `Collider2D`(Polygon 권장) 모두 부채꼴 모양으로, **기준(0도) 방향이 반드시 위쪽(+Y)을 향하도록** 그릴 것(다른 Room 프리팹의 문 방향과 동일한 관례 - 코드가 이 기준으로 실제 플레이어 방향만큼 회전시킴). 좌우 대칭이어야 회전 시 어색하지 않음
-- [ ] `EnemyScissors`의 `Attack Range`/`Telegraph Prefab`(위 새 부채꼴 프리팹)/`Attack Area Scale`(부채꼴 크기·비율) 연결 및 조정 - 부채꼴이 넓을수록(각도) 스프라이트 자체를 넓게 그려야 함(코드에는 별도 각도 파라미터가 없고 스프라이트/Collider2D 모양 자체가 곧 판정 범위)
+애초에 코드는 "스프라이트가 위쪽(+Y, 12시)을 향해 그려져 있다"고 가정했는데, 실제로 그린 스프라이트는
+그 기준이 아니라 시계 방향으로 6시(남쪽)/8시 방향으로 그려짐 - 이 어긋남을 하드코딩 대신 `EnemyScissors`에
+새로 추가한 `Sprite Base Angle`(`_spriteBaseAngle`, 기본 -90 = 남쪽/6시 기준)로 보정하도록 변경(코드 반영 완료,
+`WhipAttackVisual._invertCurlDirection`과 동일하게 "재빌드 없이 인스펙터에서 바로 조정 가능"한 관례를 따름).
+
+- [ ] **(권장)** 실제로 플레이 모드에서 Scissors 근처로 접근해 공격을 맞아보고 부채꼴이 플레이어 쪽을 정확히 향하는지 확인 - 어긋나 있으면 `EnemyScissors`의 `Sprite Base Angle`을 조정(현재 와이어된 스프라이트가 6시 방향 기준이면 `-90`, 8시 방향 기준이면 `-150`, 그 외엔 시계 h시 -> 각도는 `90 - h*30`로 계산해서 채워 넣을 것)
+- [ ] 부채꼴이 위아래/좌우가 뒤집혀 보이면(180도 반대) `Sprite Base Angle`에 180을 더하거나 빼서 맞추면 됨
+- [ ] `Attack Area Scale`(부채꼴 크기·비율)은 필요에 따라 조정 - 부채꼴이 넓을수록(각도) 스프라이트 자체를 넓게 그려야 함(코드에는 별도 각도 파라미터가 없고 스프라이트/`Collider2D` 모양 자체가 곧 판정 범위)
 - [ ] 회전축 확인 - 몬스터 자신의 자식으로 생성되므로 몬스터 프리팹 자체가 회전돼 있으면(현재는 없음) 부채꼴 방향이 그만큼 같이 틀어짐
+
+## 상태이상 전면 재개편 (수정)
+"젖음(물병)=공속감소 / 지퍼 엉킴(축구공)=인벤토리 랜덤 칸수 잠금 / 찢어짐(가위)=방 이동마다 아이템 분실 /
+더러움(분필·지우개)=이동속도감소" 요청에 따라 `StatusEffectType`/`PlayerStatusEffects`를 전면 교체(코드 반영
+완료). `Dirty`(더러움)가 새 enum 값으로 추가됨(맨 뒤 인덱스 3 - 씬에 저장된 기존 값 인덱스 유지 목적).
+`GameScene`의 `StatusEffectBarUI._iconEntries`도 직접 갱신: Type2(찢어짐)는 가위 아이템 아이콘 재사용, Type3
+(더러움, 신규)은 기존에 Type2에 잘못 붙어있던 "더러움" 라벨/아이콘을 그대로 옮겨옴.
+
+- [ ] 실제 플레이로 4종 몬스터(물병/축구공/가위/분필/지우개)에게 맞아보고 상태이상 아이콘 4개가 각각 올바른 이름/설명으로 뜨는지 확인
+- [ ] `Icon Entries` 각 항목의 아이콘 스프라이트가 마음에 안 들면(자동으로 다른 아이템 아이콘을 재사용해 임시로 채워둔 것들이 있음) 원하는 스프라이트로 교체
+- [ ] `PlayerStatusEffects`의 각 지속시간/배율/잠금 칸수 범위(`Zipper Tangle Locked Slot Count Min/Max` 등)는 기본값으로 채워져 있으니 밸런스에 맞게 조정
+
+## 지퍼 엉킴 - 인벤토리 슬롯 잠금 (신규)
+축구공에게 맞으면 메인 인벤토리(Compartment, 앞주머니 아님)의 무작위 슬롯 여러 칸이 일정 시간 동안
+완전히 사용 불가 상태가 됨(코드 반영 완료: `CompartmentManager.LockRandomSlots`/`UnlockAllSlots`,
+`ItemSlotUI._lockedOverlayImage`). 프리팹에 `LockedOverlay` 자식과 필드 연결까지 이미 반영해뒀음.
+
+- [x] `Prefab_ItemSlot`에 `LockedOverlay`(`Image`, 기본 비활성) 자식 오브젝트 추가 및 `ItemSlotUI._lockedOverlayImage` 연결 완료(프리팹 파일에 직접 반영, 별도 작업 불필요)
+- [ ] 색상/투명도(현재 `(0.15, 0.1, 0.25, 0.75)`, 보라 계열)가 마음에 안 들면 `LockedOverlay`의 `Image.Color`만 취향껏 조정
+- [ ] 잠긴 슬롯에 이미 아이템이 들어있었다면 그 아이템도 꺼낼 수 없게 됨(의도된 동작) - 실제 플레이로 확인해볼 것
+- [ ] FrontPocket(앞주머니)은 이 효과의 대상이 아님(항상 사용 가능) - 별도 설정 불필요
+
+## 게임 클리어/오버 배경 이미지 지정 (신규)
+`GameResultPanelUI`가 `ShowClear()`/`ShowGameOver()`로 나뉘면서 상황별로 다른 배경 이미지를 지정할 수
+있게 됨(코드 반영 완료). `_backgroundImage`는 `GameScene`에 이미 연결돼 있고, `Game Over Background`에는
+새로 추가된 `Assets/Resources/defeat_main.png`(가방/몬스터 일러스트)를 바로 연결해둠 - `Clear Background`는
+아직 비어있음(비어있으면 기존처럼 배경을 바꾸지 않고 그대로 유지됨).
+
+- [ ] 플레이해서 게임 오버 화면을 띄워보고 `defeat_main.png`가 잘 나오는지 확인 - 배경 `Image`의 `Color` 알파가 현재 `0.392`(반투명)로 남아있어 그림이 흐릿하게 비칠 수 있음, 진하게 보이길 원하면 `Panel_GameClear`의 배경 `Image.Color` 알파를 1에 가깝게 올릴 것
+- [ ] **(선택)** `Panel_GameClear`의 `GameResultPanelUI` 컴포넌트에서 `Clear Background`에 게임 클리어용 배경 스프라이트 연결 - 비워두면 기존 배경 그대로 사용되므로 필수는 아님

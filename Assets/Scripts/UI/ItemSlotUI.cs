@@ -12,6 +12,8 @@ namespace Adbagture.UI
         [SerializeField] private TextMeshProUGUI _countText;
         [SerializeField, Tooltip("쿨타임형 아이템(축구공/시계/지우개) 사용 시 아이콘 위에 방사형으로 어둡게 덮이는 오버레이 - Image Type: Filled/Radial 360/Clockwise 설정 필요")]
         private Image _cooldownOverlayImage;
+        [SerializeField, Tooltip("지퍼 엉킴(ZipperTangle) 상태이상으로 이 슬롯이 잠겼을 때 표시할 오버레이(Simple Image, 항상 완전히 덮음) - CooldownOverlay와 별개 필드")]
+        private Image _lockedOverlayImage;
 
         private IItemContainer _container;
         private int _index;
@@ -39,6 +41,16 @@ namespace Adbagture.UI
         public void Clear()
         {
             SetItem(null, 0);
+        }
+
+        // Grid UI(Refresh)가 컨테이너의 IsSlotLocked(index)를 폴링해 매번 호출 - 잠긴 슬롯은 오버레이로
+        // 완전히 덮어 시각적으로 "사용 불가"임을 표시(내용물이 있어도 가려짐).
+        public void SetLocked(bool locked)
+        {
+            if (_lockedOverlayImage != null)
+            {
+                _lockedOverlayImage.enabled = locked;
+            }
         }
 
         // 쿨타임형 아이템은 슬롯이 바뀌지 않는 프레임에도 매 프레임 남은 쿨타임이 줄어들어야 하므로
@@ -70,7 +82,7 @@ namespace Adbagture.UI
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (_container == null || _container.Stacks[_index] == null)
+            if (_container == null || _container.Stacks[_index] == null || _container.IsSlotLocked(_index))
             {
                 return;
             }
@@ -141,8 +153,14 @@ namespace Adbagture.UI
                 return;
             }
 
-            // 슬롯 위로 드롭된 것 자체는 유효한 처리이므로(자기 자신에게 드롭한 경우 포함) 버리지 않음.
+            // 슬롯 위로 드롭된 것 자체는 유효한 처리이므로(자기 자신에게 드롭한 경우, 대상이 잠긴 경우
+            // 포함) 버리지 않음 - 잠긴 슬롯 위에 놓았다고 원래 슬롯의 아이템을 잃으면 안 되므로.
             source._droppedOnValidSlot = true;
+
+            if (_container.IsSlotLocked(_index))
+            {
+                return;
+            }
 
             if (source._container == _container && source._index == _index)
             {

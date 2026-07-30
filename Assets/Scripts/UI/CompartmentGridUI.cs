@@ -58,6 +58,8 @@ namespace Adbagture.UI
                 {
                     _slots[i].Clear();
                 }
+
+                _slots[i].SetLocked(CompartmentManager.Instance.IsSlotLocked(i));
             }
         }
     }

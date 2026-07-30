@@ -77,7 +77,7 @@ namespace Adbagture.Room
         {
             if (_resultPanel != null)
             {
-                _resultPanel.Show("GAME CLEAR");
+                _resultPanel.ShowClear();
             }
         }
 
@@ -85,7 +85,7 @@ namespace Adbagture.Room
         {
             if (_resultPanel != null)
             {
-                _resultPanel.Show("GAME OVER");
+                _resultPanel.ShowGameOver();
             }
         }
 

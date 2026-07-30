@@ -1676,15 +1676,19 @@ MonoBehaviour:
   - Type: 0
     Icon: {fileID: -6732911381410114267, guid: fd26adeea2a0a694ab950edce7ca15d3, type: 3}
     DisplayName: "\uC816\uC74C"
-    Description: 
+    Description: "\uACF5\uACA9 \uC18D\uB3C4 \uAC10\uC18C"
   - Type: 1
     Icon: {fileID: -288647651891126543, guid: 7a7b4134430c48d4ab090784fec6ec6d, type: 3}
-    DisplayName: "\uC9C0\uD37C \uAF2C\uC784"
-    Description: 
+    DisplayName: "\uC9C0\uD37C \uC5C9\uD0B4"
+    Description: "\uBA54\uC778 \uC778\uBCA4\uD1A0\uB9AC \uB79C\uB364 \uCE78 \uC218\uB9CC\uD07C \uC0AC\uC6A9 \uBD88\uAC00"
   - Type: 2
+    Icon: {fileID: 5800572859030088480, guid: e569f3841905ebe40bb67a3551da56ee, type: 3}
+    DisplayName: "\uCC22\uC5B4\uC9D0"
+    Description: "\uBC29\uC744 \uC774\uB3D9\uD560 \uB54C\uB9C8\uB2E4 \uC55E\uC8FC\uBA38\uB2C8 \uC544\uC774\uD15C\uC744 1\uAC1C \uC783\uC74C"
+  - Type: 3
     Icon: {fileID: 6251383351187915495, guid: f1e5f06dd71196b4cbf7ba75d2a189fb, type: 3}
     DisplayName: "\uB354\uB7EC\uC6C0"
-    Description: 
+    Description: "\uC774\uB3D9 \uC18D\uB3C4 \uAC10\uC18C"
   _buffIconEntries:
   - Type: 0
     Icon: {fileID: -1144956463951300222, guid: b45f40990a23c104ebe16f50e0320044, type: 3}
@@ -3495,6 +3499,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.UI.GameResultPanelUI
   _panelRectTransform: {fileID: 2145744613}
   _titleText: {fileID: 1185308841}
+  _backgroundImage: {fileID: 2145744614}
+  _clearBackground: {fileID: 0}
+  _gameOverBackground: {fileID: 2659760189077030103, guid: 29885c2979d08114dbcc769f65c7ac6e, type: 3}
   _dropDistance: 1080
   _slideDuration: 0.35
   _slideCurve:

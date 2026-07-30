@@ -1,4 +1,5 @@
 using UnityEngine;
+using Adbagture.Player;
 
 namespace Adbagture.Enemy
 {
@@ -53,11 +54,19 @@ namespace Adbagture.Enemy
             _rigidbody.MovePosition(Vector2.Lerp(_jumpStartPosition, _jumpTargetPosition, easedT));
         }
 
-        // 착지(공격 판정) 시점 - 도약 중 꺼둔 물리 충돌을 원래 상태로 복구한 뒤 판정.
+        // 착지(공격 판정) 시점 - 도약 중 꺼둔 물리 충돌을 원래 상태로 복구한 뒤 판정. 명중하면
+        // 분필과 동일하게 Dirty(더러움, 이동속도 감소) 상태이상을 부여.
         protected override bool PerformAttack()
         {
             _collider.isTrigger = _colliderWasTrigger;
-            return base.PerformAttack();
+            bool didHit = base.PerformAttack();
+
+            if (didHit && TryGetPlayer(out Transform playerTransform))
+            {
+                playerTransform.GetComponent<PlayerStatusEffects>()?.ApplyStatusEffect(StatusEffectType.Dirty);
+            }
+
+            return didHit;
         }
     }
 }

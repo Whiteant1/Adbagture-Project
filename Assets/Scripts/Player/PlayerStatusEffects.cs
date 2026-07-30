@@ -1,33 +1,38 @@
 using UnityEngine;
 using Adbagture.Item;
+using Adbagture.Room;
 
 namespace Adbagture.Player
 {
-    // 플레이어의 상태이상(Wet/ZipperTangle/Torn)을 관리. 각 상태이상은 지속시간만 갱신되고
+    // 플레이어의 상태이상(Wet/ZipperTangle/Torn/Dirty)을 관리. 각 상태이상은 지속시간만 갱신되고
     // 스택은 쌓이지 않음(같은 상태이상을 다시 걸어도 지속시간이 늘어나는 게 아니라 새로 시작됨).
     [RequireComponent(typeof(PlayerController), typeof(PlayerCombatStats))]
     public class PlayerStatusEffects : MonoBehaviour
     {
-        [Header("Wet - 이동속도 감소")]
+        [Header("Wet(젖음, 물병) - 공격속도 감소")]
         [SerializeField] private float _wetDuration = 3f;
-        [SerializeField, Range(0f, 1f)] private float _wetMoveSpeedMultiplier = 0.7f;
+        [SerializeField, Range(0f, 1f)] private float _wetAttackSpeedMultiplier = 0.7f;
 
-        [Header("Zipper Tangle - 공격속도 감소")]
-        [SerializeField] private float _zipperTangleDuration = 3f;
-        [SerializeField, Range(0f, 1f)] private float _zipperTangleAttackSpeedMultiplier = 0.7f;
+        [Header("Dirty(더러움, 분필/지우개) - 이동속도 감소")]
+        [SerializeField] private float _dirtyDuration = 3f;
+        [SerializeField, Range(0f, 1f)] private float _dirtyMoveSpeedMultiplier = 0.7f;
 
-        [Header("Torn - 일정 주기로 확률 판정, 성공 시 앞주머니 아이템 1개 삭제")]
-        [SerializeField] private float _tornDuration = 5f;
-        [SerializeField] private float _tornTickInterval = 1f;
-        [SerializeField, Range(0f, 1f)] private float _tornChancePerTick = 0.2f;
+        [Header("Zipper Tangle(지퍼 엉킴, 축구공) - 메인 인벤토리(Compartment) 랜덤 칸 수만큼 사용 불가")]
+        [SerializeField] private float _zipperTangleDuration = 5f;
+        [SerializeField, Tooltip("잠기는 슬롯 개수의 최솟값(포함)")] private int _zipperTangleLockedSlotCountMin = 2;
+        [SerializeField, Tooltip("잠기는 슬롯 개수의 최댓값(포함)")] private int _zipperTangleLockedSlotCountMax = 5;
+
+        [Header("Torn(찢어짐, 가위) - 지속되는 동안 방을 이동할 때마다 앞주머니 아이템 1개 분실")]
+        [SerializeField] private float _tornDuration = 10f;
 
         private PlayerController _playerController;
         private PlayerCombatStats _combatStats;
 
         private float _wetEndTime = float.NegativeInfinity;
+        private float _dirtyEndTime = float.NegativeInfinity;
         private float _zipperTangleEndTime = float.NegativeInfinity;
         private float _tornEndTime = float.NegativeInfinity;
-        private float _nextTornTickTime;
+        private bool _isZipperTangleActive;
 
         private void Awake()
         {
@@ -35,26 +40,57 @@ namespace Adbagture.Player
             _combatStats = GetComponent<PlayerCombatStats>();
         }
 
-        private void Update()
+        private void OnEnable()
         {
-            _playerController.MoveSpeedMultiplier = Time.time < _wetEndTime ? _wetMoveSpeedMultiplier : 1f;
-            _combatStats.AttackSpeedMultiplier = Time.time < _zipperTangleEndTime ? _zipperTangleAttackSpeedMultiplier : 1f;
-
-            TickTorn();
+            RoomManager.Instance.OnRoomEntered += HandleRoomEntered;
         }
 
-        private void TickTorn()
+        private void OnDisable()
         {
-            if (Time.time >= _tornEndTime || Time.time < _nextTornTickTime)
+            if (RoomManager.Instance != null)
+            {
+                RoomManager.Instance.OnRoomEntered -= HandleRoomEntered;
+            }
+        }
+
+        private void Update()
+        {
+            _combatStats.AttackSpeedMultiplier = Time.time < _wetEndTime ? _wetAttackSpeedMultiplier : 1f;
+            _playerController.MoveSpeedMultiplier = Time.time < _dirtyEndTime ? _dirtyMoveSpeedMultiplier : 1f;
+
+            UpdateZipperTangle();
+        }
+
+        // 잠금/해제는 매 프레임이 아니라 "걸림 <-> 풀림" 전환 시점에 한 번만 일어나야 하므로
+        // _isZipperTangleActive로 경계를 감지함(매 프레임 LockRandomSlots를 부르면 안 됨).
+        private void UpdateZipperTangle()
+        {
+            bool isActiveNow = Time.time < _zipperTangleEndTime;
+
+            if (isActiveNow == _isZipperTangleActive)
             {
                 return;
             }
 
-            _nextTornTickTime = Time.time + _tornTickInterval;
+            _isZipperTangleActive = isActiveNow;
 
-            if (Random.value < _tornChancePerTick && FrontPocketManager.Instance.RemoveRandomItem())
+            if (!isActiveNow)
             {
-                Debug.Log("찢어짐 효과로 앞주머니 아이템이 사라짐");
+                CompartmentManager.Instance.UnlockAllSlots();
+            }
+        }
+
+        // 찢어짐(Torn)이 걸려있는 동안 새 방에 진입할 때마다 호출됨(RoomManager.OnRoomEntered 참고)
+        private void HandleRoomEntered()
+        {
+            if (Time.time >= _tornEndTime)
+            {
+                return;
+            }
+
+            if (FrontPocketManager.Instance.RemoveRandomItem())
+            {
+                Debug.Log("찢어짐 효과로 방 이동 중 앞주머니 아이템이 사라짐");
             }
         }
 
@@ -67,16 +103,23 @@ namespace Adbagture.Player
                     _wetEndTime = Time.time + _wetDuration;
                     break;
 
+                case StatusEffectType.Dirty:
+                    _dirtyEndTime = Time.time + _dirtyDuration;
+                    break;
+
                 case StatusEffectType.ZipperTangle:
+                    // 이미 걸려있는 도중 다시 걸리면 지속시간만 늘리고 잠긴 슬롯은 다시 뽑지 않음
+                    // (플레이 중 잠긴 칸이 매번 바뀌면 혼란스러우므로 "걸림 -> 걸림" 갱신은 그대로 유지).
+                    if (Time.time >= _zipperTangleEndTime)
+                    {
+                        int count = Random.Range(_zipperTangleLockedSlotCountMin, _zipperTangleLockedSlotCountMax + 1);
+                        CompartmentManager.Instance.LockRandomSlots(count);
+                        _isZipperTangleActive = true;
+                    }
                     _zipperTangleEndTime = Time.time + _zipperTangleDuration;
                     break;
 
                 case StatusEffectType.Torn:
-                    // 이미 걸려있는 도중 다시 걸리면 지속시간만 늘리고 틱 스케줄은 그대로 유지
-                    if (Time.time >= _tornEndTime)
-                    {
-                        _nextTornTickTime = Time.time + _tornTickInterval;
-                    }
                     _tornEndTime = Time.time + _tornDuration;
                     break;
             }
@@ -90,6 +133,7 @@ namespace Adbagture.Player
             float endTime = type switch
             {
                 StatusEffectType.Wet => _wetEndTime,
+                StatusEffectType.Dirty => _dirtyEndTime,
                 StatusEffectType.ZipperTangle => _zipperTangleEndTime,
                 StatusEffectType.Torn => _tornEndTime,
                 _ => float.NegativeInfinity
