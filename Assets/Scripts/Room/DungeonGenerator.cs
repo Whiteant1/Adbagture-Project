@@ -15,14 +15,18 @@ namespace Adbagture.Room
         [SerializeField] private RoomGenerationSettings _settings = new RoomGenerationSettings();
         [SerializeField] private RoomShapePrefabSet _startRoomPrefabs;
         [SerializeField] private RoomShapePrefabSet _normalRoomPrefabs;
-        [SerializeField] private RoomController _bossRoomPrefab;
+        [SerializeField, Tooltip("1층 보스방 프리팹")] private RoomController _floor1BossRoomPrefab;
+        [SerializeField, Tooltip("2층 보스방 프리팹")] private RoomController _floor2BossRoomPrefab;
+        [SerializeField, Tooltip("3층 보스방 프리팹")] private RoomController _floor3BossRoomPrefab;
+        [SerializeField, Tooltip("4층(마지막 층) 보스방 프리팹 - 아주 큰 고정 보스방. 이 층은 절차적 생성 대신 시작 방 + 이 보스방만 고정 스폰됨")]
+        private RoomController _floor4BossRoomPrefab;
         [SerializeField] private RoomController _tentRoomPrefab;
         [SerializeField] private Door _doorPrefab;
         [SerializeField] private PlayerController _player;
         [SerializeField] private GameObject _loadingScreen;
         [SerializeField] private float _minLoadingDuration = 1f;
-        [SerializeField, Tooltip("보스를 해치우고 계단으로 나가면 게임 클리어 처리되는 마지막 층 번호")]
-        private int _totalFloors = 5;
+        [SerializeField, Tooltip("보스를 해치우고 계단으로 나가면 게임 클리어 처리되는 마지막 층 번호(=4층, 시작 방+보스방만 고정 스폰되는 층)")]
+        private int _totalFloors = 4;
         [SerializeField, Tooltip("게임 클리어/게임 오버 공용 결과 패널 - 텍스트만 바꿔서 재사용")]
         private GameResultPanelUI _resultPanel;
         [SerializeField] private PlayerHealth _playerHealth;
@@ -111,7 +115,11 @@ namespace Adbagture.Room
         {
             ClearExistingDungeon();
 
-            Dictionary<Vector2Int, RoomNode> graph = RoomGraphGenerator.Generate(_settings);
+            // 마지막 층(_totalFloors, 기본 4층)은 절차적 그래프 생성 대신 시작 방 + 아주 큰 보스방 하나만
+            // 고정 배치한다(잡몹 방/텐트 없이 곧장 최종 보스로 진입하는 구조).
+            Dictionary<Vector2Int, RoomNode> graph = CurrentFloor >= _totalFloors
+                ? BuildFinalFloorGraph()
+                : RoomGraphGenerator.Generate(_settings);
             Dictionary<Vector2Int, RoomController> rooms = new Dictionary<Vector2Int, RoomController>();
             Dictionary<Vector2Int, List<Door>> doorsByRoom = new Dictionary<Vector2Int, List<Door>>();
             Vector2Int startRoomPosition = Vector2Int.zero;
@@ -212,14 +220,46 @@ namespace Adbagture.Room
             }
         }
 
+        // 시작 방 하나(North로 보스방과 연결)와 보스방 하나(South로 시작 방과 연결)만 있는 고정 그래프.
+        // RoomGraphGenerator의 절차적 생성을 거치지 않으므로 _settings(TargetRoomCount 등)는 무시된다.
+        private Dictionary<Vector2Int, RoomNode> BuildFinalFloorGraph()
+        {
+            Vector2Int startPosition = Vector2Int.zero;
+            Vector2Int bossPosition = startPosition + Direction.North.ToVector2Int();
+
+            RoomNode startNode = new RoomNode(startPosition, RoomType.Start);
+            RoomNode bossNode = new RoomNode(bossPosition, RoomType.Boss);
+            startNode.Connect(Direction.North);
+            bossNode.Connect(Direction.South);
+
+            return new Dictionary<Vector2Int, RoomNode>
+            {
+                { startPosition, startNode },
+                { bossPosition, bossNode }
+            };
+        }
+
         private RoomController GetPrefab(RoomType type, RoomShape shape)
         {
             switch (type)
             {
                 case RoomType.Start: return _startRoomPrefabs.GetRandomPrefab(shape);
-                case RoomType.Boss: return _bossRoomPrefab;
+                case RoomType.Boss: return GetBossRoomPrefab(CurrentFloor);
                 case RoomType.Tent: return _tentRoomPrefab;
                 default: return _normalRoomPrefabs.GetRandomPrefab(shape);
+            }
+        }
+
+        // 층마다 보스방 프리팹을 따로 지정할 수 있도록 층 번호로 분기. _totalFloors(마지막 층) 이후로는
+        // 값이 없으므로 마지막으로 설정된 4층 보스방 프리팹을 그대로 재사용한다.
+        private RoomController GetBossRoomPrefab(int floor)
+        {
+            switch (floor)
+            {
+                case 1: return _floor1BossRoomPrefab;
+                case 2: return _floor2BossRoomPrefab;
+                case 3: return _floor3BossRoomPrefab;
+                default: return _floor4BossRoomPrefab;
             }
         }
 

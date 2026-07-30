@@ -39,3 +39,12 @@
 | Panel_GameClear/Text_Clear | Screen Space | 500 × 200 | 화면 중앙 `(0, 0)`. `TextMeshProUGUI`, `GameResultPanelUI._titleText`에 연결됨. 기본 텍스트 "Clear"는 `Show("GAME CLEAR")`/`Show("GAME OVER")` 호출 시 코드가 덮어씀 |
 | Panel_GameClear/Button_MainMenu | Screen Space | 300 × 80 | 화면 중앙 `(0, -80)`. "메인 메뉴로", `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결 |
 
+## DungeonGenerator - 층별 보스방 프리팹 (신규)
+`DungeonGenerator`의 보스방 지정 방식이 공용 필드 하나(`_bossRoomPrefab`)에서 층별 필드 4개로 바뀜. 필드명이 바뀌어 기존에 인스펙터에 연결돼 있던 참조는 자동 이관되지 않으므로 반드시 재연결 필요.
+
+- [ ] `DungeonGenerator` 컴포넌트에서 `Floor 1 Boss Room Prefab`(`_floor1BossRoomPrefab`)에 기존 보스방 프리팹(이전 `_bossRoomPrefab`에 연결돼 있던 것) 연결
+- [ ] `Floor 2 Boss Room Prefab`(`_floor2BossRoomPrefab`)에 2층용 보스방 프리팹 연결(당장은 1층과 동일한 프리팹을 써도 됨)
+- [ ] `Floor 3 Boss Room Prefab`(`_floor3BossRoomPrefab`)에 3층용 보스방 프리팹 연결
+- [ ] `Floor 4 Boss Room Prefab`(`_floor4BossRoomPrefab`)에 4층(마지막 층) 전용의 아주 큰 보스방 프리팹 연결 - 이 층은 `RoomGraphGenerator`를 거치지 않고 시작 방 + 이 보스방 하나만 고정 스폰되므로, 프리팹 크기/문 소켓 위치가 다른 보스방과 달라도 무방함(문 소켓은 South 한쪽만 있으면 됨 - 위 "Room 프리팹 (DungeonGenerator)" 항목의 소켓 좌표 규격 참고)
+- [ ] `Total Floors`(`_totalFloors`)가 4로 설정돼 있는지 확인(기본값 변경됨 - 기존 5층 구성이었던 씬이라면 값이 5로 남아있을 수 있으므로 직접 확인)
+
