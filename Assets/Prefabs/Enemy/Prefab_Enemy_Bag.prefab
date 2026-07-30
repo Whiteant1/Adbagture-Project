@@ -284,7 +284,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 666a5d1eb84abb44b818b5c13d8a96be, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyBag
   _maxHealth: 50
   _moveSpeed: 2
@@ -294,7 +294,10 @@ MonoBehaviour:
   _attackRange: 6
   _attackInterval: 3
   _projectilePrefab: {fileID: 0}
-  _summonPrefabs: []
+  _summonPrefabs:
+  - {fileID: 8183468624593958618, guid: 06c040d012dae5c46b12e620163e4210, type: 3}
+  - {fileID: 6941895838670681772, guid: 8bc2aaa0a3952cb4a9662b98fffdd587, type: 3}
+  - {fileID: 6612811200207599103, guid: 5d7307c31e578244fb1192643c533ac4, type: 3}
   _summonSpawnRadius: 3
   _maxActiveSummons: 3
   _summonDamagePerTick: 1
