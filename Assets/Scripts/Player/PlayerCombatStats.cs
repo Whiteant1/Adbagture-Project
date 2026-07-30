@@ -1,10 +1,9 @@
 using UnityEngine;
-using Adbagture.Room;
 
 namespace Adbagture.Player
 {
-    // 플레이어의 전투 스탯(공격력/공속/치명타)을 관리. "다음 방 한정" 버프 아이템들이
-    // 모두 이 컴포넌트에 가산치를 더하고, RoomManager.OnRoomCleared가 발생하면 한 번에 초기화된다.
+    // 플레이어의 전투 스탯(공격력/공속/치명타)을 관리. 가위/분필 같은 영구 버프 아이템이 이 컴포넌트에
+    // 영구 가산치를 더함(다음 방 한정으로 초기화되던 예전 방식과 달리 방을 나가도 유지됨).
     public class PlayerCombatStats : MonoBehaviour
     {
         [SerializeField] private float _baseAttackPower = 5f;
@@ -12,49 +11,38 @@ namespace Adbagture.Player
         [SerializeField, Range(0f, 1f)] private float _baseCritChance = 0f;
         [SerializeField] private float _critDamageMultiplier = 2f;
 
-        private float _attackPowerBonus;
-        private float _attackSpeedBonus;
-        private float _critChanceBonus;
+        private float _permanentAttackPowerBonus;
+        private float _permanentAttackSpeedBonus;
 
         // ZipperTangle 등 공격속도 디버프가 적용하는 배율(PlayerStatusEffects가 매 프레임 갱신, 기본 1)
         public float AttackSpeedMultiplier { get; set; } = 1f;
 
-        public float AttackPower => _baseAttackPower + _attackPowerBonus;
-        public float AttacksPerSecond => Mathf.Max(0.01f, (_baseAttacksPerSecond + _attackSpeedBonus) * AttackSpeedMultiplier);
-        public float CritChance => Mathf.Clamp01(_baseCritChance + _critChanceBonus);
+        public float AttackPower => _baseAttackPower + _permanentAttackPowerBonus;
+        public float AttacksPerSecond => Mathf.Max(0.01f, (_baseAttacksPerSecond + _permanentAttackSpeedBonus) * AttackSpeedMultiplier);
+        public float CritChance => Mathf.Clamp01(_baseCritChance);
         public float CritDamageMultiplier => _critDamageMultiplier;
 
-        private void OnEnable()
+        // 분필(AttackPowerBuffItemData)이 호출 - 영구 적용, 방을 나가도 초기화되지 않음.
+        public void AddPermanentAttackPower(float amount)
         {
-            RoomManager.Instance.OnRoomCleared += ClearRoomBuffs;
+            _permanentAttackPowerBonus += amount;
+            Debug.Log($"공격력 영구 증가 +{amount} (총 {_permanentAttackPowerBonus})");
         }
 
-        private void OnDisable()
+        // 가위(AttackSpeedBuffItemData)가 호출 - 영구 적용, 방을 나가도 초기화되지 않음.
+        public void AddPermanentAttackSpeed(float amount)
         {
-            if (RoomManager.Instance != null)
-            {
-                RoomManager.Instance.OnRoomCleared -= ClearRoomBuffs;
-            }
+            _permanentAttackSpeedBonus += amount;
+            Debug.Log($"공격속도 영구 증가 +{amount} (총 {_permanentAttackSpeedBonus})");
         }
 
-        // 다음 방 한정 버프 아이템(아령/책/노트북/가위)이 호출. 방 클리어 시 자동으로 초기화됨
-        public void AddRoomBuff(float attackPower = 0f, float attackSpeed = 0f, float critChance = 0f)
-        {
-            _attackPowerBonus += attackPower;
-            _attackSpeedBonus += attackSpeed;
-            _critChanceBonus += critChance;
-
-            Debug.Log($"다음 방 한정 버프 적용 (공격력 +{attackPower}, 공속 +{attackSpeed}, 치명타확률 +{critChance})");
-        }
-
-        // StatusEffectBarUI 등이 "다음 방 한정" 버프가 걸려있는지 폴링해 아이콘 표시 여부를 판단할 때 사용.
+        // StatusEffectBarUI가 영구 버프를 얻었는지 폴링해 아이콘 표시 여부를 판단할 때 사용.
         public bool HasBuff(BuffType type)
         {
             return type switch
             {
-                BuffType.AttackPower => _attackPowerBonus > 0f,
-                BuffType.AttackSpeed => _attackSpeedBonus > 0f,
-                BuffType.CritChance => _critChanceBonus > 0f,
+                BuffType.AttackPower => _permanentAttackPowerBonus > 0f,
+                BuffType.AttackSpeed => _permanentAttackSpeedBonus > 0f,
                 _ => false
             };
         }
@@ -64,13 +52,6 @@ namespace Adbagture.Player
         {
             bool isCritical = Random.value < CritChance;
             return isCritical ? AttackPower * _critDamageMultiplier : AttackPower;
-        }
-
-        private void ClearRoomBuffs()
-        {
-            _attackPowerBonus = 0f;
-            _attackSpeedBonus = 0f;
-            _critChanceBonus = 0f;
         }
     }
 }

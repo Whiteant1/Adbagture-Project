@@ -26,6 +26,10 @@ namespace Adbagture.Player
         // Wet 등 이동속도 디버프가 적용하는 배율(PlayerStatusEffects가 매 프레임 갱신, 기본 1)
         public float MoveSpeedMultiplier { get; set; } = 1f;
 
+        // 시계(MoveSpeedBuffItemData) 등 아이템 이동속도 버프가 적용하는 배율(PlayerItemBuffs가 매 프레임
+        // 갱신, 기본 1) - 디버프 배율과 별도로 관리해 두 시스템이 서로의 값을 덮어쓰지 않고 곱해서 함께 적용됨.
+        public float ItemMoveSpeedMultiplier { get; set; } = 1f;
+
         private bool IsStiffened => Time.time < _stiffenEndTime;
 
         // 공격 등 경직(hitstun)을 유발하는 행동이 호출 - 이미 경직 중이면 더 늦게 끝나는 쪽으로만 갱신(중복 호출로 조기 해제되지 않도록)
@@ -85,7 +89,7 @@ namespace Adbagture.Player
                 return;
             }
 
-            Vector2 targetPosition = _rigidbody.position + _moveInput * (_moveSpeed * MoveSpeedMultiplier * Time.fixedDeltaTime);
+            Vector2 targetPosition = _rigidbody.position + _moveInput * (_moveSpeed * MoveSpeedMultiplier * ItemMoveSpeedMultiplier * Time.fixedDeltaTime);
             _rigidbody.MovePosition(targetPosition);
         }
     }

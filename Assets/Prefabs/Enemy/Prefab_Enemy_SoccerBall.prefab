@@ -196,7 +196,7 @@ MonoBehaviour:
   _maxHealth: 150
   _moveSpeed: 3
   _attackPower: 15
-  _dropItemData: {fileID: 0}
+  _dropItemData: {fileID: 11400000, guid: 3cf668fbe97d88d4091cd9821ee24d24, type: 2}
   _isBoss: 1
   _wanderDirectionChangeInterval: 2
   _skillCooldown: 4

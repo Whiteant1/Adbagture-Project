@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _itemIcon: {fileID: -1523318281028121762, guid: 472bd1f7d2ccf2b46af7fc56bdcfdd54, type: 3}
   _isStackable: 1
-  _healAmount: 5
+  _healAmount: 10

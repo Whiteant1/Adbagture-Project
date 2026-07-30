@@ -9,6 +9,7 @@ namespace Adbagture.Player
         [SerializeField] private float _maxHealth = 10f;
 
         private float _currentHealth;
+        private bool _hasShield;
 
         public float CurrentHealth => _currentHealth;
         public float MaxHealth => _maxHealth;
@@ -34,6 +35,14 @@ namespace Adbagture.Player
                 return;
             }
 
+            // 지우개(ShieldItemData)가 걸어둔 무효화 보호막 - 1회성으로 소모되고 이번 피해는 완전히 막음.
+            if (_hasShield)
+            {
+                _hasShield = false;
+                Debug.Log("보호막이 피해를 무효화함");
+                return;
+            }
+
             _currentHealth = Mathf.Max(0f, _currentHealth - amount);
             Debug.Log($"Player가 {amount} 피해를 받음 (남은 체력: {_currentHealth}/{_maxHealth})");
             OnHealthChanged?.Invoke();
@@ -50,6 +59,24 @@ namespace Adbagture.Player
             _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
             Debug.Log($"Player가 {amount} 체력을 회복함 (현재 체력: {_currentHealth}/{_maxHealth})");
             OnHealthChanged?.Invoke();
+        }
+
+        // 책(MaxHealthBuffItemData)이 호출 - 최대 체력을 영구히 늘리고, 늘어난 만큼 현재 체력도 함께 채움
+        // (최대 체력만 늘고 상대적으로 체력이 깎인 것처럼 보이지 않도록).
+        public void AddMaxHealth(float amount)
+        {
+            _maxHealth += amount;
+            _currentHealth += amount;
+            Debug.Log($"최대 체력 영구 증가 +{amount} (현재 {_currentHealth}/{_maxHealth})");
+            OnHealthChanged?.Invoke();
+        }
+
+        // 지우개(ShieldItemData)가 호출 - 다음 피해 1회를 완전히 무효화하는 보호막을 생성(이미 보호막이
+        // 있으면 그대로 유지, 중복 적용으로 스택되지 않음).
+        public void ActivateShield()
+        {
+            _hasShield = true;
+            Debug.Log("보호막 생성됨(다음 피해 1회 무효화)");
         }
     }
 }

@@ -9,9 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3c0d663bcd34ed293479eb956fad507, type: 3}
+  m_Script: {fileID: 11500000, guid: 24747a2403c647fcb90662278bbfc068, type: 3}
   m_Name: Scissors
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   _itemIcon: {fileID: -82096056055774207, guid: 6c3eb118a41be0f4fb97fe9bcf21b4b9, type: 3}
   _isStackable: 1
-  _critChanceBonus: 0.3
+  _displayName: "\uAC00\uC704"
+  _description: "\uACF5\uACA9 \uC18D\uB3C4 \uC18C\uB7C9 UP"
+  _attackSpeedBonus: 0.1

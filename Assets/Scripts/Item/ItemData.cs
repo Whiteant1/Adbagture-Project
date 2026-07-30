@@ -17,10 +17,13 @@ namespace Adbagture.Item
         public string DisplayName => string.IsNullOrEmpty(_displayName) ? name : _displayName;
         public string Description => _description;
 
-        // 앞주머니 단축키로 사용했을 때의 동작. 기본은 로그만 남기고 실제 효과는 없음, 아이템별로 오버라이드해서 구현
-        public virtual void Use(PlayerController player)
+        // 앞주머니 단축키로 사용했을 때의 동작. 반환값은 실제로 효과가 적용됐는지 여부 - 쿨타임 중이라
+        // 발동에 실패한 경우 등은 false를 반환해야 FrontPocketManager.UseSlot이 아이템을 소비하지 않음.
+        // 기본은 로그만 남기고 항상 성공(true) 처리, 아이템별로 오버라이드해서 실제 효과 구현.
+        public virtual bool Use(PlayerController player)
         {
             Debug.Log($"{name} 아이템을 사용함");
+            return true;
         }
     }
 }

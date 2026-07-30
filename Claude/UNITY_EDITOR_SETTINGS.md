@@ -104,6 +104,17 @@ Scissors의 공격 범위가 원형에서 그웬(LoL) Q처럼 플레이어를 �
 - [ ] `EnemyScissors`의 `Attack Range`/`Telegraph Prefab`(위 새 부채꼴 프리팹)/`Attack Area Scale`(부채꼴 크기·비율) 연결 및 조정 - 부채꼴이 넓을수록(각도) 스프라이트 자체를 넓게 그려야 함(코드에는 별도 각도 파라미터가 없고 스프라이트/Collider2D 모양 자체가 곧 판정 범위)
 - [ ] 회전축 확인 - 몬스터 자신의 자식으로 생성되므로 몬스터 프리팹 자체가 회전돼 있으면(현재는 없음) 부채꼴 방향이 그만큼 같이 틀어짐
 
+## 아이템 효과 전면 개편 (수정) - 필수 작업 있음
+"다음 방 한정" 버프를 전부 영구/시간제한(쿨타임 포함) 방식으로 바꾸고, 몬스터별 드롭 아이템 효과를
+전면 재배정함. `Claude/Analysis.md`의 `ItemData` 항목에 아이템별 효과 표가 정리돼 있음.
+
+- [ ] **(필수) Player GameObject에 `PlayerItemBuffs` 컴포넌트 추가** - `PlayerAttack`이 이제 이 컴포넌트를 `[RequireComponent]`로 요구하고 매 공격마다 `GetComponent`로 읽어옴. 씬에 미리 붙어있지 않으면 공격 시 `NullReferenceException` 발생(Unity가 스크립트 재컴파일 시 자동으로 추가해줬을 수도 있으니 Player 인스펙터에서 먼저 확인)
+- [ ] `Assets/ScriptableObjects/Items/Chalk.asset`/`SoccerBall.asset`/`Eraser.asset`/`Clock.asset`(전부 신규 생성됨) - `Item Icon` 필드가 비어있으니 아이콘 스프라이트 연결 필요
+- [ ] `Book.asset`(이제 `MaxHealthBuffItemData`)/`Scissors.asset`(이제 `AttackSpeedBuffItemData`)은 컴포넌트 타입이 바뀌었으니 인스펙터에서 필드가 의도대로 보이는지 확인(`Display Name`/`Description`은 그대로 유지됨)
+- [ ] 각 아이템의 수치(공격력/공속/최대체력 증가량, 사거리/이동속도 %, 지속시간, 쿨타임)는 전부 기본값 - 실제 밸런스에 맞게 조정
+- [ ] `StatusEffectBarUI._buffIconEntries`에 `CritChance`(Type 2) 항목이 남아있다면 이제 어떤 아이템도 치명타 버프를 안 주므로 영원히 안 뜨는 죽은 항목임 - 정리하려면 배열에서 제거(선택 사항, 방치해도 문제는 없음)
+- [ ] 소환수(EnemyBag이 소환하는 몬스터)도 위 4개 신규 아이템을 드롭하게 됨 - 의도한 대로인지 확인(원치 않으면 소환수 프리팹만 별도로 `_dropItemData`를 비우는 것은 구조상 불가능 - 같은 프리팹을 그대로 소환하므로. 필요하면 코드로 소환수 드롭을 막는 처리 요청)
+
 ## 원거리 몬스터 사거리 판정 반응속도 (수정)
 `RangedEnemy`(Clock/ProteinScoop/Laptop/Chalk/Book/Bag 등 모든 원거리 몬스터)의 사거리 경계에서
 Chase↔Retreat가 너무 예민하게(매 틱) 뒤바뀌던 문제를 완화하는 `Range Decision Interval`(신규,

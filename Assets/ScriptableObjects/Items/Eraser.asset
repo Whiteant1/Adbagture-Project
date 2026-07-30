@@ -9,9 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24747a2403c647fcb90662278bbfc068, type: 3}
-  m_Name: Laptop
+  m_Script: {fileID: 11500000, guid: 9bb147d2a1b2084f8f0165d0c265c544, type: 3}
+  m_Name: Eraser
   m_EditorClassIdentifier:
   _itemIcon: {fileID: 0}
   _isStackable: 1
-  _attackSpeedBonus: 2
+  _displayName: "지우개"
+  _description: "1회 무효화 보호막 생성\n(쿨타임 30초)"
+  _cooldown: 30

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Adbagture.Player
 {
-    [RequireComponent(typeof(PlayerCombatStats), typeof(PlayerController))]
+    [RequireComponent(typeof(PlayerCombatStats), typeof(PlayerController), typeof(PlayerItemBuffs))]
     public class PlayerAttack : MonoBehaviour
     {
         [SerializeField] private InputActionReference _attackAction;
@@ -17,12 +17,14 @@ namespace Adbagture.Player
 
         private PlayerCombatStats _combatStats;
         private PlayerController _playerController;
+        private PlayerItemBuffs _itemBuffs;
         private float _nextAttackTime;
 
         private void Awake()
         {
             _combatStats = GetComponent<PlayerCombatStats>();
             _playerController = GetComponent<PlayerController>();
+            _itemBuffs = GetComponent<PlayerItemBuffs>();
 
             if (_camera == null)
             {
@@ -73,7 +75,8 @@ namespace Adbagture.Player
         {
             float damage = _combatStats.RollDamage();
             float halfAngle = _attackAngle * 0.5f;
-            Collider2D[] candidates = Physics2D.OverlapCircleAll(origin, _attackRange);
+            // 축구공(AttackRangeBuffItemData) 버프가 걸려있으면 그동안 사거리가 배율만큼 늘어남(기본 1배)
+            Collider2D[] candidates = Physics2D.OverlapCircleAll(origin, _attackRange * _itemBuffs.AttackRangeMultiplier);
 
             foreach (Collider2D candidate in candidates)
             {

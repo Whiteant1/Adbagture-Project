@@ -9,10 +9,11 @@ namespace Adbagture.Item
     {
         [SerializeField] private float _healAmount = 5f;
 
-        public override void Use(PlayerController player)
+        public override bool Use(PlayerController player)
         {
             base.Use(player);
             player.GetComponent<PlayerHealth>().Heal(_healAmount);
+            return true;
         }
     }
 }
