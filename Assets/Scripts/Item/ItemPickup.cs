@@ -62,7 +62,8 @@ namespace Adbagture.Item
             StartCoroutine(SuckIntoBag(player.transform));
         }
 
-        // 기본은 Compartment로 이동하지만, 스택 가능한 아이템이 앞주머니에 이미 있으면(자리 있는 스택) 앞주머니로 먼저 채움
+        // 기본은 Compartment(메인 인벤토리)로 이동하지만, 스택 가능한 아이템이 앞주머니에 이미 있으면(자리 있는 스택)
+        // 앞주머니로 먼저 채움. Compartment가 가득 차 있으면 앞주머니 빈 칸에 대신 채우고, 둘 다 꽉 찼으면 습득 실패(false).
         private bool AddToStorage(ItemData item)
         {
             if (item.IsStackable && FrontPocketManager.Instance.HasAvailableStack(item))
@@ -70,7 +71,12 @@ namespace Adbagture.Item
                 return FrontPocketManager.Instance.AddItem(item);
             }
 
-            return CompartmentManager.Instance.AddItem(item);
+            if (CompartmentManager.Instance.AddItem(item))
+            {
+                return true;
+            }
+
+            return FrontPocketManager.Instance.AddItem(item);
         }
 
         // 아이템이 플레이어(가방) 쪽으로 빨려들어가듯 가속하며 축소되는 연출(ease-in)

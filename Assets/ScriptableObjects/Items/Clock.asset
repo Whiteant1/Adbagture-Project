@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Clock
   m_EditorClassIdentifier: 
   _itemIcon: {fileID: 3954574223110615365, guid: a16b0eb34f73fde4cbd0663aa7308d8b, type: 3}
-  _isStackable: 1
+  _isStackable: 0
   _displayName: "\uC2DC\uACC4"
   _description: "\uC774\uB3D9 \uC18D\uB3C4 +30%\n(\uC9C0\uC18D \uC2DC\uAC04 1\uBD84,
     \uCFE8\uD0C0\uC784 2\uBD84)"

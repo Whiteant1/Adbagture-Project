@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WaterBottle_Yellow
   m_EditorClassIdentifier: 
   _itemIcon: {fileID: -1523318281028121762, guid: 472bd1f7d2ccf2b46af7fc56bdcfdd54, type: 3}
-  _isStackable: 1
+  _isStackable: 0
   _displayName: "\uB178\uB780 \uBB3C\uD1B5"
   _description: "\uCCB4\uB825 \uD68C\uBCF5 +10"
   _healAmount: 10

@@ -61,10 +61,11 @@ namespace Adbagture.Player
             OnHealthChanged?.Invoke();
         }
 
-        // 책(MaxHealthBuffItemData)이 호출 - 최대 체력만 영구히 늘리고 현재 체력은 그대로 둠(자동 회복 없음).
+        // 책(MaxHealthBuffItemData)이 호출 - 최대 체력을 영구히 늘리고, 현재 체력도 늘어난 만큼만 회복(풀회복 아님).
         public void AddMaxHealth(float amount)
         {
             _maxHealth += amount;
+            _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
             Debug.Log($"최대 체력 영구 증가 +{amount} (현재 {_currentHealth}/{_maxHealth})");
             OnHealthChanged?.Invoke();
         }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Eraser
   m_EditorClassIdentifier: 
   _itemIcon: {fileID: 3912569919821189808, guid: 9bdee6c9102df574f9f6ac12108647fe, type: 3}
-  _isStackable: 1
+  _isStackable: 0
   _displayName: "\uC9C0\uC6B0\uAC1C"
   _description: "1\uD68C \uBB34\uD6A8\uD654 \uBCF4\uD638\uB9C9 \uC0DD\uC131\n(\uCFE8\uD0C0\uC784
     30\uCD08)"

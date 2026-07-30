@@ -56,6 +56,16 @@
 - [ ] `Icon Entries`/`Buff Icon Entries` 배열의 각 항목(총 6개: 디버프 3 + 버프 3)에 `Display Name`/`Description` 채워넣기 - 아이템 툴팁처럼 마우스를 올리면 표시됨(비워두면 아무것도 안 뜸, 아이콘은 그대로 보임)
 - [ ] `Prefab_StatusEffectIcon`의 아이콘 `Image`(또는 슬롯 배경)에 `Raycast Target`이 켜져 있는지 확인 - 꺼져 있으면 마우스 호버 이벤트 자체가 안 잡혀 툴팁이 안 뜸(`Prefab_ItemSlot`과 동일한 요구사항)
 
+## 지속시간 아이템 버프 아이콘(축구공/시계) (신규)
+축구공(공격 사거리 +20%, 1분 지속)/시계(이동 속도 +30%, 1분 지속)는 "다음 방 한정" 버프(아령/책/가위)와 달리
+실제 초 단위로 풀리는 지속시간 버프라서, 디버프 아이콘과 동일하게 카운트다운이 함께 표시되도록 별도 배열로
+추가함(`BuffType`에 `AttackRange`/`MoveSpeed` 추가, `PlayerItemBuffs.GetRemainingDuration` 신규, 코드 반영 완료).
+
+- [ ] **(필수)** 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Item Buffs`(`_itemBuffs`)에 Player의 `PlayerItemBuffs` 컴포넌트 연결(새로 생긴 필드, 비워두면 이 두 아이콘이 영원히 안 뜸)
+- [ ] **(필수)** `Timed Buff Icon Entries`(`_timedBuffIconEntries`) 배열에 2개 등록: `AttackRange`→축구공 아이콘, `MoveSpeed`→시계 아이콘(기존 `Buff Icon Entries`와는 별개의 배열이니 헷갈리지 않게 주의)
+- [ ] 두 항목 모두 `Display Name`/`Description`을 채워넣으면 마우스 호버 시 툴팁으로 표시됨(SoccerBall.asset/Clock.asset의 `_displayName`/`_description`과 같은 문구 사용 권장)
+- [ ] 이 아이콘들은 `Icon Entries`(디버프)와 동일하게 카운트다운 텍스트가 자동으로 표시되므로 별도 설정 불필요(`Buff Icon Entries`처럼 숨겨지지 않음)
+
 ## 아이템 툴팁 (신규)
 아이템 슬롯(Compartment/FrontPocket 공용, `Prefab_ItemSlot`)에 마우스를 올리면 이름/설명을 보여주는 툴팁.
 텍스트는 `ItemData` 에셋(SO) 자체에 직접 적어넣는 방식.
@@ -103,6 +113,16 @@ Scissors의 공격 범위가 원형에서 그웬(LoL) Q처럼 플레이어를 �
 - [ ] Scissors 전용 부채꼴 장판 프리팹 제작 - 스프라이트와 `Collider2D`(Polygon 권장) 모두 부채꼴 모양으로, **기준(0도) 방향이 반드시 위쪽(+Y)을 향하도록** 그릴 것(다른 Room 프리팹의 문 방향과 동일한 관례 - 코드가 이 기준으로 실제 플레이어 방향만큼 회전시킴). 좌우 대칭이어야 회전 시 어색하지 않음
 - [ ] `EnemyScissors`의 `Attack Range`/`Telegraph Prefab`(위 새 부채꼴 프리팹)/`Attack Area Scale`(부채꼴 크기·비율) 연결 및 조정 - 부채꼴이 넓을수록(각도) 스프라이트 자체를 넓게 그려야 함(코드에는 별도 각도 파라미터가 없고 스프라이트/Collider2D 모양 자체가 곧 판정 범위)
 - [ ] 회전축 확인 - 몬스터 자신의 자식으로 생성되므로 몬스터 프리팹 자체가 회전돼 있으면(현재는 없음) 부채꼴 방향이 그만큼 같이 틀어짐
+
+## 앞주머니 6번 슬롯 - 아이템 안 들어가고 단축키도 없던 문제 (수정) - 필수 작업 있음
+`FrontPocketGridUI._slotCount`(6)와 `FrontPocketManager._capacity`(5로 남아있었음)가 어긋나 있어서
+UI엔 6칸이 보이는데 실제 데이터 슬롯은 5개뿐이었음(`_capacity`를 6으로 수정 완료). 거기에 더해
+숫자키 6번 단축키(`HotbarSlot6`) 자체가 입력 액션에 아예 없었음 - `InputSystem_Actions.inputactions`에
+추가해뒀음(코드는 반영 완료).
+
+- [ ] **(필수)** `InputSystem_Actions` 애셋을 에디터에서 한 번 열어(또는 그냥 포커스만 줘도) 재임포트되게 하여 `HotbarSlot6` 액션이 실제로 생성됐는지 확인
+- [ ] **(필수)** Player의 `PlayerHotbar._slotActions` 배열에 새로 생긴 `HotbarSlot6` 액션을 6번째 항목으로 드래그해서 연결 - 코드로 GUID 참조까지는 안전하게 못 넣어서 직접 연결 필요(안 하면 6번 키를 눌러도 반응 없음)
+- [ ] `FrontPocketManager._capacity`(6)/`FrontPocketGridUI._slotCount`(6)가 계속 같은 값으로 유지되는지 확인 - 앞으로 슬롯 개수를 바꿀 때는 이 두 값을 항상 같이 바꿔야 함(각각 독립된 컴포넌트라 자동으로 맞춰지지 않음)
 
 ## Player 체력바 수치 표시 (신규) - 필수 작업 있음
 `PlayerHealthBarUI`가 이제 `fillAmount`뿐 아니라 "현재체력/최대체력" 텍스트도 갱신함.

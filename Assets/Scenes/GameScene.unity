@@ -2107,6 +2107,7 @@ MonoBehaviour:
   - {fileID: 6219615589358692062, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   - {fileID: 749425134429820528, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   - {fileID: 3188465829145592364, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  - {fileID: -1232636642344908636, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &1040371813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2408,7 +2409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b828f97e9c56442979f688c2302f7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Item.FrontPocketManager
-  _capacity: 5
+  _capacity: 6
   _maxStackCount: 99
 --- !u!4 &1217461483
 Transform:

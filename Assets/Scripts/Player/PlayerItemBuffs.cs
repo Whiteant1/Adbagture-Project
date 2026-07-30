@@ -43,5 +43,18 @@ namespace Adbagture.Player
             _moveSpeedMultiplierValue = multiplier;
             _moveSpeedEndTime = Time.time + duration;
         }
+
+        // StatusEffectBarUI가 아이콘 카운트다운 표시에 사용 - PlayerStatusEffects.GetRemainingDuration과 동일한 관례
+        public float GetRemainingDuration(BuffType type)
+        {
+            float endTime = type switch
+            {
+                BuffType.AttackRange => _attackRangeEndTime,
+                BuffType.MoveSpeed => _moveSpeedEndTime,
+                _ => float.NegativeInfinity
+            };
+
+            return Mathf.Max(0f, endTime - Time.time);
+        }
     }
 }

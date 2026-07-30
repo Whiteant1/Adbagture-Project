@@ -30,14 +30,18 @@ namespace Adbagture.UI
 
         [SerializeField] private PlayerStatusEffects _statusEffects;
         [SerializeField] private PlayerCombatStats _combatStats;
+        [SerializeField] private PlayerItemBuffs _itemBuffs;
         [SerializeField] private StatusEffectIconUI _iconPrefab;
         [SerializeField] private Transform _iconParent;
         [SerializeField] private IconEntry[] _iconEntries;
         [SerializeField, Tooltip("아이템으로 얻는 '다음 방 한정' 버프(아령/책·노트북/가위)도 디버프와 같은 영역에 아이콘으로 표시")]
         private BuffIconEntry[] _buffIconEntries;
+        [SerializeField, Tooltip("지속시간이 있는 아이템 버프(축구공/시계)도 디버프와 같은 영역에 카운트다운과 함께 아이콘으로 표시")]
+        private BuffIconEntry[] _timedBuffIconEntries;
 
         private readonly Dictionary<StatusEffectType, StatusEffectIconUI> _activeIcons = new Dictionary<StatusEffectType, StatusEffectIconUI>();
         private readonly Dictionary<BuffType, StatusEffectIconUI> _activeBuffIcons = new Dictionary<BuffType, StatusEffectIconUI>();
+        private readonly Dictionary<BuffType, StatusEffectIconUI> _activeTimedBuffIcons = new Dictionary<BuffType, StatusEffectIconUI>();
 
         private void Update()
         {
@@ -83,6 +87,30 @@ namespace Adbagture.UI
                 {
                     Destroy(icon.gameObject);
                     _activeBuffIcons.Remove(entry.Type);
+                }
+            }
+
+            foreach (BuffIconEntry entry in _timedBuffIconEntries)
+            {
+                // 축구공/시계는 실제 초 단위로 풀리는 지속시간 버프이므로 디버프와 동일하게 카운트다운 표시.
+                float remaining = _itemBuffs.GetRemainingDuration(entry.Type);
+
+                if (remaining > 0f)
+                {
+                    if (!_activeTimedBuffIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
+                    {
+                        icon = Instantiate(_iconPrefab, _iconParent);
+                        icon.SetIcon(entry.Icon);
+                        icon.SetTooltip(entry.DisplayName, entry.Description);
+                        _activeTimedBuffIcons[entry.Type] = icon;
+                    }
+
+                    icon.SetRemainingTime(remaining);
+                }
+                else if (_activeTimedBuffIcons.TryGetValue(entry.Type, out StatusEffectIconUI icon))
+                {
+                    Destroy(icon.gameObject);
+                    _activeTimedBuffIcons.Remove(entry.Type);
                 }
             }
         }
