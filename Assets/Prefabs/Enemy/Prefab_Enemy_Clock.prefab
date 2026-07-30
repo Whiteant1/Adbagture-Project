@@ -286,7 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e1518cb2af091489cf51e2f5ee5972, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyClock
-  _maxHealth: 200
+  _maxHealth: 150
   _moveSpeed: 2
   _attackPower: 1
   _dropItemData: {fileID: 0}

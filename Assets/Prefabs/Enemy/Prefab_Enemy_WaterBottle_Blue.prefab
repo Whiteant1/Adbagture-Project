@@ -179,14 +179,14 @@ MonoBehaviour:
   _attackRange: 5
   _attackAreaScale: {x: 9, y: 9}
   _telegraphDuration: 1
-  _attackInterval: 1.5
+  _attackInterval: 3
   _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
   _puddlePrefab: {fileID: 418207975260988301, guid: 167e4a7f14534834ebb684064c670bf1, type: 3}
   _puddleScale: {x: 10, y: 35}
   _puddleGrowthDuration: 1
   _puddleDamagePerTick: 1
   _puddleTickInterval: 1
-  _puddleDuration: 10
+  _puddleDuration: 6
 --- !u!95 &211617128507890780
 Animator:
   serializedVersion: 7

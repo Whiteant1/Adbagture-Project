@@ -193,7 +193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a491f245695d3af83772cd527be93ddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemySoccerBall
-  _maxHealth: 200
+  _maxHealth: 150
   _moveSpeed: 2
   _attackPower: 1
   _dropItemData: {fileID: 0}
