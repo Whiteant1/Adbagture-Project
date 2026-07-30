@@ -52,6 +52,8 @@
 - [ ] 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Combat Stats`(`_combatStats`)에 Player의 `PlayerCombatStats` 컴포넌트 연결(기존 `Status Effects` 필드 바로 아래에 새로 생김)
 - [ ] `Buff Icon Entries`(`_buffIconEntries`) 배열에 3개 등록: `AttackPower`→아령 관련 아이콘, `AttackSpeed`→책/노트북 관련 아이콘, `CritChance`→가위 관련 아이콘(기존 `Icon Entries`와 나란히 있는 별도 배열, 헷갈리지 않게 주의)
 - [ ] 버프 아이콘은 초 단위 카운트다운이 없고(방을 클리어해야 사라짐) 잔여시간 텍스트가 자동으로 숨겨지므로 별도 설정 불필요
+- [ ] `Icon Entries`/`Buff Icon Entries` 배열의 각 항목(총 6개: 디버프 3 + 버프 3)에 `Display Name`/`Description` 채워넣기 - 아이템 툴팁처럼 마우스를 올리면 표시됨(비워두면 아무것도 안 뜸, 아이콘은 그대로 보임)
+- [ ] `Prefab_StatusEffectIcon`의 아이콘 `Image`(또는 슬롯 배경)에 `Raycast Target`이 켜져 있는지 확인 - 꺼져 있으면 마우스 호버 이벤트 자체가 안 잡혀 툴팁이 안 뜸(`Prefab_ItemSlot`과 동일한 요구사항)
 
 ## 아이템 툴팁 (신규)
 아이템 슬롯(Compartment/FrontPocket 공용, `Prefab_ItemSlot`)에 마우스를 올리면 이름/설명을 보여주는 툴팁.

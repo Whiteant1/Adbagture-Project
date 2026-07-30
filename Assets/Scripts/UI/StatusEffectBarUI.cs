@@ -15,6 +15,8 @@ namespace Adbagture.UI
         {
             public StatusEffectType Type;
             public Sprite Icon;
+            public string DisplayName;
+            [TextArea] public string Description;
         }
 
         [Serializable]
@@ -22,6 +24,8 @@ namespace Adbagture.UI
         {
             public BuffType Type;
             public Sprite Icon;
+            public string DisplayName;
+            [TextArea] public string Description;
         }
 
         [SerializeField] private PlayerStatusEffects _statusEffects;
@@ -47,6 +51,7 @@ namespace Adbagture.UI
                     {
                         icon = Instantiate(_iconPrefab, _iconParent);
                         icon.SetIcon(entry.Icon);
+                        icon.SetTooltip(entry.DisplayName, entry.Description);
                         _activeIcons[entry.Type] = icon;
                     }
 
@@ -69,6 +74,7 @@ namespace Adbagture.UI
                     {
                         StatusEffectIconUI icon = Instantiate(_iconPrefab, _iconParent);
                         icon.SetIcon(entry.Icon);
+                        icon.SetTooltip(entry.DisplayName, entry.Description);
                         icon.HideRemainingTime();
                         _activeBuffIcons[entry.Type] = icon;
                     }
