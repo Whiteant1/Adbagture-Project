@@ -129,13 +129,13 @@ TextureImporter:
       name: Fan-shaped_Indicator_60degree_0
       rect:
         serializedVersion: 2
-        x: 2
+        x: 0
         y: 0
-        width: 30
+        width: 32
         height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      alignment: 9
+      pivot: {x: 0.09, y: 0.56}
+      border: {x: 32, y: 32, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1f65c37bae9b5dc4bb445fcd1a1f563c
     internalID: 0
     vertices: []
     indices: 

@@ -182,7 +182,7 @@ MonoBehaviour:
   _attackAreaScale: {x: 9, y: 9}
   _telegraphDuration: 1
   _attackInterval: 1.5
-  _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
+  _telegraphPrefab: {fileID: 418207975260988301, guid: 0abfd7f01fab43142ac2945ea5f0ddb7, type: 3}
   _tornDebuffChance: 0.5
   _spriteBaseAngle: 215
 --- !u!95 &1263904764675493562
