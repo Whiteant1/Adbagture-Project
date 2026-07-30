@@ -84,6 +84,7 @@ namespace Adbagture.UI
             _dragGhost = ghostObject.GetComponent<Image>();
             _dragGhost.sprite = _iconImage.sprite;
             _dragGhost.raycastTarget = false;
+            _dragGhost.preserveAspect = true;
             _dragGhost.rectTransform.sizeDelta = _iconImage.rectTransform.sizeDelta;
 
             UpdateGhostPosition(eventData);

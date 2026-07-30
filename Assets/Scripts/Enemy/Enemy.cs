@@ -15,6 +15,8 @@ namespace Adbagture.Enemy
         [SerializeField] protected float _moveSpeed = 2f;
         [SerializeField] protected float _attackPower = 1f;
         [SerializeField] protected ItemData _dropItemData;
+        [SerializeField, Range(0f, 1f), Tooltip("처치 시 _dropItemData를 드랍할 확률(0~1). 1이면 항상 드랍, 0이면 드랍 안 함")]
+        protected float _dropChance = 1f;
         [SerializeField, Tooltip("체크하면 EnemyManager가 일반 몬스터용이 아닌 보스 전용 체력바 프리팹으로 생성함")]
         private bool _isBoss;
 
@@ -82,7 +84,7 @@ namespace Adbagture.Enemy
         {
             Debug.Log($"{name} 처치됨");
 
-            if (_dropItemData != null)
+            if (_dropItemData != null && UnityEngine.Random.value < _dropChance)
             {
                 ItemManager.Instance.SpawnItemPickup(_dropItemData, transform.position);
             }
