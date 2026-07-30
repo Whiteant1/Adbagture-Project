@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: d730e297b5dd46e42ab5e126a0cbfb83
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 108020495375758989
+    second: bossrucksack_southwestspit_0
+  - first:
+      213: -3675316575350268917
+    second: bossrucksack_southwestspit_1
+  - first:
+      213: 2946099604824842776
+    second: bossrucksack_southwestspit_2
+  - first:
+      213: -4228172170951454996
+    second: bossrucksack_southwestspit_3
+  - first:
+      213: -7740278928994398709
+    second: bossrucksack_southwestspit_4
+  - first:
+      213: 1115871506027488424
+    second: bossrucksack_southwestspit_5
+  - first:
+      213: -1342251874997471300
+    second: bossrucksack_southwestspit_6
+  - first:
+      213: -4880146932725308461
+    second: bossrucksack_southwestspit_7
+  - first:
+      213: -5513951187385583910
+    second: bossrucksack_southwestspit_8
+  - first:
+      213: 3726553088733264048
+    second: bossrucksack_southwestspit_9
+  - first:
+      213: -4721539920845764838
+    second: bossrucksack_southwestspit_10
+  - first:
+      213: 1072740092175904526
+    second: bossrucksack_southwestspit_11
+  - first:
+      213: 5741856696874701784
+    second: bossrucksack_southwestspit_12
+  - first:
+      213: -7886068259154625791
+    second: bossrucksack_southwestspit_13
+  - first:
+      213: 4904691041383668703
+    second: bossrucksack_southwestspit_14
+  - first:
+      213: -2916800106145269652
+    second: bossrucksack_southwestspit_15
+  - first:
+      213: -598168491336329315
+    second: bossrucksack_southwestspit_16
+  - first:
+      213: 5395225439669864637
+    second: bossrucksack_southwestspit_17
+  - first:
+      213: 1951677810396688661
+    second: bossrucksack_southwestspit_18
+  - first:
+      213: 6366944616755062458
+    second: bossrucksack_southwestspit_19
+  - first:
+      213: 2015637742977306370
+    second: bossrucksack_southwestspit_20
+  - first:
+      213: 4026729218961657089
+    second: bossrucksack_southwestspit_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 2
+        width: 76
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8675577114cf7100800000000000000
+      internalID: 108020495375758989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_1
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 2
+        width: 76
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c54212c07aefcc0800000000000000
+      internalID: -3675316575350268917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_2
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 2
+        width: 98
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812e0824bf5a2e820800000000000000
+      internalID: 2946099604824842776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_3
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 2
+        width: 110
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee0f35ffc38255c0800000000000000
+      internalID: -4228172170951454996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_4
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 0
+        width: 112
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e09d6e251059490800000000000000
+      internalID: -7740278928994398709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 119
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4afbbf83f5c7f00800000000000000
+      internalID: 1115871506027488424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_6
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 66
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb77caff70d5f5de0800000000000000
+      internalID: -1342251874997471300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_7
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 0
+        width: 118
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d32237883c364cb0800000000000000
+      internalID: -4880146932725308461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_8
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 0
+        width: 116
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6f907fb928a73b0800000000000000
+      internalID: -5513951187385583910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_9
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 0
+        width: 140
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b8b4924a4067b330800000000000000
+      internalID: 3726553088733264048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_10
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 47
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1789213578b97eb0800000000000000
+      internalID: -4721539920845764838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_11
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 41
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0fe6722e6323ee00800000000000000
+      internalID: 1072740092175904526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_12
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 42
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d31a608e3c2faf40800000000000000
+      internalID: 5741856696874701784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_13
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 28
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bfa9253be0f8290800000000000000
+      internalID: -7886068259154625791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_14
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 9
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdbd6b61486f01440800000000000000
+      internalID: 4904691041383668703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_15
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 30
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68b360e1c17587d0800000000000000
+      internalID: -2916800106145269652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_16
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 20
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9711162de0e2b7f0800000000000000
+      internalID: -598168491336329315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_17
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 8
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db84ca6c3f0bfda40800000000000000
+      internalID: 5395225439669864637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_18
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 17
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511f4bcc0a0c51b10800000000000000
+      internalID: 1951677810396688661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_19
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 0
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6654a356eeb5850800000000000000
+      internalID: 6366944616755062458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_20
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 0
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f480219dbf8fb10800000000000000
+      internalID: 2015637742977306370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bossrucksack_southwestspit_21
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 5
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d45eed3e0d1e730800000000000000
+      internalID: 4026729218961657089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bossrucksack_southwestspit_0: 108020495375758989
+      bossrucksack_southwestspit_1: -3675316575350268917
+      bossrucksack_southwestspit_10: -4721539920845764838
+      bossrucksack_southwestspit_11: 1072740092175904526
+      bossrucksack_southwestspit_12: 5741856696874701784
+      bossrucksack_southwestspit_13: -7886068259154625791
+      bossrucksack_southwestspit_14: 4904691041383668703
+      bossrucksack_southwestspit_15: -2916800106145269652
+      bossrucksack_southwestspit_16: -598168491336329315
+      bossrucksack_southwestspit_17: 5395225439669864637
+      bossrucksack_southwestspit_18: 1951677810396688661
+      bossrucksack_southwestspit_19: 6366944616755062458
+      bossrucksack_southwestspit_2: 2946099604824842776
+      bossrucksack_southwestspit_20: 2015637742977306370
+      bossrucksack_southwestspit_21: 4026729218961657089
+      bossrucksack_southwestspit_3: -4228172170951454996
+      bossrucksack_southwestspit_4: -7740278928994398709
+      bossrucksack_southwestspit_5: 1115871506027488424
+      bossrucksack_southwestspit_6: -1342251874997471300
+      bossrucksack_southwestspit_7: -4880146932725308461
+      bossrucksack_southwestspit_8: -5513951187385583910
+      bossrucksack_southwestspit_9: 3726553088733264048
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
