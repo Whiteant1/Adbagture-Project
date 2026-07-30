@@ -238,12 +238,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.RoomController
   _doors: []
   _enemySpawnPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 6830919345277068762}
+  - {fileID: 4197474807437950469}
+  - {fileID: 5115460474798398167}
+  - {fileID: 8391476170150235387}
+  - {fileID: 5593837418506276670}
   _floorVisual: {fileID: 6304380168005220769}
   _stairs: {fileID: 0}
 --- !u!1 &6558594346814170524
@@ -5644,6 +5643,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
   m_PrefabInstance: {fileID: 251307294048931047}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8391476170150235387 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8577195353419644956, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+  m_PrefabInstance: {fileID: 251307294048931047}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18fb6a28980b3145b7f30c07051662b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.EnemySpawnPoint
 --- !u!1001 &3009562650513302982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5710,6 +5720,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
   m_PrefabInstance: {fileID: 3009562650513302982}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6830919345277068762 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8577195353419644956, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+  m_PrefabInstance: {fileID: 3009562650513302982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18fb6a28980b3145b7f30c07051662b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.EnemySpawnPoint
 --- !u!1001 &3599947888758446795
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5772,6 +5793,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
   m_PrefabInstance: {fileID: 3599947888758446795}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5115460474798398167 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8577195353419644956, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+  m_PrefabInstance: {fileID: 3599947888758446795}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18fb6a28980b3145b7f30c07051662b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.EnemySpawnPoint
 --- !u!1001 &4226941354559622946
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5838,6 +5870,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
   m_PrefabInstance: {fileID: 4226941354559622946}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5593837418506276670 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8577195353419644956, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+  m_PrefabInstance: {fileID: 4226941354559622946}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18fb6a28980b3145b7f30c07051662b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.EnemySpawnPoint
 --- !u!1001 &5568767613297294873
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5895,6 +5938,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+--- !u!114 &4197474807437950469 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8577195353419644956, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
+  m_PrefabInstance: {fileID: 5568767613297294873}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18fb6a28980b3145b7f30c07051662b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.EnemySpawnPoint
 --- !u!4 &7983037300096419651 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2558412388537219418, guid: 07d29015272b2234d86c26d3fb063ad7, type: 3}
