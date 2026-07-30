@@ -18,7 +18,7 @@ namespace Adbagture.Enemy
         private float _fuseDuration = 2f;
         [SerializeField, Tooltip("폭발 범위를 눈에 보이게 표시할 장판 프리팹(Prefab_AttackTelegraph 등, MeleeEnemy._telegraphPrefab과 동일한 것 재사용 가능) - 비워두면 기존처럼 폭탄 자신의 판정 모양으로만 조용히 터짐")]
         private AttackAreaTelegraph _explosionTelegraphPrefab;
-        [SerializeField, Tooltip("_explosionTelegraphPrefab의 스프라이트/PolygonCollider2D 원본 크기에 곱해지는 배율 - 실제 폭발 범위가 이 크기가 됨")]
+        [SerializeField, Tooltip("_explosionTelegraphPrefab의 스프라이트/Collider2D 원본 크기에 곱해지는 배율 - 실제 폭발 범위가 이 크기가 됨")]
         private Vector2 _explosionAreaScale = Vector2.one;
         [SerializeField, Tooltip("폭발 범위 장판을 보여준 뒤 실제로 판정/폭발하기까지 대기하는 시간(초) - 이 순간 동안 플레이어가 범위를 보고 피할 수 있음")]
         private float _explosionTelegraphDuration = 0.4f;

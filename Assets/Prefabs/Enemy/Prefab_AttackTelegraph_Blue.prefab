@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 9171546056982353920}
   - component: {fileID: 253584768286269472}
-  - component: {fileID: -1907838414289178856}
   - component: {fileID: 418207975260988301}
+  - component: {fileID: 7061003327882338159}
   m_Layer: 0
   m_Name: Prefab_AttackTelegraph_Blue
   m_TagString: Untagged
@@ -93,8 +93,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!60 &-1907838414289178856
-PolygonCollider2D:
+--- !u!114 &418207975260988301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6869996804377290752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d1f15a54cc96314f95de5473954f536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.AttackAreaTelegraph
+  _growthSprites:
+  - {fileID: 5485864001889178767, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+  - {fileID: 4347401634457521709, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+  - {fileID: -4566460172423975576, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+  - {fileID: -8134757902905415557, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+--- !u!70 &7061003327882338159
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -125,55 +142,8 @@ PolygonCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_CompositeOperation: 0
+  m_CompositeOperation: 1
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.76, y: 0.22}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0, y: 0.5}
-      - {x: -0.15234375, y: 0.47265625}
-      - {x: -0.29296875, y: 0.40234375}
-      - {x: -0.40234375, y: 0.29296875}
-      - {x: -0.47265625, y: 0.15234375}
-      - {x: -0.5, y: 0}
-      - {x: -0.47265625, y: -0.15234375}
-      - {x: -0.40234375, y: -0.29296875}
-      - {x: -0.29296875, y: -0.40234375}
-      - {x: -0.15234375, y: -0.47265625}
-      - {x: 0, y: -0.5}
-      - {x: 0.15234375, y: -0.47265625}
-      - {x: 0.29296875, y: -0.40234375}
-      - {x: 0.40234375, y: -0.29296875}
-      - {x: 0.47265625, y: -0.15234375}
-      - {x: 0.5, y: 0}
-      - {x: 0.47265625, y: 0.15234375}
-      - {x: 0.40234375, y: 0.29296875}
-      - {x: 0.29296875, y: 0.40234375}
-      - {x: 0.15234375, y: 0.47265625}
-  m_UseDelaunayMesh: 1
---- !u!114 &418207975260988301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6869996804377290752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d1f15a54cc96314f95de5473954f536, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.AttackAreaTelegraph
-  _growthSprites:
-  - {fileID: 5485864001889178767, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
-  - {fileID: 4347401634457521709, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
-  - {fileID: -4566460172423975576, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
-  - {fileID: -8134757902905415557, guid: 55ef80767c170294a91a83e08e5df990, type: 3}
+  m_Size: {x: 0.7, y: 0.22}
+  m_Direction: 1

@@ -16,7 +16,7 @@ namespace Adbagture.Enemy
         [SerializeField] private float _detectionRange = 6f;
         [SerializeField, Tooltip("이 거리 안에 들어오면 추적을 멈추고 장판 예고를 시작함(탐지용 사거리)")]
         private float _attackRange = 1.5f;
-        [SerializeField, Tooltip("_telegraphPrefab의 스프라이트/PolygonCollider2D 모양에 곱해지는 크기 배율(기본 1,1 = 프리팹에 그려진 원본 크기 그대로)")]
+        [SerializeField, Tooltip("_telegraphPrefab의 스프라이트/Collider2D 모양에 곱해지는 크기 배율(기본 1,1 = 프리팹에 그려진 원본 크기 그대로)")]
         private Vector2 _attackAreaScale = Vector2.one;
         [SerializeField] private float _telegraphDuration = 0.5f;
         [SerializeField] private float _attackInterval = 1.5f;
@@ -109,7 +109,7 @@ namespace Adbagture.Enemy
 
         private void ExecuteAttack()
         {
-            // 판정에 _activeTelegraph의 모양(PolygonCollider2D)이 필요하므로 파괴하기 전에 먼저 판정한다.
+            // 판정에 _activeTelegraph의 모양(Collider2D)이 필요하므로 파괴하기 전에 먼저 판정한다.
             PerformAttack();
 
             if (_activeTelegraph != null)

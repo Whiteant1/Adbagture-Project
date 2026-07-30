@@ -5,7 +5,7 @@ using Adbagture.Player;
 namespace Adbagture.Enemy
 {
     // 공격 판정이 끝난 자리에 남아 일정 시간 동안 틱마다 피해를 주는 장판(예: 물웅덩이).
-    // AttackAreaTelegraph의 PolygonCollider2D 모양을 그대로 재사용해 판정 범위를 공격 범위와 동일하게 유지함.
+    // AttackAreaTelegraph의 Collider2D(Polygon/Circle/Capsule 등) 모양을 그대로 재사용해 판정 범위를 공격 범위와 동일하게 유지함.
     [RequireComponent(typeof(AttackAreaTelegraph))]
     public class DamageZone : MonoBehaviour
     {
