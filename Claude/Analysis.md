@@ -88,7 +88,7 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
       - `HealItemData`(물통, WaterBottle_Red/Blue/Yellow): 즉시 체력 회복(`PlayerHealth.Heal`), `_healAmount` 기본 10. 변경 없음(로직은 그대로, 값만 5→10으로 조정).
       - `AttackPowerBuffItemData`(분필, Chalk): 공격력 영구 증가(`PlayerCombatStats.AddPermanentAttackPower`, 신규). 기존엔 `AddRoomBuff`로 방 클리어 시 초기화되는 임시 버프였으나 영구로 변경.
       - `AttackSpeedBuffItemData`(가위, Scissors): 공격 속도 영구 증가(`PlayerCombatStats.AddPermanentAttackSpeed`, 신규). 기존엔 `책`이 이 컴포넌트를 썼었는데(다음 방 한정), 이번 개편으로 `가위`가 물려받고 영구 적용으로 바뀜.
-      - `MaxHealthBuffItemData`(책, Book, 신규): 최대 체력 영구 증가(`PlayerHealth.AddMaxHealth`, 신규 - 최대 체력과 함께 현재 체력도 같은 양만큼 채워줌). `_maxHealthBonus` 기본 5.
+      - `MaxHealthBuffItemData`(책, Book, 신규): 최대 체력만 영구 증가(`PlayerHealth.AddMaxHealth`, 신규) - 현재 체력은 그대로라 자동 회복은 없음("최대 체력 늘어나도 회복되면 안 된다"는 요청에 따라, 처음엔 늘어난 만큼 현재 체력도 같이 채워줬다가 수정됨). `_maxHealthBonus` 기본 5.
       - `AttackRangeBuffItemData`(축구공, SoccerBall, 신규): 공격 사거리를 `_duration`(기본 60초) 동안 `_attackRangeBonusPercent`(기본 0.2=20%)만큼 배율로 증가시킴(`PlayerItemBuffs.ApplyAttackRangeBuff`). 사용 시점부터 `_cooldown`(기본 120초, 지속시간 포함) 동안 재사용 불가 - 쿨타임 중엔 `Use`가 `false`를 반환해 소비되지 않음. ScriptableObject 자신에 `_nextUsableTime`(직렬화 안 되는 런타임 전용 필드)을 저장해 쿨타임을 관리 - 싱글플레이라 같은 종류 여러 개를 들고 있어도 쿨타임을 공유함(에셋 하나 = 아이템 종류 하나이므로 자연스럽게 성립).
       - `MoveSpeedBuffItemData`(시계, Clock, 신규): 이동속도를 `_duration`(기본 60초) 동안 `_moveSpeedBonusPercent`(기본 0.3=30%)만큼 배율로 증가시킴(`PlayerItemBuffs.ApplyMoveSpeedBuff`). 쿨타임 메커니즘은 `AttackRangeBuffItemData`와 동일(기본 120초).
       - `ShieldItemData`(지우개, Eraser, 신규): 다음 피해 1회를 완전히 무효화하는 보호막 생성(`PlayerHealth.ActivateShield`). 지속시간 없이(맞을 때까지 유지) `_cooldown`(기본 30초)만 있음, 쿨타임 관리 방식은 위 두 아이템과 동일.
@@ -305,3 +305,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | bc340f3 | EnemyManager.CreateHealthBar(Enemy, useBossBar) 분리로 EnemyBag 소환수에도 체력바(항상 일반 몬스터용) 표시. SummonedEnemyDecay damagePerTick을 summon.MaxHealth * _summonDamagePercentPerTick(기본 3%/초)으로 계산해 소환수 생존시간을 최대 약 33초로 제한 |
 | e5dccc6 | 아이템 효과 전면 개편 - "다음 방 한정" 버프(AddRoomBuff/ClearRoomBuffs) 제거하고 영구(분필/가위/책) + 시간제한 쿨타임(축구공/시계/지우개) 방식으로 교체. ItemData.Use가 bool 반환하도록 변경(실패 시 소비 안 함), PlayerItemBuffs 신규 추가, MaxHealthBuffItemData/AttackRangeBuffItemData/MoveSpeedBuffItemData/ShieldItemData 신규, CritChanceBuffItemData 삭제, Chalk/SoccerBall/Eraser/Clock 아이템 에셋 신규 생성 및 드롭 연결 |
 | 7f71482 | PlayerHealthBarUI에 _healthText(TextMeshProUGUI) 추가 - Refresh()가 fillAmount와 함께 "현재체력/최대체력"(정수 반올림) 텍스트도 갱신 |
+| 722b392 | PlayerHealth.AddMaxHealth(책 아이템)가 _maxHealth만 늘리고 _currentHealth는 그대로 두도록 수정 - 기존엔 늘어난 만큼 현재 체력도 같이 차서 사실상 즉시 회복 효과가 있었음 |
