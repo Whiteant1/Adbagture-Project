@@ -1536,17 +1536,29 @@ MonoBehaviour:
   _iconEntries:
   - Type: 0
     Icon: {fileID: -6732911381410114267, guid: fd26adeea2a0a694ab950edce7ca15d3, type: 3}
+    DisplayName: "\uC816\uC74C"
+    Description: 
   - Type: 1
     Icon: {fileID: -288647651891126543, guid: 7a7b4134430c48d4ab090784fec6ec6d, type: 3}
+    DisplayName: "\uC9C0\uD37C \uAF2C\uC784"
+    Description: 
   - Type: 2
     Icon: {fileID: 6251383351187915495, guid: f1e5f06dd71196b4cbf7ba75d2a189fb, type: 3}
+    DisplayName: "\uB354\uB7EC\uC6C0"
+    Description: 
   _buffIconEntries:
   - Type: 0
     Icon: {fileID: -7794204318517758686, guid: e611bcb1b9ab8a342b914c8d9ffcbe33, type: 3}
+    DisplayName: "\uACF5\uACA9\uB825 \uC99D\uAC00"
+    Description: 
   - Type: 1
     Icon: {fileID: -7794204318517758686, guid: e611bcb1b9ab8a342b914c8d9ffcbe33, type: 3}
+    DisplayName: "\uACF5\uACA9\uC18D\uB3C4 \uC99D\uAC00"
+    Description: 
   - Type: 2
     Icon: {fileID: -7794204318517758686, guid: e611bcb1b9ab8a342b914c8d9ffcbe33, type: 3}
+    DisplayName: "\uCE58\uBA85\uD0C0\uD655\uB960 \uC99D\uAC00"
+    Description: 
 --- !u!114 &917645036
 MonoBehaviour:
   m_ObjectHideFlags: 0

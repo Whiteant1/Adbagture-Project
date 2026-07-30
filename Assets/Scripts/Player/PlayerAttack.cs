@@ -55,12 +55,16 @@ namespace Adbagture.Player
             Vector2 direction = GetAttackDirection();
             Vector3 origin = _firePoint != null ? _firePoint.position : transform.position;
 
+            // 피해 판정은 클릭 즉시가 아니라 채찍이 다 휘둘러지는 임팩트 타이밍(WhipAttackVisual의
+            // Frame4 진입 시점)에 맞춰 적용됨 - 연출 없이 즉시 반영해야 하는 경우(_whipVisual 미할당)만 예외.
             if (_whipVisual != null)
             {
-                _whipVisual.Play(origin, direction, _attackAngle);
+                _whipVisual.Play(origin, direction, _attackAngle, () => HitEnemiesInCone(origin, direction));
             }
-
-            HitEnemiesInCone(origin, direction);
+            else
+            {
+                HitEnemiesInCone(origin, direction);
+            }
         }
 
         // 채찍 판정은 예고/투사체 없이 공격 순간 즉시 적용 - 사거리 안에서 1차로 후보를 거른 뒤
