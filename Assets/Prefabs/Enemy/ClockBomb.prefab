@@ -190,7 +190,7 @@ MonoBehaviour:
   _travelDuration: 0.5
   _fuseDuration: 2
   _explosionTelegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
-  _explosionAreaScale: {x: 10, y: 10}
+  _explosionAreaScale: {x: 8, y: 8}
   _explosionTelegraphDuration: 2
 --- !u!95 &5537707836826285529
 Animator:
