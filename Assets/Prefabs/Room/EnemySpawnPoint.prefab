@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c18fb6a28980b3145b7f30c07051662b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Room.EnemySpawnPoint
-  _enemyPrefab: {fileID: 5968700864355890080, guid: ac9fbaa94cb6c9b4da8c6c8db68f7ab2, type: 3}
+  _enemyPrefab: {fileID: -3531763619238340256, guid: 9b446581aa8174b498b4628a800e8367, type: 3}
   _spawnDelay: 0

@@ -1271,15 +1271,15 @@ MonoBehaviour:
     - {fileID: -1652953833212045388, guid: 0b479fbb25916ff48a96b46bbbf06ec9, type: 3}
   _normalRoomPrefabs:
     _deadEndPrefabs:
-    - {fileID: -1652953833212045388, guid: 533e68f8ac71337458fea973e05a0ab8, type: 3}
+    - {fileID: -1652953833212045388, guid: 81df8663b783cee448efec1f263edef3, type: 3}
     _straightPrefabs:
-    - {fileID: -1652953833212045388, guid: e3cbd2a0f81640447a2bc7fad6e391af, type: 3}
+    - {fileID: -1652953833212045388, guid: 5038f32520c8f6a45be69e77a13a7bf3, type: 3}
     _cornerPrefabs:
-    - {fileID: -1652953833212045388, guid: 5c5a8260f3a60754fa9362190731ea3e, type: 3}
+    - {fileID: -1652953833212045388, guid: c9672ef8c312a814b97ac7d0f501ac22, type: 3}
     _tJunctionPrefabs:
-    - {fileID: -1652953833212045388, guid: b50c7ae8bf85ef741aef9fefbbcf64a5, type: 3}
+    - {fileID: 5928531058060836044, guid: c59cf6929977e3940bdd5f55b9c5b188, type: 3}
     _crossPrefabs:
-    - {fileID: -1652953833212045388, guid: 0b479fbb25916ff48a96b46bbbf06ec9, type: 3}
+    - {fileID: -1652953833212045388, guid: 6d796a92d06ae6a4f80705a8857d284c, type: 3}
   _bossRoomPrefab: {fileID: -1652953833212045388, guid: 13bc3bceddae1ca479bc369cd10aad22, type: 3}
   _tentRoomPrefab: {fileID: -1652953833212045388, guid: d2612455a0bd4314e940ad5d8fe33087, type: 3}
   _doorPrefab: {fileID: 42019730190984351, guid: 7cb9abbe46dcfc340b920ecf4ed89ae7, type: 3}
