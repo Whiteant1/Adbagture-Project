@@ -3407,7 +3407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3503,7 +3503,7 @@ MonoBehaviour:
   _panelRectTransform: {fileID: 2145744613}
   _titleText: {fileID: 1185308841}
   _backgroundImage: {fileID: 2145744614}
-  _clearBackground: {fileID: 0}
+  _clearBackground: {fileID: 8327057591017677710, guid: 8f75bccf74ddcdb49965fabbaeb5e43f, type: 3}
   _gameOverBackground: {fileID: 2659760189077030103, guid: 29885c2979d08114dbcc769f65c7ac6e, type: 3}
   _dropDistance: 1080
   _slideDuration: 0.35
