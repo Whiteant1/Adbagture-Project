@@ -142,9 +142,9 @@ PolygonCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.42857143, y: 0.45714286}
+    border: {x: 0.45714286, y: 0.45714286, z: 0, w: 0}
+    pivot: {x: 0.97, y: 1}
+    oldSize: {x: 0.45714286, y: 0.45714286}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -152,9 +152,9 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.17066844, y: -0.14466023}
-      - {x: 0.018766537, y: -0.28536415}
-      - {x: 0.29442286, y: -0.32420397}
-      - {x: 0.30803692, y: 0.32892528}
-      - {x: -0.29860926, y: 0.05668482}
+    - - {x: -0.32617122, y: -0.33577}
+      - {x: -0.1743257, y: -0.43208158}
+      - {x: 0.01182887, y: -0.46969616}
+      - {x: 0.01232025, y: 0.0046736896}
+      - {x: -0.40318602, y: -0.2062276}
   m_UseDelaunayMesh: 1
