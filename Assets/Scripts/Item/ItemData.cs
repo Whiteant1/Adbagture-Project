@@ -17,6 +17,11 @@ namespace Adbagture.Item
         public string DisplayName => string.IsNullOrEmpty(_displayName) ? name : _displayName;
         public string Description => _description;
 
+        // 사용에 성공했을 때 슬롯에서 1개를 소비할지 여부. 기본은 소모형 아이템(물통/분필/책/가위)에 맞춰
+        // true - 쿨타임으로 재사용을 제한하는 아이템(축구공/시계/지우개)은 소모되지 않고 계속 들고 있어야
+        // 하므로 false로 오버라이드.
+        public virtual bool IsConsumedOnUse => true;
+
         // 앞주머니 단축키로 사용했을 때의 동작. 반환값은 실제로 효과가 적용됐는지 여부 - 쿨타임 중이라
         // 발동에 실패한 경우 등은 false를 반환해야 FrontPocketManager.UseSlot이 아이템을 소비하지 않음.
         // 기본은 로그만 남기고 항상 성공(true) 처리, 아이템별로 오버라이드해서 실제 효과 구현.

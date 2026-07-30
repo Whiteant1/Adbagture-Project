@@ -19,6 +19,9 @@ namespace Adbagture.Item
         // 쿨타임 하나만 있으면 되고, 같은 종류를 여러 개 들고 있어도 쿨타임을 공유함.
         private float _nextUsableTime;
 
+        // 쿨타임으로 재사용을 제한하는 아이템이라 소모되지 않고 계속 슬롯에 남아있어야 함
+        public override bool IsConsumedOnUse => false;
+
         public override bool Use(PlayerController player)
         {
             if (Time.time < _nextUsableTime)

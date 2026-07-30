@@ -116,9 +116,11 @@ namespace Adbagture.Item
             OnFrontPocketChanged?.Invoke();
         }
 
-        // 숫자키(1~5)에 매핑된 슬롯을 사용. 효과 적용(ItemData.Use)은 아이템별 구현이 담당하고,
+        // 숫자키(1~6)에 매핑된 슬롯을 사용. 효과 적용(ItemData.Use)은 아이템별 구현이 담당하고,
         // 적용에 성공했을 때만(예: 쿨타임 중인 아이템은 false 반환) 스택을 1개 소비 - 개수가 0이 되면
         // 슬롯을 비움(RemoveRandomItem과 동일한 관례). 실패하면 아이템을 낭비하지 않고 그대로 남겨둠.
+        // 쿨타임형 아이템(IsConsumedOnUse == false, 축구공/시계/지우개)은 사용에 성공해도 소비되지 않고
+        // 쿨타임만 돈 채 슬롯에 그대로 남음.
         public void UseSlot(int index, PlayerController player)
         {
             ItemStack[] stacks = GetStacks();
@@ -128,13 +130,21 @@ namespace Adbagture.Item
                 return;
             }
 
-            if (!stacks[index].Item.Use(player))
+            ItemStack stack = stacks[index];
+
+            if (!stack.Item.Use(player))
             {
                 return;
             }
 
-            stacks[index].Count--;
-            if (stacks[index].Count <= 0)
+            if (!stack.Item.IsConsumedOnUse)
+            {
+                OnFrontPocketChanged?.Invoke();
+                return;
+            }
+
+            stack.Count--;
+            if (stack.Count <= 0)
             {
                 stacks[index] = null;
             }
