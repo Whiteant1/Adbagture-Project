@@ -58,6 +58,9 @@ namespace Adbagture.Room
 
         // 계단 등 외부 트리거가 다음 던전으로 넘어갈 때 호출하는 공개 진입점.
         // 이미 마지막 층(_totalFloors)이면 다음 던전을 생성하는 대신 게임 클리어 처리로 대체함.
+        // [ContextMenu]로도 노출해 플레이 모드에서 계단을 직접 밟지 않고도 층 전환을 바로 테스트할 수 있음
+        // (Generate Dungeon과 동일한 관례 - 인스펙터에서 컴포넌트 우클릭/톱니바퀴 메뉴로 호출).
+        [ContextMenu("Next Floor (Test)")]
         public void GenerateNextDungeon()
         {
             if (CurrentFloor >= _totalFloors)

@@ -206,6 +206,19 @@ namespace Adbagture.Enemy
             PickRandomWanderDirection();
         }
 
+        // 점프 도약 중(장판이 떠 있는 동안) 처치당하면 LandJump가 실행되지 않아 장판이 파괴되지 않고
+        // 씬에 남는 버그가 있었음 - 죽는 시점에 직접 정리(MeleeEnemy._activeTelegraph와 동일한 문제).
+        protected override void Die()
+        {
+            if (_activeJumpTelegraph != null)
+            {
+                Destroy(_activeJumpTelegraph.gameObject);
+                _activeJumpTelegraph = null;
+            }
+
+            base.Die();
+        }
+
         private void OnCollisionEnter2D(Collision2D collision)
         {
             TryDealContactDamage(collision.collider);
