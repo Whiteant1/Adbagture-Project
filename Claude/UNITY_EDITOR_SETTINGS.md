@@ -32,7 +32,7 @@
 | Prefab_Enemy_Eraser | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 지우개 몬스터. `EnemyEraser`(`MeleeEnemy` 상속, 오버라이드 없음) 부착 - 접근해서 장판 예고 후 범위 공격만 하는 가장 단순한 근접 몬스터(`WaterBottle` 등과 동일 구조, 상태이상/특수 기믹 없음). `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_telegraphPrefab`에 `Prefab_AttackTelegraph` 연결 |
 | Prefab_EnemyChalkProjectile | World Space | `Prefab_Enemy_Projectile`과 동일 스케일(0.5×0.5 unit) | `Prefab_Enemy_Projectile` 복제본. `EnemyProjectile._randomSprites`에 분필 색상별 스프라이트를 등록하면 발사할 때마다 그 중 하나를 무작위로 표시 |
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `MeleeEnemy._attackAreaScale`로 스케일 조정됨(기본값 (1,1) = 프리팹 원본 크기 그대로) | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수) 부착, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) — 아래 "몬스터 공격 범위 모양(AttackAreaTelegraph)" 항목 참고 |
-| PlayerHealthBar | Screen Space | 400 × 60 | `Canvas_ScreenSpace` 자식, 화면 좌상단 고정(Anchor/Pivot `(0, 1)`, Anchored Position `(40, -40)`). `PlayerHealthBarUI` 부착 — `HealthBarUI`(World Space, 몬스터용)와 달리 Player를 따라다니지 않고 항상 이 위치에 고정 |
+| PlayerHealthBar | Screen Space | 400 × 60 | `Canvas_ScreenSpace` 자식, 화면 좌상단 고정(Anchor/Pivot `(0, 1)`, Anchored Position `(40, -40)`). `PlayerHealthBarUI` 부착 — `HealthBarUI`(World Space, 몬스터용)와 달리 Player를 따라다니지 않고 항상 이 위치에 고정. 체력바 위/안에 수치 텍스트(`TextMeshProUGUI`, 예: 250×30) 배치해 `_healthText`에 연결 — 아래 "Player 체력바 수치 표시" 항목 참고 |
 | StatusEffectBar | Screen Space | 300 × 100(아이템 버프 아이콘도 같이 뜨므로 개수가 늘면 폭 확장 검토) | `UI_Inventory`(Panel_Inventory) 자식으로 배치, Anchor `(0.5, 1)`/Pivot `(0.5, 0)`(패널 상단 중앙 기준), Anchored Position `(0, 20)` — 패널 자체의 RectTransform에 붙어있어 `CompartmentUI`가 슬라이드시킬 때 같이 움직임(닫힘 상태에선 peek된 패널 바로 위, 열림 상태에선 열린 패널 바로 위로 따라 올라감). `StatusEffectBarUI` 부착, Horizontal Layout Group으로 아이콘 자동 정렬(디버프 + 아이템 버프 아이콘이 같은 줄에 함께 표시됨) - 아래 "아이템 버프 아이콘" 항목 참고 |
 | Prefab_StatusEffectIcon | Screen Space | 80 × 80 | `StatusEffectIconUI` 부착. 아이콘 Image(80×80) + 남은시간 텍스트 |
 | Prefab_StatusEffectIcon/RemainingTimeText | Screen Space | 40 × 24 | 아이콘 우하단 정렬, 남은 지속시간(초)을 정수로 표시 |
@@ -103,6 +103,12 @@ Scissors의 공격 범위가 원형에서 그웬(LoL) Q처럼 플레이어를 �
 - [ ] Scissors 전용 부채꼴 장판 프리팹 제작 - 스프라이트와 `Collider2D`(Polygon 권장) 모두 부채꼴 모양으로, **기준(0도) 방향이 반드시 위쪽(+Y)을 향하도록** 그릴 것(다른 Room 프리팹의 문 방향과 동일한 관례 - 코드가 이 기준으로 실제 플레이어 방향만큼 회전시킴). 좌우 대칭이어야 회전 시 어색하지 않음
 - [ ] `EnemyScissors`의 `Attack Range`/`Telegraph Prefab`(위 새 부채꼴 프리팹)/`Attack Area Scale`(부채꼴 크기·비율) 연결 및 조정 - 부채꼴이 넓을수록(각도) 스프라이트 자체를 넓게 그려야 함(코드에는 별도 각도 파라미터가 없고 스프라이트/Collider2D 모양 자체가 곧 판정 범위)
 - [ ] 회전축 확인 - 몬스터 자신의 자식으로 생성되므로 몬스터 프리팹 자체가 회전돼 있으면(현재는 없음) 부채꼴 방향이 그만큼 같이 틀어짐
+
+## Player 체력바 수치 표시 (신규) - 필수 작업 있음
+`PlayerHealthBarUI`가 이제 `fillAmount`뿐 아니라 "현재체력/최대체력" 텍스트도 갱신함.
+
+- [ ] **(필수)** `PlayerHealthBar`(`Panel_PlayerHP`) 아래에 `TextMeshProUGUI` 오브젝트를 추가하고 `PlayerHealthBarUI._healthText`에 연결 - 다른 텍스트 필드(`Prefab_ItemSlot._countText` 등)와 동일하게 null 체크 없이 바로 쓰므로, 연결 안 하면 체력 변화 시(`TakeDamage`/`Heal`/책 아이템 사용 등) `NullReferenceException` 발생
+- [ ] 텍스트는 정수로 반올림되어 `250/250` 형태로 표시됨(소수점 없음)
 
 ## 아이템 효과 전면 개편 (수정) - 필수 작업 있음
 "다음 방 한정" 버프를 전부 영구/시간제한(쿨타임 포함) 방식으로 바꾸고, 몬스터별 드롭 아이템 효과를

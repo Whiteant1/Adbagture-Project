@@ -11,9 +11,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9bb147d2a1b2084f8f0165d0c265c544, type: 3}
   m_Name: Eraser
-  m_EditorClassIdentifier:
-  _itemIcon: {fileID: 0}
+  m_EditorClassIdentifier: 
+  _itemIcon: {fileID: 3912569919821189808, guid: 9bdee6c9102df574f9f6ac12108647fe, type: 3}
   _isStackable: 1
-  _displayName: "지우개"
-  _description: "1회 무효화 보호막 생성\n(쿨타임 30초)"
+  _displayName: "\uC9C0\uC6B0\uAC1C"
+  _description: "1\uD68C \uBB34\uD6A8\uD654 \uBCF4\uD638\uB9C9 \uC0DD\uC131\n(\uCFE8\uD0C0\uC784
+    30\uCD08)"
   _cooldown: 30

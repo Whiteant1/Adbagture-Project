@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using Adbagture.Player;
 
 namespace Adbagture.UI
@@ -11,6 +12,8 @@ namespace Adbagture.UI
     {
         [SerializeField] private PlayerHealth _playerHealth;
         [SerializeField] private Image _fillImage;
+        [SerializeField, Tooltip("현재체력/최대체력 수치를 표시하는 텍스트(예: 7/10)")]
+        private TextMeshProUGUI _healthText;
 
         private void OnEnable()
         {
@@ -29,6 +32,7 @@ namespace Adbagture.UI
         private void Refresh()
         {
             _fillImage.fillAmount = _playerHealth.CurrentHealth / _playerHealth.MaxHealth;
+            _healthText.text = $"{Mathf.RoundToInt(_playerHealth.CurrentHealth)}/{Mathf.RoundToInt(_playerHealth.MaxHealth)}";
         }
     }
 }

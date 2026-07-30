@@ -11,11 +11,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26b6d6bdb1e86b34cb63814f804a6933, type: 3}
   m_Name: SoccerBall
-  m_EditorClassIdentifier:
-  _itemIcon: {fileID: 0}
+  m_EditorClassIdentifier: 
+  _itemIcon: {fileID: 3350920741088538909, guid: 013a89f396c985b4bac07c72770b26f1, type: 3}
   _isStackable: 1
-  _displayName: "축구공"
-  _description: "공격 사거리 +20%\n(지속 시간 1분, 쿨타임 2분)"
+  _displayName: "\uCD95\uAD6C\uACF5"
+  _description: "\uACF5\uACA9 \uC0AC\uAC70\uB9AC +20%\n(\uC9C0\uC18D \uC2DC\uAC04
+    1\uBD84, \uCFE8\uD0C0\uC784 2\uBD84)"
   _attackRangeBonusPercent: 0.2
   _duration: 60
   _cooldown: 120

@@ -11,11 +11,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba088038dc5f69cde1df04ef6954fa76, type: 3}
   m_Name: Clock
-  m_EditorClassIdentifier:
-  _itemIcon: {fileID: 0}
+  m_EditorClassIdentifier: 
+  _itemIcon: {fileID: 3954574223110615365, guid: a16b0eb34f73fde4cbd0663aa7308d8b, type: 3}
   _isStackable: 1
-  _displayName: "시계"
-  _description: "이동 속도 +30%\n(지속 시간 1분, 쿨타임 2분)"
+  _displayName: "\uC2DC\uACC4"
+  _description: "\uC774\uB3D9 \uC18D\uB3C4 +30%\n(\uC9C0\uC18D \uC2DC\uAC04 1\uBD84,
+    \uCFE8\uD0C0\uC784 2\uBD84)"
   _moveSpeedBonusPercent: 0.3
   _duration: 60
   _cooldown: 120
