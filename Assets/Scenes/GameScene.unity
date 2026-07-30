@@ -1287,7 +1287,10 @@ MonoBehaviour:
     - {fileID: 5928531058060836044, guid: da7bcab53825555409b52a27da08a960, type: 3}
     _crossPrefabs:
     - {fileID: -1652953833212045388, guid: 6d796a92d06ae6a4f80705a8857d284c, type: 3}
-  _bossRoomPrefab: {fileID: -1652953833212045388, guid: 13bc3bceddae1ca479bc369cd10aad22, type: 3}
+  _floor1BossRoomPrefab: {fileID: -1652953833212045388, guid: 13bc3bceddae1ca479bc369cd10aad22, type: 3}
+  _floor2BossRoomPrefab: {fileID: -1652953833212045388, guid: 13bc3bceddae1ca479bc369cd10aad22, type: 3}
+  _floor3BossRoomPrefab: {fileID: -1652953833212045388, guid: 13bc3bceddae1ca479bc369cd10aad22, type: 3}
+  _floor4BossRoomPrefab: {fileID: -1652953833212045388, guid: 13bc3bceddae1ca479bc369cd10aad22, type: 3}
   _tentRoomPrefab: {fileID: -1652953833212045388, guid: d2612455a0bd4314e940ad5d8fe33087, type: 3}
   _doorPrefab: {fileID: 42019730190984351, guid: 7cb9abbe46dcfc340b920ecf4ed89ae7, type: 3}
   _player: {fileID: 1040371803}
