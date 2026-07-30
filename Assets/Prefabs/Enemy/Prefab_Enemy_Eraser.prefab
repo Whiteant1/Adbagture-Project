@@ -203,4 +203,5 @@ MonoBehaviour:
   _attackAreaScale: {x: 5, y: 5}
   _telegraphDuration: 1
   _attackInterval: 1.5
+
   _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
