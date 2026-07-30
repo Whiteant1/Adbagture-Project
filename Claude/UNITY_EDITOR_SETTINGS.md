@@ -22,6 +22,7 @@
 | Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_Enemy_Chalk | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 분필 몬스터. `EnemyChalk`(`RangedEnemy` 상속, 오버라이드 없음) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결 |
+| Prefab_Enemy_Bag | World Space | 루트 스케일 2×2, 자식 스프라이트 2장 (0.5×0.5 로컬) | 최종 보스. `EnemyBag`(`RangedEnemy` 상속) 부착 - 아래 "Prefab_Enemy_Bag - 최종 보스(가방)" 항목 참고 |
 | Prefab_Enemy_SoccerBall | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `EnemySoccerBall`(`Enemy` 직접 상속, `MeleeEnemy`/`RangedEnemy` 아님) 부착. `Rigidbody2D` Dynamic/Gravity Scale 0, `CapsuleCollider2D` Is Trigger 꺼짐(접촉 데미지가 물리 충돌 기반이라 필수) - 아래 "Prefab_Enemy_SoccerBall - 축구공 몬스터" 항목 참고 |
 | Prefab_Enemy_Eraser | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 지우개 몬스터. `EnemyEraser`(`MeleeEnemy` 상속, 오버라이드 없음) 부착 - 접근해서 장판 예고 후 범위 공격만 하는 가장 단순한 근접 몬스터(`WaterBottle` 등과 동일 구조, 상태이상/특수 기믹 없음). `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_telegraphPrefab`에 `Prefab_AttackTelegraph` 연결 |
 | Prefab_EnemyChalkProjectile | World Space | `Prefab_Enemy_Projectile`과 동일 스케일(0.5×0.5 unit) | `Prefab_Enemy_Projectile` 복제본. `EnemyProjectile._randomSprites`에 분필 색상별 스프라이트를 등록하면 발사할 때마다 그 중 하나를 무작위로 표시 |
@@ -58,6 +59,16 @@
 - [ ] `EnemySoccerBall`의 나머지 인스펙터 값(구르기 배율/지속시간, 점프 지속시간, 접촉 데미지 간격 등)은 기본값으로 채워져 있으니 밸런스에 맞게 조정
 - [ ] `CapsuleCollider2D`가 Is Trigger **꺼짐** 상태인지 확인(접촉 데미지가 물리 충돌 `OnCollisionEnter2D`/`OnCollisionStay2D` 기반이라 트리거면 접촉 데미지가 발동하지 않음 - 기본값 그대로면 이미 꺼져 있음)
 - [ ] 이 프리팹을 사용할 방의 `EnemySpawnPoint._enemyPrefab`에 연결해야 실제로 스폰됨
+
+## Prefab_Enemy_Bag - 최종 보스(가방) (신규)
+`Prefab_Enemy_Bag`에 있던 임시 `EnemyEraser` 컴포넌트를 `EnemyBag`(`RangedEnemy` 상속)으로 코드에서 교체해뒀음.
+`EnemyEraser` 시절 필드(`_telegraphPrefab` 등)는 사라지고 `RangedEnemy`/`EnemyBag` 필드로 바뀌었으니 아래 항목 확인 필요.
+
+- [ ] `EnemyBag._summonPrefabs`(배열)에 소환할 다른 보스 몬스터 프리팹들을 등록 - `Prefab_Enemy_SoccerBall`/`Prefab_Enemy_Clock`/`Prefab_Enemy_Eraser` 등(현재 비어있음 - 채우지 않으면 공격해도 아무 일도 안 일어남)
+- [ ] `_maxHealth`(50)/`_attackPower`(2)/`_detectionRange`(8)/`_attackRange`(6)/`_attackInterval`(3) 등은 임시 기본값이니 최종 보스 난이도에 맞게 조정(특히 `_attackRange`를 크게 잡을수록 "원거리로 도망다니는" 느낌이 강해짐 - `RangedEnemy`는 사거리 안이고 쿨타임이 끝났을 때만 공격하고, 쿨타임 중엔 사거리 바깥쪽으로 후퇴함)
+- [ ] `_summonSpawnRadius`(자신 주변 소환 반경)/`_maxActiveSummons`(동시 소환수 제한)/`_summonDamagePerTick`·`_summonTickInterval`(소환수 체력 감소 속도) 밸런스 조정
+- [ ] `_projectilePrefab`(RangedEnemy 공용 필드)은 `EnemyBag`이 `LaunchAttack`을 완전히 대체해서 사용하지 않음 - 비워둬도 무방(연결해도 무시됨, `EnemyClock`과 동일한 패턴)
+- [ ] 소환되는 보스 프리팹들의 `_dropItemData` 등은 원래 층 보스와 동일하게 유지할지 확인(소환수도 처치 시 동일한 아이템을 드롭함)
 
 ## DungeonGenerator - 층별 보스방 프리팹 (신규)
 `DungeonGenerator`의 보스방 지정 방식이 공용 필드 하나(`_bossRoomPrefab`)에서 층별 필드 4개로 바뀜. 필드명이 바뀌어 기존에 인스펙터에 연결돼 있던 참조는 자동 이관되지 않으므로 반드시 재연결 필요.
