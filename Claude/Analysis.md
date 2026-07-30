@@ -262,3 +262,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | 80e7416 | RoomController에 Stairs 프로퍼티 추가, DungeonGenerator가 Instantiate 직후 Stairs 회전을 Quaternion.identity로 되돌리도록 수정 - 방 회전에 따라 계단 방향이 함께 바뀌던 문제 해결 |
 | cb53101 | AttackAreaTelegraph의 판정 콜라이더 필드를 PolygonCollider2D에서 Collider2D로 일반화(RequireComponent 제약 제거) - CircleCollider2D/CapsuleCollider2D 등 어떤 Collider2D 파생 컴포넌트로도 교체 가능해짐. AttackTelegraph 프리팹(Blue/Red/Yellow) 콜라이더를 CapsuleCollider2D로 교체 |
 | 63afeb2 | DungeonGenerator의 보스방 프리팹을 층별 필드(_floor1~4BossRoomPrefab)로 분리, _totalFloors 기본값을 4로 변경, 마지막 층(4층)은 절차적 생성 대신 시작 방+아주 큰 보스방 하나만 고정 배치하는 BuildFinalFloorGraph() 추가 |
+| c3b20c4 | EnemySoccerBall(Enemy 직접 상속) 추가 - 무작위 배회, 구르기(빠른 이동+가중 접촉 데미지)/점프(도약 후 착지 장판 범위 피해) 스킬을 쿨타임마다 무작위 사용. Prefab_Enemy_SoccerBall에 컴포넌트 연결 반영(Animator 전용 컨트롤러는 에디터 수동 제작 필요) |
