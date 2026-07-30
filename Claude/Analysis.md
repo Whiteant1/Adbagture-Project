@@ -272,3 +272,4 @@ Unity 2D 탑뷰(Top-down) 로그라이크. 맵은 Tilemap으로 구성. (기존 
 | ed15c5e | Enemy에 IsBoss(_isBoss bool) 플래그 추가, EnemyManager.SpawnEnemy가 보스 몬스터는 _bossHealthBarPrefab(구조/크기 동일, 스프라이트만 다른 별도 프리팹)으로 체력바를 생성하도록 분기. Eraser/Clock/SoccerBall/Bag 4개 보스 프리팹에 _isBoss: 1 설정 |
 | a8740c6 | EnemyManager에 _bossHealthBarOffset(기본 3) 추가로 보스 체력바가 큰 스프라이트에 가려 안 보이던 문제 수정. MeleeEnemy에 GetTelegraphSpawnPosition/GetTelegraphParent/OnTelegraphTick 훅 추가, EnemyEraser가 이를 오버라이드해 플레이어 위치에 장판을 그리고 그 자리로 뛰어드는 점프 슬램 공격으로 변경 |
 | c4ae4bc | ItemData에 _displayName/_description 필드 추가(아이템 SO에 직접 툴팁 문구 작성 가능), ItemTooltipUI(Singleton, CanvasGroup 기반 표시/숨김) 신규 추가, ItemSlotUI에 IPointerEnter/Move/ExitHandler 구현해 아이템 슬롯 호버 시 이름/설명 툴팁 표시 |
+| 654c736 | Prefab_BossHealthBar의 Image_bg2(체력바 트랙 배경) RectTransform이 실수로 SizeDelta {2,30}으로 찌그러져 자식 Image_fill의 계산된 너비가 음수가 되며 렌더링이 사라지던 문제 수정(Image_bg 테두리만 보이고 fill이 안 보이던 원인) - 원래 값 기준(너비 304)으로 복구 |
