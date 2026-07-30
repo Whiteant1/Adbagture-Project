@@ -66,6 +66,15 @@
 - [ ] 두 항목 모두 `Display Name`/`Description`을 채워넣으면 마우스 호버 시 툴팁으로 표시됨(SoccerBall.asset/Clock.asset의 `_displayName`/`_description`과 같은 문구 사용 권장)
 - [ ] 이 아이콘들은 `Icon Entries`(디버프)와 동일하게 카운트다운 텍스트가 자동으로 표시되므로 별도 설정 불필요(`Buff Icon Entries`처럼 숨겨지지 않음)
 
+## 무효화 보호막 아이콘(지우개) (신규)
+지우개(`ShieldItemData`)로 생성하는 무효화 보호막(`PlayerHealth.ActivateShield`/`_hasShield`)도 상태이상 바에
+아이콘으로 표시되도록 추가함 - 지속시간이 아니라 "피격 1회로 소모"되는 방식이라 축구공/시계처럼 카운트다운은
+없고, 아령/책/가위(영구 버프)와 동일하게 켜짐/꺼짐(bool)만 표시됨(코드 반영 완료).
+
+- [ ] **(필수)** 씬의 `StatusEffectBar` 오브젝트에서 `StatusEffectBarUI`의 `Player Health`(`_playerHealth`)에 Player의 `PlayerHealth` 컴포넌트 연결(새로 생긴 필드, 비워두면 이 아이콘이 영원히 안 뜸)
+- [ ] **(필수)** `Shield Icon Entry`(`_shieldIconEntry`)에 아이콘 1개 등록(배열이 아니라 단일 항목 - `Buff Icon Entries`/`Timed Buff Icon Entries`와 별개 필드) - Eraser.asset의 아이콘/이름/설명과 같은 문구 사용 권장
+- [ ] 카운트다운 텍스트는 자동으로 숨겨지므로(`HideRemainingTime`) 별도 설정 불필요
+
 ## 아이템 툴팁 (신규)
 아이템 슬롯(Compartment/FrontPocket 공용, `Prefab_ItemSlot`)에 마우스를 올리면 이름/설명을 보여주는 툴팁.
 텍스트는 `ItemData` 에셋(SO) 자체에 직접 적어넣는 방식.

@@ -28,9 +28,18 @@ namespace Adbagture.UI
             [TextArea] public string Description;
         }
 
+        [Serializable]
+        private struct ShieldIconEntry
+        {
+            public Sprite Icon;
+            public string DisplayName;
+            [TextArea] public string Description;
+        }
+
         [SerializeField] private PlayerStatusEffects _statusEffects;
         [SerializeField] private PlayerCombatStats _combatStats;
         [SerializeField] private PlayerItemBuffs _itemBuffs;
+        [SerializeField] private PlayerHealth _playerHealth;
         [SerializeField] private StatusEffectIconUI _iconPrefab;
         [SerializeField] private Transform _iconParent;
         [SerializeField] private IconEntry[] _iconEntries;
@@ -38,10 +47,13 @@ namespace Adbagture.UI
         private BuffIconEntry[] _buffIconEntries;
         [SerializeField, Tooltip("지속시간이 있는 아이템 버프(축구공/시계)도 디버프와 같은 영역에 카운트다운과 함께 아이콘으로 표시")]
         private BuffIconEntry[] _timedBuffIconEntries;
+        [SerializeField, Tooltip("지우개(무효화 보호막)가 활성화되어 있는 동안 표시할 아이콘 - 피격 1회로 소모되므로 카운트다운 없음")]
+        private ShieldIconEntry _shieldIconEntry;
 
         private readonly Dictionary<StatusEffectType, StatusEffectIconUI> _activeIcons = new Dictionary<StatusEffectType, StatusEffectIconUI>();
         private readonly Dictionary<BuffType, StatusEffectIconUI> _activeBuffIcons = new Dictionary<BuffType, StatusEffectIconUI>();
         private readonly Dictionary<BuffType, StatusEffectIconUI> _activeTimedBuffIcons = new Dictionary<BuffType, StatusEffectIconUI>();
+        private StatusEffectIconUI _activeShieldIcon;
 
         private void Update()
         {
@@ -112,6 +124,23 @@ namespace Adbagture.UI
                     Destroy(icon.gameObject);
                     _activeTimedBuffIcons.Remove(entry.Type);
                 }
+            }
+
+            // 보호막은 지속시간이 아니라 "피격 1회로 소모"되는 방식이라 버프 아이콘과 동일하게 bool로만 판단.
+            if (_playerHealth.HasShield)
+            {
+                if (_activeShieldIcon == null)
+                {
+                    _activeShieldIcon = Instantiate(_iconPrefab, _iconParent);
+                    _activeShieldIcon.SetIcon(_shieldIconEntry.Icon);
+                    _activeShieldIcon.SetTooltip(_shieldIconEntry.DisplayName, _shieldIconEntry.Description);
+                    _activeShieldIcon.HideRemainingTime();
+                }
+            }
+            else if (_activeShieldIcon != null)
+            {
+                Destroy(_activeShieldIcon.gameObject);
+                _activeShieldIcon = null;
             }
         }
     }

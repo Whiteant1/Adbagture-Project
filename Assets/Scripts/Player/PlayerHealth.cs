@@ -14,6 +14,9 @@ namespace Adbagture.Player
         public float CurrentHealth => _currentHealth;
         public float MaxHealth => _maxHealth;
 
+        // StatusEffectBarUI가 보호막 아이콘 표시 여부를 폴링하는 데 사용
+        public bool HasShield => _hasShield;
+
         // CompartmentManager/FrontPocketManager와 동일한 이벤트 구독 관례 - UI가 매 프레임 폴링하지 않고
         // 체력이 실제로 변할 때만 갱신하도록 함
         public event Action OnHealthChanged;
