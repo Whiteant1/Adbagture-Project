@@ -9,7 +9,10 @@
 | UI_Inventory | Screen Space | 1720 × 880 (기존 700에서 확장) | 하단 고정(가로 중앙, 양옆 50px 여백), 화면 아래→위 슬라이드. `CompartmentUI`(구 `InventoryUI`) 연결 완료. 씬 오브젝트 이름 자체는 리네임 안 됨(코드만 Compartment로 정리됨) |
 | FrontPocketGrid | Screen Space | 680 × 120 | UI_Inventory 상단 중앙 고정(top-anchor, 위에서 20px 아래), `CompartmentUI._openRiseAmount`(720)만큼만 올라가므로 패널이 닫혀 있어도 항상 peek되어 보임. Grid Layout Group(현재 6칸, FixedColumnCount) — **`FrontPocketGridUI._slotCount`를 바꾸면 `FrontPocketManager._capacity`도 반드시 같은 값으로 맞춰야 함**(둘이 다르면 `Refresh()`에서 `ArgumentOutOfRangeException` 발생, 슬롯 개수 6으로 늘렸다가 `_capacity`가 5로 남아있어 겪은 적 있음) |
 | SlotGrid | Screen Space | 820 × 540 | UI_Inventory 하단 영역 중앙(bottom-anchor, 바닥에서 80px 위) — 패널이 닫히면 peek 영역 밖이라 안 보임 |
-| Prefab_ItemSlot(구 Prefab_InventorySlot) | Screen Space | 120 × 120 | Compartment 8×4=32칸/FrontPocket 5칸 공용, Spacing 20×20. `ItemSlotUI`(구 `InventorySlotUI`) 부착, 드래그 앤 드롭으로 슬롯 간 아이템 이동/스왑 가능(Compartment ↔ FrontPocket 포함) |
+| Prefab_ItemSlot(구 Prefab_InventorySlot) | Screen Space | 120 × 120 | Compartment 8×4=32칸/FrontPocket 5칸 공용, Spacing 20×20. `ItemSlotUI`(구 `InventorySlotUI`) 부착, 드래그 앤 드롭으로 슬롯 간 아이템 이동/스왑 가능(Compartment ↔ FrontPocket 포함), 마우스 호버 시 `ItemTooltipUI` 툴팁 표시(아래 "아이템 툴팁" 항목 참고) |
+| Panel_ItemTooltip | Screen Space | 320 × 120(가변, `Content Size Fitter`로 텍스트 길이에 따라 세로 자동 조정 권장) | `Canvas_ScreenSpace` 직속 자식(다른 Panel들과 동일 위치), `ItemTooltipUI` + `CanvasGroup` 부착. 커서를 따라다니므로 위치는 코드가 매 프레임 갱신 - 아래 "아이템 툴팁" 항목 참고 |
+| Panel_ItemTooltip/Text_Name | Screen Space | 300 × 40 | 상단, 굵게/강조 스타일. `ItemTooltipUI._nameText`에 연결 |
+| Panel_ItemTooltip/Text_Description | Screen Space | 300 × 80 | `Text_Name` 아래, 여러 줄 표시 가능(Wrapping 켬). `ItemTooltipUI._descriptionText`에 연결 - 설명이 없는 아이템은 코드가 이 오브젝트를 자동으로 비활성화함 |
 | Prefab_ItemSlot/CountText | Screen Space | 60 × 30 | 슬롯 우하단 정렬, 아이템 개수 표시 |
 | Room 프리팹 (DungeonGenerator) | World Space | 방마다 아트에 맞게 제작 | 그리드 셀 간격(`DungeonGenerator._settings.RoomSpacing`, Room Generation Settings 안의 `Room Spacing`) 26 unit 기준(방과 방 사이 4칸 간격), N/E/S/W 문 소켓은 방 원점 기준 (0, 9.5)/(9.5, 0)/(0, -9.5)/(-9.5, 0) |
 | Prefab_Door | World Space | 4 × 1 (world unit) | 남북(North/South) 연결 기준 로컬 스케일, 동서 연결이면 90도 회전되어 축이 뒤바뀜. 간격 4칸 통로를 정확히 막도록 길이 맞춤. 두 짝(`Door_1`/`Door_2`)으로 나뉜 스프라이트 구조 — `Door._spriteRenderers`(배열)에 둘 다 연결해야 열렸을 때 함께 숨겨짐, 아래 "Door 스프라이트 숨김" 항목 참고 |
@@ -41,6 +44,16 @@
 | Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 반투명(`LoadingScreen`과 같은 관례) `Image` 배경. 기본 비활성. 게임 클리어/게임 오버 공용 패널(`GameResultPanelUI`, 아래 항목 참고) — 텍스트만 바꿔서 재사용, 별도의 Panel_GameOver는 만들지 않음 |
 | Panel_GameClear/Text_Clear | Screen Space | 500 × 200 | 화면 중앙 `(0, 0)`. `TextMeshProUGUI`, `GameResultPanelUI._titleText`에 연결됨. 기본 텍스트 "Clear"는 `Show("GAME CLEAR")`/`Show("GAME OVER")` 호출 시 코드가 덮어씀 |
 | Panel_GameClear/Button_MainMenu | Screen Space | 300 × 80 | 화면 중앙 `(0, -80)`. "메인 메뉴로", `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결 |
+
+## 아이템 툴팁 (신규)
+아이템 슬롯(Compartment/FrontPocket 공용, `Prefab_ItemSlot`)에 마우스를 올리면 이름/설명을 보여주는 툴팁.
+텍스트는 `ItemData` 에셋(SO) 자체에 직접 적어넣는 방식.
+
+- [ ] `Canvas_ScreenSpace` 하위에 `Panel_ItemTooltip`(위 치트시트 표 크기 참고) 생성 - 배경 `Image`(반투명 어두운 색 권장) + 자식으로 `Text_Name`/`Text_Description`(둘 다 `TextMeshProUGUI`) 배치
+- [ ] `Panel_ItemTooltip`에 `ItemTooltipUI` 컴포넌트와 `CanvasGroup` 컴포넌트 부착(`CanvasGroup`은 `[RequireComponent]`로 자동 추가됨)
+- [ ] `ItemTooltipUI._nameText`에 `Text_Name`, `_descriptionText`에 `Text_Description` 연결
+- [ ] `Panel_ItemTooltip`은 항상 활성(Active) 상태로 유지할 것 - `ItemTooltipUI`가 Singleton이라 `SetActive(false)`로 꺼두면 다른 스크립트가 `Instance`를 찾지 못함(내부적으로 `CanvasGroup.alpha`로만 표시/숨김을 제어하므로 GameObject 자체를 끌 필요 없음)
+- [ ] 기존에 만들어둔 `ItemData` 에셋들(`HealItemData`/`AttackPowerBuffItemData` 등 인스턴스)에 `Display Name`/`Description` 필드를 채워넣을 것 - 비워두면 툴팁에 에셋 파일명이 그대로 노출됨(예: "HealItemData_Red" 같은 개발용 이름)
 
 ## Prefab_Enemy_SoccerBall - 축구공 몬스터 (신규)
 다른 몬스터(MeleeEnemy/RangedEnemy 상속)와 달리 플레이어를 추적하지 않고 무작위 배회 + 구르기/점프 스킬을 쓰는
