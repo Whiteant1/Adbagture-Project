@@ -47,6 +47,18 @@ namespace Adbagture.Player
             Debug.Log($"다음 방 한정 버프 적용 (공격력 +{attackPower}, 공속 +{attackSpeed}, 치명타확률 +{critChance})");
         }
 
+        // StatusEffectBarUI 등이 "다음 방 한정" 버프가 걸려있는지 폴링해 아이콘 표시 여부를 판단할 때 사용.
+        public bool HasBuff(BuffType type)
+        {
+            return type switch
+            {
+                BuffType.AttackPower => _attackPowerBonus > 0f,
+                BuffType.AttackSpeed => _attackSpeedBonus > 0f,
+                BuffType.CritChance => _critChanceBonus > 0f,
+                _ => false
+            };
+        }
+
         // 공격 시 치명타 여부를 굴려 실제로 적용할 피해량을 계산
         public float RollDamage()
         {
