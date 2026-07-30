@@ -168,6 +168,20 @@ namespace Adbagture.Enemy
             Destroy(telegraph.gameObject);
         }
 
+        // 장판(_activeTelegraph)이 떠 있는 도중 몬스터가 죽으면(예: 도약 슬램 중 플레이어에게 처치당함)
+        // ExecuteAttack이 실행되지 않아 HandleTelegraphAfterAttack이 호출될 기회가 없으므로, 장판이 파괴되지
+        // 않고 씬에 그대로 남는 버그가 있었음 - 죽는 시점에 직접 정리.
+        protected override void Die()
+        {
+            if (_activeTelegraph != null)
+            {
+                Destroy(_activeTelegraph.gameObject);
+                _activeTelegraph = null;
+            }
+
+            base.Die();
+        }
+
         // 공격 판정 본체. 돌진/범위 공격 등 기믹이 있는 몬스터는 이 메서드를 오버라이드해서 구현.
         // 반환값은 실제로 Player를 맞췄는지 여부 - 상태이상처럼 "명중 시에만" 추가로 적용해야 하는 하위 클래스가 참고
         protected virtual bool PerformAttack()
