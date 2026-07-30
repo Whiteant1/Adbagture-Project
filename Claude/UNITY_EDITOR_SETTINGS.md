@@ -22,6 +22,7 @@
 | Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_Enemy_Chalk | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 분필 몬스터. `EnemyChalk`(`RangedEnemy` 상속, 오버라이드 없음) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결 |
+| Prefab_Enemy_SoccerBall | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `EnemySoccerBall`(`Enemy` 직접 상속, `MeleeEnemy`/`RangedEnemy` 아님) 부착. `Rigidbody2D` Dynamic/Gravity Scale 0, `CapsuleCollider2D` Is Trigger 꺼짐(접촉 데미지가 물리 충돌 기반이라 필수) - 아래 "Prefab_Enemy_SoccerBall - 축구공 몬스터" 항목 참고 |
 | Prefab_Enemy_Eraser | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 지우개 몬스터. `EnemyEraser`(`MeleeEnemy` 상속, 오버라이드 없음) 부착 - 접근해서 장판 예고 후 범위 공격만 하는 가장 단순한 근접 몬스터(`WaterBottle` 등과 동일 구조, 상태이상/특수 기믹 없음). `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_telegraphPrefab`에 `Prefab_AttackTelegraph` 연결 |
 | Prefab_EnemyChalkProjectile | World Space | `Prefab_Enemy_Projectile`과 동일 스케일(0.5×0.5 unit) | `Prefab_Enemy_Projectile` 복제본. `EnemyProjectile._randomSprites`에 분필 색상별 스프라이트를 등록하면 발사할 때마다 그 중 하나를 무작위로 표시 |
 | Prefab_AttackTelegraph | World Space | 기본 1×1 unit 스프라이트, 런타임에 `MeleeEnemy._attackAreaScale`로 스케일 조정됨(기본값 (1,1) = 프리팹 원본 크기 그대로) | `MeleeEnemy`가 공격 전 정지 상태에서 자식으로 Instantiate. 빨간 반투명 원(placeholder), `AttackAreaTelegraph`(`SpriteRenderer`+`PolygonCollider2D` 필수) 부착, SortingOrder 1(적 스프라이트 SortingOrder 4보다 아래) — 아래 "몬스터 공격 범위 모양(AttackAreaTelegraph)" 항목 참고 |
@@ -38,6 +39,25 @@
 | Panel_GameClear | Screen Space | 1920 × 1080 (풀스크린) | `Canvas_ScreenSpace` 하위, 검정 반투명(`LoadingScreen`과 같은 관례) `Image` 배경. 기본 비활성. 게임 클리어/게임 오버 공용 패널(`GameResultPanelUI`, 아래 항목 참고) — 텍스트만 바꿔서 재사용, 별도의 Panel_GameOver는 만들지 않음 |
 | Panel_GameClear/Text_Clear | Screen Space | 500 × 200 | 화면 중앙 `(0, 0)`. `TextMeshProUGUI`, `GameResultPanelUI._titleText`에 연결됨. 기본 텍스트 "Clear"는 `Show("GAME CLEAR")`/`Show("GAME OVER")` 호출 시 코드가 덮어씀 |
 | Panel_GameClear/Button_MainMenu | Screen Space | 300 × 80 | 화면 중앙 `(0, -80)`. "메인 메뉴로", `OnClick`을 `SceneTransitionManager.LoadMainScene`에 연결 |
+
+## Prefab_Enemy_SoccerBall - 축구공 몬스터 (신규)
+다른 몬스터(MeleeEnemy/RangedEnemy 상속)와 달리 플레이어를 추적하지 않고 무작위 배회 + 구르기/점프 스킬을 쓰는
+`EnemySoccerBall`(`Enemy` 직접 상속) 전용 구조. `Prefab_Enemy_SoccerBall`에 컴포넌트 연결까지는 코드로
+반영해뒀지만, 이 몬스터는 기존 `EnemyAnimationBase`(Idle+Attack 두 상태, Attack Trigger 하나) 공용 컨트롤러로
+표현이 안 되는 상태(구르기=지속되는 Bool 상태, 점프=별도 Trigger)가 필요해서 전용 Animator Controller를
+새로 만들어야 함(다른 몬스터처럼 override controller로 클립만 바꾸는 방식이 아님).
+
+- [ ] `Assets/Animations/Enemy/SoccerBall/` 폴더에 전용 `AnimatorController`(override 아님, 새 컨트롤러) 생성
+- [ ] 파라미터 2개 추가: `IsRolling`(Bool), `Jump`(Trigger) - `EnemySoccerBall.cs`가 정확히 이 이름으로 `Animator.SetBool`/`SetTrigger` 호출함(오타 주의)
+- [ ] 상태 3개 구성: `Idle`(기본 상태) / `Roll`(이동 애니메이션) / `Jump`(도약 애니메이션)
+- [ ] 전환 - `Any State → Roll`: 조건 `IsRolling == true`, Has Exit Time 끔(즉시 전환) / `Roll → Idle`: 조건 `IsRolling == false`, Has Exit Time 끔
+- [ ] 전환 - `Any State → Jump`: 조건 `Jump`(Trigger) / `Jump → Idle`: Has Exit Time 켬(클립 재생 끝나면 자동 복귀, 조건 없음 - 기존 `Attack → Idle` 전환과 동일한 관례)
+- [ ] `Idle`/`Roll`/`Jump` 각 상태에 알맞은 애니메이션 클립 연결(자리표시자 스프라이트라도 무방)
+- [ ] `Prefab_Enemy_SoccerBall`의 `Animator` 컴포넌트 `Controller`를 위에서 만든 전용 컨트롤러로 교체(현재 `ScissorAnimation.overrideController`가 임시로 연결돼 있음 - 다른 몬스터 프리팹을 복제해서 만든 자리표시자이므로 반드시 교체 필요)
+- [ ] `EnemySoccerBall._jumpTelegraphPrefab`에 `Prefab_AttackTelegraph`(빨간 장판, 색상 변형 중 아무거나) 연결 - 비워두면 점프해도 장판/피해 없이 도약만 함
+- [ ] `EnemySoccerBall`의 나머지 인스펙터 값(구르기 배율/지속시간, 점프 지속시간, 접촉 데미지 간격 등)은 기본값으로 채워져 있으니 밸런스에 맞게 조정
+- [ ] `CapsuleCollider2D`가 Is Trigger **꺼짐** 상태인지 확인(접촉 데미지가 물리 충돌 `OnCollisionEnter2D`/`OnCollisionStay2D` 기반이라 트리거면 접촉 데미지가 발동하지 않음 - 기본값 그대로면 이미 꺼져 있음)
+- [ ] 이 프리팹을 사용할 방의 `EnemySpawnPoint._enemyPrefab`에 연결해야 실제로 스폰됨
 
 ## DungeonGenerator - 층별 보스방 프리팹 (신규)
 `DungeonGenerator`의 보스방 지정 방식이 공용 필드 하나(`_bossRoomPrefab`)에서 층별 필드 4개로 바뀜. 필드명이 바뀌어 기존에 인스펙터에 연결돼 있던 참조는 자동 이관되지 않으므로 반드시 재연결 필요.
