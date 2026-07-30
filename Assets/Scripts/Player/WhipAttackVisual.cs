@@ -35,7 +35,7 @@ namespace Adbagture.Player
             }
         }
 
-        [SerializeField, Tooltip("채찍 라인이 그려지는 길이(월드 유닛) - PlayerAttack._attackRange와 별개로 조절 가능")]
+        [SerializeField, Tooltip("채찍 라인이 그려지는 기본 길이(월드 유닛) - Play()의 lengthMultiplier(예: 축구공 버프의 사거리 배율)가 곱해짐")]
         private float _length = 3f;
         [SerializeField] private int _segmentCount = 10;
         [SerializeField, Tooltip("ShapeKeyframe.BendCurve 값에 곱해지는 전체 각도 스케일(도) - 값을 키울수록 채찍이 더 크게 휘어짐")]
@@ -89,6 +89,7 @@ namespace Adbagture.Player
         private Coroutine _swingCoroutine;
         private Gradient _baseGradient;
         private bool _isPaused;
+        private float _lengthMultiplier = 1f;
 
         private static AnimationCurve CreateCurve(params (float time, float value)[] points)
         {
@@ -116,7 +117,9 @@ namespace Adbagture.Player
 
         // onImpact: Frame4(반대C, 타격 순간)에 진입하는 시점에 정확히 한 번 호출됨(PlayerAttack이
         // 실제 피해 판정을 클릭 즉시가 아니라 채찍이 다 휘둘러진 임팩트 타이밍에 맞추기 위해 사용).
-        public void Play(Vector3 origin, Vector2 direction, float angle, Action onImpact = null)
+        // lengthMultiplier: 축구공(AttackRangeBuffItemData) 버프 등으로 실제 사거리(PlayerAttack._attackRange)가
+        // 늘어난 만큼 시각적 채찍 길이(_length)에도 곱해져, 판정 범위와 눈에 보이는 길이가 항상 일치하게 함.
+        public void Play(Vector3 origin, Vector2 direction, float angle, float lengthMultiplier = 1f, Action onImpact = null)
         {
             if (_swingCoroutine != null)
             {
@@ -124,6 +127,7 @@ namespace Adbagture.Player
             }
 
             _isPaused = false;
+            _lengthMultiplier = lengthMultiplier;
             ApplyAlpha(1f);
             _swingCoroutine = StartCoroutine(SwingRoutine(origin, direction, angle, onImpact));
         }
@@ -300,7 +304,7 @@ namespace Adbagture.Player
         // "파동이 튀어나와 손잡이->채찍 끝으로 흘러가는" 움직임을 추가로 표현함
         private void DrawWhip(Vector3 origin, float tipAngleDegrees, ShapeKeyframe from, ShapeKeyframe to, float blend, float wavePos = float.NaN)
         {
-            float length = _length * Mathf.Lerp(from.LengthMultiplier, to.LengthMultiplier, blend);
+            float length = _length * _lengthMultiplier * Mathf.Lerp(from.LengthMultiplier, to.LengthMultiplier, blend);
             _lineRenderer.widthMultiplier = Mathf.Lerp(from.WidthMultiplier, to.WidthMultiplier, blend);
 
             for (int i = 0; i <= _segmentCount; i++)

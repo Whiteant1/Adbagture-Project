@@ -61,7 +61,7 @@ namespace Adbagture.Player
             // Frame4 진입 시점)에 맞춰 적용됨 - 연출 없이 즉시 반영해야 하는 경우(_whipVisual 미할당)만 예외.
             if (_whipVisual != null)
             {
-                _whipVisual.Play(origin, direction, _attackAngle, () => HitEnemiesInCone(origin, direction));
+                _whipVisual.Play(origin, direction, _attackAngle, _itemBuffs.AttackRangeMultiplier, () => HitEnemiesInCone(origin, direction));
             }
             else
             {
