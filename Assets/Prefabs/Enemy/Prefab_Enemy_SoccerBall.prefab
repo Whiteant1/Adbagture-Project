@@ -197,6 +197,7 @@ MonoBehaviour:
   _moveSpeed: 2
   _attackPower: 1
   _dropItemData: {fileID: 0}
+  _isBoss: 1
   _wanderDirectionChangeInterval: 2
   _skillCooldown: 4
   _rollSpeedMultiplier: 3

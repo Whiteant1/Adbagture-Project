@@ -15,6 +15,8 @@ namespace Adbagture.Enemy
         [SerializeField] protected float _moveSpeed = 2f;
         [SerializeField] protected float _attackPower = 1f;
         [SerializeField] protected ItemData _dropItemData;
+        [SerializeField, Tooltip("체크하면 EnemyManager가 일반 몬스터용이 아닌 보스 전용 체력바 프리팹으로 생성함")]
+        private bool _isBoss;
 
         protected float _currentHealth;
 
@@ -27,6 +29,7 @@ namespace Adbagture.Enemy
         public float AttackPower => _attackPower;
         public float CurrentHealth => _currentHealth;
         public float MaxHealth => _maxHealth;
+        public bool IsBoss => _isBoss;
 
         protected virtual void Awake()
         {
