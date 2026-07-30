@@ -22,6 +22,7 @@
 | Prefab_Enemy_Dumbbell/Book/Scissors | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 각각 `MeleeEnemy` 상속, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0). 자리표시자 스프라이트에 색만 다르게 적용(회색/갈색/은색) |
 | Prefab_Enemy_Laptop | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `RangedEnemy` 상속, 기존 `Prefab_Enemy_Projectile` 재사용. `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0) |
 | Prefab_Enemy_Chalk | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 분필 몬스터. `EnemyChalk`(`RangedEnemy` 상속, 오버라이드 없음) 부착, `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_projectilePrefab`에 `Prefab_EnemyChalkProjectile` 연결 |
+| Prefab_HealthBar_Boss(신규 제작 필요) | World Space | `Prefab_HealthBar`(300×30)와 동일 구조/크기 | `Prefab_HealthBar`를 복제해 `Image_bg`/`Image_bg2`/`Image_fill`의 스프라이트만 보스 전용으로 교체 - 구조(RectTransform 크기, `HealthBarUI._fillImage` 연결)는 원본과 동일하게 유지. `EnemyManager._bossHealthBarPrefab`에 연결 - 아래 "보스 전용 체력바" 항목 참고 |
 | Prefab_Enemy_Bag | World Space | 루트 스케일 2×2, 자식 스프라이트 2장 (0.5×0.5 로컬) | 최종 보스. `EnemyBag`(`RangedEnemy` 상속) 부착 - 아래 "Prefab_Enemy_Bag - 최종 보스(가방)" 항목 참고 |
 | Prefab_Enemy_SoccerBall | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | `EnemySoccerBall`(`Enemy` 직접 상속, `MeleeEnemy`/`RangedEnemy` 아님) 부착. `Rigidbody2D` Dynamic/Gravity Scale 0, `CapsuleCollider2D` Is Trigger 꺼짐(접촉 데미지가 물리 충돌 기반이라 필수) - 아래 "Prefab_Enemy_SoccerBall - 축구공 몬스터" 항목 참고 |
 | Prefab_Enemy_Eraser | World Space | `Prefab_Enemy_Dummy`와 동일 스케일(1×1 unit) | 지우개 몬스터. `EnemyEraser`(`MeleeEnemy` 상속, 오버라이드 없음) 부착 - 접근해서 장판 예고 후 범위 공격만 하는 가장 단순한 근접 몬스터(`WaterBottle` 등과 동일 구조, 상태이상/특수 기믹 없음). `Rigidbody2D` 필요(Body Type: Dynamic, Gravity Scale: 0), `_telegraphPrefab`에 `Prefab_AttackTelegraph` 연결 |
@@ -59,6 +60,16 @@
 - [ ] `EnemySoccerBall`의 나머지 인스펙터 값(구르기 배율/지속시간, 점프 지속시간, 접촉 데미지 간격 등)은 기본값으로 채워져 있으니 밸런스에 맞게 조정
 - [ ] `CapsuleCollider2D`가 Is Trigger **꺼짐** 상태인지 확인(접촉 데미지가 물리 충돌 `OnCollisionEnter2D`/`OnCollisionStay2D` 기반이라 트리거면 접촉 데미지가 발동하지 않음 - 기본값 그대로면 이미 꺼져 있음)
 - [ ] 이 프리팹을 사용할 방의 `EnemySpawnPoint._enemyPrefab`에 연결해야 실제로 스폰됨
+
+## 보스 전용 체력바 (신규)
+Eraser/Clock/SoccerBall/Bag(현재 보스로 쓰이는 4종)는 `Enemy._isBoss`가 체크되어 있어(코드에서 이미 반영됨),
+`EnemyManager`가 스폰할 때 일반 몬스터용 `_healthBarPrefab` 대신 `_bossHealthBarPrefab`을 사용하도록 분기해둠.
+크기/위치/구조는 기존 체력바와 완전히 동일하고 스프라이트만 다르게 하는 것으로 확인함(월드 스페이스 유지).
+
+- [ ] `Prefab_HealthBar`(`Assets/Prefabs/Prefab_HealthBar.prefab`)를 복제해 `Prefab_HealthBar_Boss` 생성
+- [ ] 복제본의 `Image_bg`/`Image_bg2`/`Image_fill`(3개 자식 Image) 스프라이트를 보스 전용 아트로 교체(구조·`RectTransform` 크기·`HealthBarUI._fillImage` 연결은 그대로 유지 - 셋 다 손대지 않아도 원본 그대로 상속됨)
+- [ ] `EnemyManager` 컴포넌트(씬에 배치된 인스턴스)의 `Boss Health Bar Prefab`(`_bossHealthBarPrefab`)에 `Prefab_HealthBar_Boss` 연결 - 비워두면 보스도 일반 체력바로 표시됨(하위 호환, 강제 아님)
+- [ ] 새로 만드는 보스 몬스터가 있으면 해당 `Enemy` 파생 컴포넌트의 `Is Boss` 체크박스를 켜야 이 체력바가 적용됨(현재 Eraser/Clock/SoccerBall/Bag 4종 프리팹은 이미 체크되어 있음)
 
 ## Prefab_Enemy_Bag - 최종 보스(가방) (신규)
 `Prefab_Enemy_Bag`에 있던 임시 `EnemyEraser` 컴포넌트를 `EnemyBag`(`RangedEnemy` 상속)으로 코드에서 교체해뒀음.

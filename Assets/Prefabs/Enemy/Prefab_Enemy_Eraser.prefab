@@ -197,6 +197,7 @@ MonoBehaviour:
   _moveSpeed: 1
   _attackPower: 1
   _dropItemData: {fileID: 0}
+  _isBoss: 1
   _detectionRange: 6
   _attackRange: 1.5
   _attackAreaScale: {x: 1, y: 1}
