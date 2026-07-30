@@ -193,14 +193,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 511842a7c36729e4888bb481faf88056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyEraser
-  _maxHealth: 250
-  _moveSpeed: 1
+  _maxHealth: 200
+  _moveSpeed: 5
   _attackPower: 10
   _dropItemData: {fileID: 11400000, guid: 82c1b0399c9c90e4090a5b975b37bca2, type: 2}
   _isBoss: 1
-  _detectionRange: 6
-  _attackRange: 5
-  _attackAreaScale: {x: 5, y: 5}
+  _detectionRange: 10
+  _attackRange: 7
+  _attackAreaScale: {x: 6, y: 6}
   _telegraphDuration: 1
-  _attackInterval: 1.5
+  _attackInterval: 1
   _telegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
