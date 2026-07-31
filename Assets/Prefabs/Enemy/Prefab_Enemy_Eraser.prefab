@@ -204,7 +204,7 @@ MonoBehaviour:
   _attackAreaScale: {x: 6, y: 6}
   _telegraphDuration: 1
   _attackInterval: 1
-  _telegraphPrefab: {fileID: 0}
+  _telegraphPrefab: {fileID: 418207975260988301, guid: 43e3e1fae884f614a9c15a2cea9a6baf, type: 3}
   _jumpEaseCurve:
     serializedVersion: 2
     m_Curve:
