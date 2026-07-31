@@ -16,5 +16,5 @@ MonoBehaviour:
   _isStackable: 0
   _displayName: "\uC9C0\uC6B0\uAC1C"
   _description: "1\uD68C \uBB34\uD6A8\uD654 \uBCF4\uD638\uB9C9 \uC0DD\uC131\n(\uCFE8\uD0C0\uC784
-    30\uCD08)"
-  _cooldown: 30
+    40\uCD08)"
+  _cooldown: 40

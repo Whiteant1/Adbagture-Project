@@ -16,7 +16,7 @@ MonoBehaviour:
   _isStackable: 0
   _displayName: "\uCD95\uAD6C\uACF5"
   _description: "\uACF5\uACA9 \uC0AC\uAC70\uB9AC +20%\n(\uC9C0\uC18D \uC2DC\uAC04
-    1\uBD84, \uCFE8\uD0C0\uC784 2\uBD84)"
+    20\uCD08, \uCFE8\uD0C0\uC784 30\uCD08)"
   _attackRangeBonusPercent: 0.2
-  _duration: 60
-  _cooldown: 120
+  _duration: 20
+  _cooldown: 30
