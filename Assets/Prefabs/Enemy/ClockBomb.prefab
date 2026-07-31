@@ -188,10 +188,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyClockBomb
   _travelDuration: 0.5
-  _fuseDuration: 2
+  _fuseDuration: 1
   _explosionTelegraphPrefab: {fileID: 418207975260988301, guid: 0620f34571c34caeb8b56159c8cf7305, type: 3}
   _explosionAreaScale: {x: 8, y: 8}
-  _explosionTelegraphDuration: 2
+  _explosionTelegraphDuration: 1
 --- !u!95 &5537707836826285529
 Animator:
   serializedVersion: 7

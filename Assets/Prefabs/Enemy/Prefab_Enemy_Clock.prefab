@@ -286,14 +286,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e1518cb2af091489cf51e2f5ee5972, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyClock
-  _maxHealth: 150
+  _maxHealth: 200
   _moveSpeed: 0
-  _attackPower: 15
+  _attackPower: 30
   _dropItemData: {fileID: 11400000, guid: 4f44b256aed6a6c4d846d3824e18f79f, type: 2}
+  _dropChance: 1
   _isBoss: 1
   _detectionRange: 8
-  _attackRange: 5
-  _attackInterval: 3
+  _attackRange: 8
+  _attackInterval: 1.5
+  _rangeDecisionInterval: 0.3
   _projectilePrefab: {fileID: 0}
   _bombPrefab: {fileID: 2189544023058145533, guid: a7aac8d3e61378d43a026d82c7508c2a, type: 3}
 --- !u!95 &9157242563656951769

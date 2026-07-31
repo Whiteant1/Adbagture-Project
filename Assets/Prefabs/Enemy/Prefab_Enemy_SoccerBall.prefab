@@ -193,10 +193,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a491f245695d3af83772cd527be93ddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemySoccerBall
-  _maxHealth: 150
-  _moveSpeed: 3
-  _attackPower: 15
+  _maxHealth: 200
+  _moveSpeed: 6
+  _attackPower: 20
   _dropItemData: {fileID: 11400000, guid: 3cf668fbe97d88d4091cd9821ee24d24, type: 2}
+  _dropChance: 1
   _isBoss: 1
   _wanderDirectionChangeInterval: 2
   _skillCooldown: 4
@@ -206,4 +207,4 @@ MonoBehaviour:
   _jumpTelegraphPrefab: {fileID: 0}
   _jumpAreaScale: {x: 1, y: 1}
   _jumpDuration: 0.6
-  _contactDamageInterval: 1
+  _contactDamageInterval: 5

@@ -218,8 +218,17 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.48451978
-      value: 0.11940733
+      time: 0.3527582
+      value: 0.0013122149
+      inSlope: 0.006660489
+      outSlope: 0.006660489
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.66785413
+      value: 0.087638535
       inSlope: 0.8134839
       outSlope: 0.8134839
       tangentMode: 0
