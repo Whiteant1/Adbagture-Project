@@ -17,10 +17,10 @@ namespace Adbagture.Player
         [SerializeField] private float _dirtyDuration = 3f;
         [SerializeField, Range(0f, 1f)] private float _dirtyMoveSpeedMultiplier = 0.7f;
 
-        [Header("Zipper Tangle(지퍼 엉킴, 축구공) - 메인 인벤토리(Compartment) 랜덤 칸 수만큼 사용 불가")]
+        [Header("Zipper Tangle(지퍼 엉킴, 축구공) - 앞주머니(FrontPocket) 랜덤 칸 수만큼 사용 불가")]
         [SerializeField] private float _zipperTangleDuration = 5f;
-        [SerializeField, Tooltip("잠기는 슬롯 개수의 최솟값(포함)")] private int _zipperTangleLockedSlotCountMin = 2;
-        [SerializeField, Tooltip("잠기는 슬롯 개수의 최댓값(포함)")] private int _zipperTangleLockedSlotCountMax = 5;
+        [SerializeField, Tooltip("잠기는 슬롯 개수의 최솟값(포함)")] private int _zipperTangleLockedSlotCountMin = 1;
+        [SerializeField, Tooltip("잠기는 슬롯 개수의 최댓값(포함)")] private int _zipperTangleLockedSlotCountMax = 2;
 
         [Header("Torn(찢어짐, 가위) - 지속되는 동안 방을 이동할 때마다 앞주머니 아이템 1개 분실")]
         [SerializeField] private float _tornDuration = 10f;
@@ -76,7 +76,7 @@ namespace Adbagture.Player
 
             if (!isActiveNow)
             {
-                CompartmentManager.Instance.UnlockAllSlots();
+                FrontPocketManager.Instance.UnlockAllSlots();
             }
         }
 
@@ -113,7 +113,7 @@ namespace Adbagture.Player
                     if (Time.time >= _zipperTangleEndTime)
                     {
                         int count = Random.Range(_zipperTangleLockedSlotCountMin, _zipperTangleLockedSlotCountMax + 1);
-                        CompartmentManager.Instance.LockRandomSlots(count);
+                        FrontPocketManager.Instance.LockRandomSlots(count);
                         _isZipperTangleActive = true;
                     }
                     _zipperTangleEndTime = Time.time + _zipperTangleDuration;

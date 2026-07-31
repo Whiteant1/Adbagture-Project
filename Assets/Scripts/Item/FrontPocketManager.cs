@@ -14,7 +14,11 @@ namespace Adbagture.Item
         // 고정 크기 배열 + null(빈 슬롯)로 관리 — CompartmentManager 참고
         private ItemStack[] _stacks;
 
+        // 지퍼 엉킴(ZipperTangle) 상태이상이 걸려있는 동안 잠기는 슬롯 인덱스 집합(PlayerStatusEffects가 관리)
+        private readonly HashSet<int> _lockedSlots = new HashSet<int>();
+
         public IReadOnlyList<ItemStack> Stacks => GetStacks();
+        public int Capacity => GetStacks().Length;
 
         public event Action OnFrontPocketChanged;
 
@@ -38,9 +42,11 @@ namespace Adbagture.Item
                 return false;
             }
 
-            foreach (ItemStack stack in GetStacks())
+            ItemStack[] stacks = GetStacks();
+            for (int i = 0; i < stacks.Length; i++)
             {
-                if (stack != null && stack.Item == item && stack.Count < _maxStackCount)
+                ItemStack stack = stacks[i];
+                if (!_lockedSlots.Contains(i) && stack != null && stack.Item == item && stack.Count < _maxStackCount)
                 {
                     return true;
                 }
@@ -57,7 +63,7 @@ namespace Adbagture.Item
             {
                 for (int i = 0; i < stacks.Length; i++)
                 {
-                    if (stacks[i] != null && stacks[i].Item == item && stacks[i].Count < _maxStackCount)
+                    if (!_lockedSlots.Contains(i) && stacks[i] != null && stacks[i].Item == item && stacks[i].Count < _maxStackCount)
                     {
                         stacks[i].Count++;
                         OnFrontPocketChanged?.Invoke();
@@ -68,7 +74,7 @@ namespace Adbagture.Item
 
             for (int i = 0; i < stacks.Length; i++)
             {
-                if (stacks[i] == null)
+                if (!_lockedSlots.Contains(i) && stacks[i] == null)
                 {
                     stacks[i] = new ItemStack(item, 1);
                     OnFrontPocketChanged?.Invoke();
@@ -112,15 +118,52 @@ namespace Adbagture.Item
 
         public void SetSlot(int index, ItemStack stack)
         {
+            if (_lockedSlots.Contains(index))
+            {
+                return;
+            }
+
             GetStacks()[index] = stack;
             OnFrontPocketChanged?.Invoke();
         }
 
-        // 앞주머니는 지퍼 엉킴(ZipperTangle)의 대상이 아님("가방 컨셉"상 지퍼가 있는 메인 수납공간만 잠김,
-        // Compartment 참고) - 항상 잠기지 않은 것으로 취급.
         public bool IsSlotLocked(int index)
         {
-            return false;
+            return _lockedSlots.Contains(index);
+        }
+
+        // 지퍼 엉킴(ZipperTangle) 상태이상 적용 시 PlayerStatusEffects가 호출 - 비어있는지와 무관하게
+        // count개의 서로 다른 슬롯을 무작위로 잠금(이미 아이템이 있는 슬롯이 잠기면 그 아이템도 꺼낼 수 없게 됨).
+        public void LockRandomSlots(int count)
+        {
+            int capacity = Capacity;
+            count = Mathf.Clamp(count, 0, capacity);
+
+            List<int> candidates = new List<int>();
+            for (int i = 0; i < capacity; i++)
+            {
+                candidates.Add(i);
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                int pickIndex = UnityEngine.Random.Range(0, candidates.Count);
+                _lockedSlots.Add(candidates[pickIndex]);
+                candidates.RemoveAt(pickIndex);
+            }
+
+            OnFrontPocketChanged?.Invoke();
+        }
+
+        public void UnlockAllSlots()
+        {
+            if (_lockedSlots.Count == 0)
+            {
+                return;
+            }
+
+            _lockedSlots.Clear();
+            OnFrontPocketChanged?.Invoke();
         }
 
         // 숫자키(1~6)에 매핑된 슬롯을 사용. 효과 적용(ItemData.Use)은 아이템별 구현이 담당하고,
@@ -130,6 +173,11 @@ namespace Adbagture.Item
         // 쿨타임만 돈 채 슬롯에 그대로 남음.
         public void UseSlot(int index, PlayerController player)
         {
+            if (_lockedSlots.Contains(index))
+            {
+                return;
+            }
+
             ItemStack[] stacks = GetStacks();
 
             if (index < 0 || index >= stacks.Length || stacks[index] == null)

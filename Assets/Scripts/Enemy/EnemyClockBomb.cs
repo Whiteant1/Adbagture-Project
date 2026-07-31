@@ -87,12 +87,20 @@ namespace Adbagture.Enemy
                 return;
             }
 
-            float clipLength = _animator.GetCurrentAnimatorStateInfo(0).length;
+            AnimatorStateInfo stateInfo = _animator.GetCurrentAnimatorStateInfo(0);
+            float clipLength = stateInfo.length;
 
-            if (clipLength > 0f)
+            if (clipLength <= 0f)
             {
-                _animator.speed = clipLength / totalDuration;
+                return;
             }
+
+            // 착지 전(투척되는 동안)부터 이미 루프 재생 중이던 애니메이션이라 이 시점의 재생 위치(위상)가
+            // 임의의 값임 - speed만 조절하면 폭발 시점에 항상 "착지 시점과 같았던 위상"으로 되돌아올 뿐
+            // 마지막 프레임과는 무관해짐(정확히 1바퀴가 지나면 시작 위상으로 복귀하기 때문). 착지 시점을
+            // 위상 0으로 강제 리셋한 뒤 속도를 맞춰야 정확히 1바퀴 재생 후 폭발 시점에 마지막 프레임이 됨.
+            _animator.Play(stateInfo.fullPathHash, 0, 0f);
+            _animator.speed = clipLength / totalDuration;
         }
 
         // 터지기 직전에 폭발 범위를 보여주는 장판을 소환해 잠깐 노출한 뒤(플레이어가 보고 피할 시간을 줌)

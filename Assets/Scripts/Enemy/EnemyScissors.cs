@@ -16,6 +16,25 @@ namespace Adbagture.Enemy
             "플레이 모드에서 실제로 공격시켜보고 부채꼴이 플레이어 반대쪽을 보면 이 값을 180 만큼 더/빼서 맞추면 됨")]
         private float _spriteBaseAngle = -120f;
 
+        [SerializeField, Tooltip("본체 스프라이트가 그려진 기준 방향(도, atan2 표준) - 이동 방향으로 회전시킬 때 보정값. " +
+            "위 _spriteBaseAngle(부채꼴 장판용)과는 별개로 본체 스프라이트 전용. " +
+            "플레이 모드에서 실제로 이동시켜보고 몸체가 반대/엇나간 방향을 보면 이 값을 조정하면 됨")]
+        private float _bodySpriteBaseAngle = 180f;
+
+        // 이동하는 동안 실제 이동 방향을 바라보도록 몸체를 회전(장판 회전과는 완전히 별개 계산 - MeleeEnemy.OnMove
+        // 참고). Rigidbody2D의 Freeze Rotation 제약과 무관하게 스크립트가 transform.rotation을 직접 갱신하므로
+        // 물리 충돌로 인한 회전 없이 항상 이동 방향만 그대로 반영됨.
+        protected override void OnMove(Vector2 direction)
+        {
+            if (direction.sqrMagnitude <= 0.0001f)
+            {
+                return;
+            }
+
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle - _bodySpriteBaseAngle);
+        }
+
         // 원형 범위 대신 그웬(리그 오브 레전드) Q처럼 플레이어 방향을 향한 부채꼴로 장판을 예고 -
         // 장판 프리팹 자체가 부채꼴 모양(스프라이트+Collider2D)이어야 함. 스프라이트가 그려진 기준 방향은
         // _spriteBaseAngle로 보정(원래는 위쪽(+Y)으로 그려져 있다고 가정했으나, 실제 스프라이트가 다른

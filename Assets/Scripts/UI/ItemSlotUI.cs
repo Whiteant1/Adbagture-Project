@@ -19,7 +19,6 @@ namespace Adbagture.UI
         private int _index;
         private Image _dragGhost;
         private ItemData _currentItem;
-        private bool _droppedOnValidSlot;
 
         public void SetItem(ItemData item, int count)
         {
@@ -88,7 +87,6 @@ namespace Adbagture.UI
             }
 
             ItemTooltipUI.Instance?.Hide();
-            _droppedOnValidSlot = false;
 
             Canvas canvas = GetComponentInParent<Canvas>();
             GameObject ghostObject = new GameObject("DragGhost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -110,10 +108,8 @@ namespace Adbagture.UI
             UpdateGhostPosition(eventData);
         }
 
-        // 인벤토리 슬롯이 아닌 곳(다른 UI 위, 또는 캔버스 바깥의 게임 화면)에 드롭하면 OnDrop을 받는
-        // IDropHandler가 아예 없어 _droppedOnValidSlot이 계속 false로 남음 - 이 경우 아이템을 버림(슬롯 비움).
-        // Unity EventSystem은 포인터를 뗄 때 대상의 OnDrop을 드래그 주체의 OnEndDrag보다 항상 먼저 호출하므로
-        // 이 시점엔 OnDrop 처리가 끝나 있음이 보장됨.
+        // 인벤토리 슬롯이 아닌 곳(다른 UI 위, 또는 캔버스 바깥의 게임 화면)에 드롭해도 더 이상 아이템을
+        // 버리지 않음 - 유효한 슬롯 위에 놓였을 때만 OnDrop에서 교환/이동이 일어나고, 그 외에는 원래 자리 그대로 유지.
         public void OnEndDrag(PointerEventData eventData)
         {
             if (_dragGhost != null)
@@ -123,11 +119,6 @@ namespace Adbagture.UI
             }
 
             _iconImage.color = Color.white;
-
-            if (!_droppedOnValidSlot && _container != null && _container.Stacks[_index] != null)
-            {
-                _container.SetSlot(_index, null);
-            }
         }
 
         public void OnDrop(PointerEventData eventData)
@@ -152,10 +143,6 @@ namespace Adbagture.UI
             {
                 return;
             }
-
-            // 슬롯 위로 드롭된 것 자체는 유효한 처리이므로(자기 자신에게 드롭한 경우, 대상이 잠긴 경우
-            // 포함) 버리지 않음 - 잠긴 슬롯 위에 놓았다고 원래 슬롯의 아이템을 잃으면 안 되므로.
-            source._droppedOnValidSlot = true;
 
             if (_container.IsSlotLocked(_index))
             {
