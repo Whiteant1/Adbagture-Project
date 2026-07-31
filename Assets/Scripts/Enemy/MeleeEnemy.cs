@@ -83,6 +83,16 @@ namespace Adbagture.Enemy
         {
             Vector2 direction = ((Vector2)targetPosition - _rigidbody.position).normalized;
             _rigidbody.MovePosition(_rigidbody.position + direction * (_moveSpeed * Time.fixedDeltaTime));
+            OnMove(direction);
+        }
+
+        // 실제로 이동한 방향(정규화된 벡터)을 매 이동 틱마다 알려주는 훅. 기본은 아무 것도 하지 않음(제자리
+        // 유지형 스프라이트는 방향 표시가 필요 없음). 이동 방향으로 몸체를 회전시키고 싶은 몬스터는
+        // 오버라이드(EnemyScissors 참고) - 장판 회전(GetTelegraphRotation)은 이 몬스터 자신의 transform.rotation과
+        // 무관하게 플레이어 방향으로 별도 계산되고, Instantiate(..., parent)에 전달하는 회전은 항상 월드 기준으로
+        // 적용되므로 몸체를 회전시켜도 부채꼴 범위 계산/판정에는 영향을 주지 않음.
+        protected virtual void OnMove(Vector2 direction)
+        {
         }
 
         private void StartTelegraph()
