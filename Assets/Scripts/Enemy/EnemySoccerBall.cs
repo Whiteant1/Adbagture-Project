@@ -44,6 +44,8 @@ namespace Adbagture.Enemy
         [Header("접촉 데미지")]
         [SerializeField, Tooltip("플레이어와 접촉 시 재히트까지 최소 간격(초) - 서로 밀착된 채 여러 틱 겹쳐도 매 프레임 피해가 들어가지 않도록 방지")]
         private float _contactDamageInterval = 1f;
+        [SerializeField, Range(0f, 1f), Tooltip("피격(접촉 데미지/점프 착지) 시 ZipperTangle 상태이상이 걸릴 확률")]
+        private float _zipperTangleChance = 0.7f;
 
         private Rigidbody2D _rigidbody;
         private Animator _ownAnimator;
@@ -194,7 +196,12 @@ namespace Adbagture.Enemy
                     if (playerHealth != null)
                     {
                         playerHealth.TakeDamage(_attackPower);
-                        playerHealth.GetComponent<PlayerStatusEffects>()?.ApplyStatusEffect(StatusEffectType.ZipperTangle);
+
+                        if (Random.value < _zipperTangleChance)
+                        {
+                            playerHealth.GetComponent<PlayerStatusEffects>()?.ApplyStatusEffect(StatusEffectType.ZipperTangle);
+                        }
+
                         Debug.Log($"{name}이(가) 착지하며 Player에게 {_attackPower} 피해를 입힘");
                     }
                 }
@@ -245,7 +252,12 @@ namespace Adbagture.Enemy
 
             float damage = _state == State.Roll ? _attackPower * _rollDamageMultiplier : _attackPower;
             playerHealth.TakeDamage(damage);
-            playerHealth.GetComponent<PlayerStatusEffects>()?.ApplyStatusEffect(StatusEffectType.ZipperTangle);
+
+            if (Random.value < _zipperTangleChance)
+            {
+                playerHealth.GetComponent<PlayerStatusEffects>()?.ApplyStatusEffect(StatusEffectType.ZipperTangle);
+            }
+
             _nextContactDamageTime = Time.time + _contactDamageInterval;
             Debug.Log($"{name}이(가) Player와 충돌해 {damage} 피해를 입힘{(_state == State.Roll ? " (구르기 중 가중)" : string.Empty)}");
         }

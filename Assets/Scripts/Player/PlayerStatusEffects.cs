@@ -17,10 +17,8 @@ namespace Adbagture.Player
         [SerializeField] private float _dirtyDuration = 3f;
         [SerializeField, Range(0f, 1f)] private float _dirtyMoveSpeedMultiplier = 0.7f;
 
-        [Header("Zipper Tangle(지퍼 엉킴, 축구공) - 메인 인벤토리(Compartment) 랜덤 칸 수만큼 사용 불가")]
+        [Header("Zipper Tangle(지퍼 엉킴, 축구공) - 앞주머니(FrontPocket) 전체 사용 불가")]
         [SerializeField] private float _zipperTangleDuration = 5f;
-        [SerializeField, Tooltip("잠기는 슬롯 개수의 최솟값(포함)")] private int _zipperTangleLockedSlotCountMin = 2;
-        [SerializeField, Tooltip("잠기는 슬롯 개수의 최댓값(포함)")] private int _zipperTangleLockedSlotCountMax = 5;
 
         [Header("Torn(찢어짐, 가위) - 지속되는 동안 방을 이동할 때마다 앞주머니 아이템 1개 분실")]
         [SerializeField] private float _tornDuration = 10f;
@@ -62,7 +60,7 @@ namespace Adbagture.Player
         }
 
         // 잠금/해제는 매 프레임이 아니라 "걸림 <-> 풀림" 전환 시점에 한 번만 일어나야 하므로
-        // _isZipperTangleActive로 경계를 감지함(매 프레임 LockRandomSlots를 부르면 안 됨).
+        // _isZipperTangleActive로 경계를 감지함(매 프레임 SetLocked를 부르면 안 됨).
         private void UpdateZipperTangle()
         {
             bool isActiveNow = Time.time < _zipperTangleEndTime;
@@ -76,7 +74,7 @@ namespace Adbagture.Player
 
             if (!isActiveNow)
             {
-                CompartmentManager.Instance.UnlockAllSlots();
+                FrontPocketManager.Instance.SetLocked(false);
             }
         }
 
@@ -108,12 +106,10 @@ namespace Adbagture.Player
                     break;
 
                 case StatusEffectType.ZipperTangle:
-                    // 이미 걸려있는 도중 다시 걸리면 지속시간만 늘리고 잠긴 슬롯은 다시 뽑지 않음
-                    // (플레이 중 잠긴 칸이 매번 바뀌면 혼란스러우므로 "걸림 -> 걸림" 갱신은 그대로 유지).
+                    // 이미 걸려있는 도중 다시 걸리면 지속시간만 늘어남("걸림 -> 걸림" 갱신).
                     if (Time.time >= _zipperTangleEndTime)
                     {
-                        int count = Random.Range(_zipperTangleLockedSlotCountMin, _zipperTangleLockedSlotCountMax + 1);
-                        CompartmentManager.Instance.LockRandomSlots(count);
+                        FrontPocketManager.Instance.SetLocked(true);
                         _isZipperTangleActive = true;
                     }
                     _zipperTangleEndTime = Time.time + _zipperTangleDuration;
