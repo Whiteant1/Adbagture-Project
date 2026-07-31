@@ -104,18 +104,28 @@ Scissors의 공격 범위가 원형에서 그웬(LoL) Q처럼 플레이어를 �
 - [ ] `Icon Entries` 각 항목의 아이콘 스프라이트가 마음에 안 들면(자동으로 다른 아이템 아이콘을 재사용해 임시로 채워둔 것들이 있음) 원하는 스프라이트로 교체
 - [ ] `PlayerStatusEffects`의 각 지속시간/배율(`Zipper Tangle Duration` 등)은 기본값으로 채워져 있으니 밸런스에 맞게 조정
 
-## 지퍼 엉킴 - 앞주머니(핫바) 전체 잠금 (수정)
+## 지퍼 엉킴 - 앞주머니(핫바) 랜덤 슬롯 잠금 (수정)
 축구공(`EnemySoccerBall`)의 접촉 데미지/점프 착지 공격에 맞으면 70% 확률로(`_zipperTangleChance`,
-인스펙터에서 조정 가능) 걸리도록 변경됨. 잠금 대상도 메인 인벤토리(Compartment) 랜덤 슬롯에서
-앞주머니(FrontPocket) 전체로 재설계됨 - 걸려있는 동안 숫자키(핫바) 입력이 완전히 무시되고
-(`FrontPocketManager.UseSlot`이 즉시 반환), 앞주머니 슬롯 UI(`FrontPocketGridUI`) 5칸 전부에
-`LockedOverlay`가 표시됨(코드 반영 완료: `FrontPocketManager._isLocked`/`SetLocked`,
-`FrontPocketGridUI.Refresh`). 메인 인벤토리(Compartment)의 개별 슬롯 잠금 기능(`LockRandomSlots`
-등)은 더 이상 쓰이지 않아 코드에서 제거됨 - `Prefab_ItemSlot`의 `LockedOverlay`는 Compartment/FrontPocket
-두 그리드가 같은 프리팹을 재사용하므로 이미 앞주머니 슬롯에도 존재함(별도 프리팹 작업 불필요).
+인스펙터에서 조정 가능) 걸리도록 변경됨. 잠금 대상은 메인 인벤토리(Compartment)가 아니라 앞주머니
+(FrontPocket, 5칸)이며, 전체가 아니라 무작위 1~2칸만(`PlayerStatusEffects._zipperTangleLockedSlotCountMin/Max`,
+기본 1~2) 잠김 - 걸려있는 동안 잠긴 칸의 숫자키(핫바) 입력만 무시되고(`FrontPocketManager.UseSlot`이
+해당 인덱스에서 즉시 반환) 나머지 칸은 정상 사용 가능. 잠긴 칸에만 `LockedOverlay`가 표시됨(코드 반영
+완료: `FrontPocketManager._lockedSlots`/`LockRandomSlots`/`UnlockAllSlots`, `FrontPocketGridUI.Refresh`가
+`Compartment GridUI`와 동일하게 인덱스별로 `IsSlotLocked` 폴링). `Prefab_ItemSlot`의 `LockedOverlay`는
+Compartment/FrontPocket 두 그리드가 같은 프리팹을 재사용하므로 이미 앞주머니 슬롯에도 존재함(별도
+프리팹 작업 불필요).
 
-- [ ] 실제 플레이로 축구공에게 여러 번 맞아보고 대략 70% 빈도로 지퍼 엉킴이 걸리는지, 걸린 동안 핫바(숫자키)가 먹통이 되고 앞주머니 5칸에 잠금 오버레이가 뜨는지 확인
-- [ ] 시간이 지나 상태이상이 풀리면 핫바가 다시 정상 작동하는지 확인
+- [ ] 실제 플레이로 축구공에게 여러 번 맞아보고 대략 70% 빈도로 지퍼 엉킴이 걸리는지, 걸린 동안 앞주머니 1~2칸에만 잠금 오버레이가 뜨고 그 칸의 숫자키만 먹통이 되는지(나머지 칸은 정상 사용) 확인
+- [ ] 시간이 지나 상태이상이 풀리면 잠겼던 칸의 핫바가 다시 정상 작동하는지 확인
+
+## 시계 폭탄 - 폭발 시점 애니메이션 위상 동기화 수정 (수정)
+`EnemyClockBomb`의 째깍거리는 애니메이션이 투척되는 동안부터 이미 루프 재생 중이었는데, 착지 시점의
+`SyncAnimationToFuse()`가 `Animator.speed`만 재조정하고 재생 위치(위상)는 그대로 둬서, 폭발 시점에
+정확히 1바퀴가 지나 항상 "착지 시점과 같았던 임의의 위상"으로 되돌아올 뿐 마지막 프레임과는 무관했던
+버그 수정. 착지 시점에 `Animator.Play(stateInfo.fullPathHash, 0, 0f)`로 위상을 0으로 강제 리셋한 뒤
+speed를 맞추도록 변경(코드 반영 완료) - 이제 폭발 순간에 정확히 마지막 프레임이 재생됨.
+
+- [ ] 실제 플레이로 시계 몬스터의 폭탄을 여러 번 맞아보며(또는 관찰하며) 착지 후 째깍거리다가 폭발하는 순간 애니메이션이 정확히 마지막 프레임에서 터지는지 확인
 
 ## 게임 클리어/오버 화면 - 화면 잘림 수정 + 제목 텍스트 제거 (수정)
 `Panel_GameClear`(`GameResultPanelUI`)의 `RectTransform`이 앵커 (0.5,0.5)~(0.5,0.5) + `SizeDelta`
