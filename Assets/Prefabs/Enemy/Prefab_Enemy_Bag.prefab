@@ -299,9 +299,9 @@ MonoBehaviour:
   _rangeDecisionInterval: 0.3
   _projectilePrefab: {fileID: 0}
   _summonPrefabs:
-  - {fileID: 8183468624593958618, guid: 06c040d012dae5c46b12e620163e4210, type: 3}
-  - {fileID: 6941895838670681772, guid: 8bc2aaa0a3952cb4a9662b98fffdd587, type: 3}
-  - {fileID: 6612811200207599103, guid: 5d7307c31e578244fb1192643c533ac4, type: 3}
+  - {fileID: 8183468624593958618, guid: cb781da577668854dbf045cf52569a3a, type: 3}
+  - {fileID: 6941895838670681772, guid: 246785fdce8646140a94a5ee44042e1b, type: 3}
+  - {fileID: 6612811200207599103, guid: 64af48acfa22194438fc039217e6e7a8, type: 3}
   _summonSpawnRadius: 15
   _maxActiveSummons: 3
   _summonDamagePercentPerTick: 0.03

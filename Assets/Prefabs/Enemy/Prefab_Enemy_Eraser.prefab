@@ -195,7 +195,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Adbagture.Enemy.EnemyEraser
   _maxHealth: 200
   _moveSpeed: 5
-  _attackPower: 10
+  _attackPower: 15
   _dropItemData: {fileID: 11400000, guid: 82c1b0399c9c90e4090a5b975b37bca2, type: 2}
   _dropChance: 1
   _isBoss: 1
@@ -211,38 +211,29 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 0.33801708
-      outSlope: 0.33801708
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.48649293
+      outWeight: 0
     - serializedVersion: 3
-      time: 0.3208852
-      value: 0.23003955
-      inSlope: 2.0099466
-      outSlope: 2.0099466
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.12883475
-      outWeight: 0.4993972
-    - serializedVersion: 3
-      time: 0.44685283
-      value: 0.78210586
-      inSlope: 1.6160544
-      outSlope: 1.6160544
+      time: 0.48451978
+      value: 0.11940733
+      inSlope: 0.8134839
+      outSlope: 0.8134839
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.115194194
+      outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.9951477
+      time: 1
       value: 1
-      inSlope: -0.0019220397
-      outSlope: -0.0019220397
+      inSlope: 2
+      outSlope: 2
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.47416434
+      inWeight: 0
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
